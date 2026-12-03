@@ -1,0 +1,46 @@
+.shell {
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  padding: clamp(2.35rem, 9vw, 6.25rem) var(--gutter) 2.5rem;
+}
+
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.intro {
+  padding: clamp(1.4rem, 5vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(145deg, var(--lavender), var(--surface));
+}
+
+.label {
+  margin: 0 0 0.6rem;
+  color: var(--deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.intro h1 { font-size: clamp(2.15rem, 6vw, 3.15rem); letter-spacing: -0.055em; }
+.intro p:last-child { max-width: 37ch; margin: 0.75rem 0 0; color: var(--muted); }
+
+.controls { padding: clamp(1.35rem, 5vw, 2.25rem) clamp(1.4rem, 5vw, 2.5rem); }
+.controls p { margin: 0.8rem 0 0; color: var(--muted); font-size: 0.88rem; }
+.controls p:first-child { margin: 0 0 0.75rem; }
+.controls p:only-child { margin: 0; }
+.controls p[role='alert'] { color: var(--danger); }
+
+.google { width: 100%; }
+
+.links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 1.05rem 0.2rem 0;
+  font-size: 0.84rem;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "buildemics-directory",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "shared"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev:web": "npm run dev --workspace @buildemics/web",
+    "dev:api": "npm run dev --workspace @buildemics/api",
+    "start:web": "npm run start --workspace @buildemics/web",
+    "start:api": "npm run start --workspace @buildemics/api",
+    "dev:worker": "npm run dev:worker --workspace @buildemics/api",
+    "start:worker": "npm run start:worker --workspace @buildemics/api",
+    "db:queue": "npm run db:queue --workspace @buildemics/api",
+    "build": "npm run build --workspace=apps",
+    "typecheck": "npm run typecheck --workspace=apps",
+    "db:check": "npm run db:check --workspace @buildemics/api"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

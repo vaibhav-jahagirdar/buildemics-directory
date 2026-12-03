@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
+
+# Keep the supplied assignment brief local.
+/docs/Buildemics_Tech_Intern_Assignment.pdf

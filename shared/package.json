@@ -1,0 +1,14 @@
+{
+  "name": "@buildemics/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./directory": {
+      "types": "./directory.d.ts"
+    },
+    "./profile": {
+      "types": "./profile.d.ts"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+.editorLayout {
+  display: grid;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.editorLayout > * { min-width: 0; }
+
+.visibilityPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.visibilityPanel h2 { margin: 0; }
+.visibilityPanel p { margin: 0.25rem 0 0; }
+
+.consentToggle {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.65rem;
+  background: var(--lavender);
+}
+
+@media (min-width: 62rem) {
+  .editorLayout { grid-template-columns: minmax(0, 2fr) minmax(19rem, 1fr); }
+}
+
+.materials {
+  display: grid;
+  gap: 1rem;
+}
+
+.materialsHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.materialsHeader h2 { margin: 0; }
+.materialsHeader p { margin: 0.35rem 0 0; color: var(--muted); }
+.materialsHeader a { font-size: 0.9rem; }
+
+.materialFields { display: grid; gap: 1rem; }
+
+.uploadSlot {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px dashed var(--input-line);
+  border-radius: 0.75rem;
+  background: var(--lavender);
+}
+
+.uploadSlot input::file-selector-button {
+  margin-inline-end: 0.65rem;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  border-radius: 0.35rem;
+  background: var(--lavender);
+  color: var(--deep);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.uploadSlot p:last-child { margin-bottom: 0; }
+
+.review, .progress {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--lavender);
+}
+
+.review { display: grid; gap: 0.65rem; }
+.review > p, .review > div > p, .progress p { margin: 0.35rem 0 0; }
+
+.cardSettings { min-width: 0; }
+.cardSettings h2 { margin-bottom: 0.85rem; }
+.cardSettings select { text-overflow: ellipsis; }
+.cardSettings p { margin: 0; }

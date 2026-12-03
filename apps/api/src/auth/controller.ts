@@ -1,0 +1,39 @@
+import { ApiError } from '../api-error.js';
+import { requireSameOrigin, sessionUserId } from './http.js';
+import { exchangeGoogleCode, googleSignInUrl, resolveLocalUser, signOut } from './service.js';
+import type { AuthRequest, AuthResponse } from './types.js';
+import { callbackQuery, loginQuery } from './validators.js';
+
+export async function login(req: AuthRequest, res: AuthResponse) {
+  const query = loginQuery.safeParse(req.query);
+  if (!query.success) throw new ApiError('VALIDATION_ERROR', 'Invalid sign-in destination.');
+
+  const { appOrigin, auth } = res.locals;
+  const isPlatform = query.data.portal === 'platform';
+  const callbackPath = isPlatform ? '/api/auth/platform/callback' : '/api/auth/callback';
+  const url = await googleSignInUrl(auth, `${appOrigin}${callbackPath}`);
+  return res.redirect(303, url ?? `${isPlatform ? '/platform' : '/sign-in'}?auth=failed`);
+}
+
+export function callbackFor(destination: '/profile' | '/platform') {
+  return async function callback(req: AuthRequest, res: AuthResponse) {
+    const query = callbackQuery.safeParse(req.query);
+    const failure = `${destination === '/platform' ? '/platform' : '/sign-in'}?auth=failed`;
+    if (!query.success) return res.redirect(303, failure);
+
+    const { code, sb_flow_id: flowId } = query.data;
+    const signedIn = await exchangeGoogleCode(res.locals.auth, code, flowId);
+    return res.redirect(303, signedIn ? destination : failure);
+  };
+}
+
+export async function session(_req: AuthRequest, res: AuthResponse) {
+  const user = await resolveLocalUser(sessionUserId(res));
+  return res.json({ user });
+}
+
+export async function logout(req: AuthRequest, res: AuthResponse) {
+  requireSameOrigin(req, res);
+  await signOut(res.locals.auth);
+  return res.sendStatus(204);
+}
