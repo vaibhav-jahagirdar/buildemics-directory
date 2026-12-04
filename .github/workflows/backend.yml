@@ -75,7 +75,7 @@ jobs:
           test -n "$execution"
           for attempt in {1..60}; do
             state="$(az containerapp job execution list -g "$AZURE_GROUP" -n "$MIGRATION_JOB" \
-              --query "[?name=='$execution'].properties.status | [0]" -o tsv --only-show-errors)"
+              --query "[?name=='$execution'].properties.status | [0]" -o tsv --only-show-errors)" || state=''
             case "$state" in
               Succeeded) exit 0 ;;
               Failed|Stopped|Degraded) echo "Migration $execution ended with status $state." >&2; exit 1 ;;
@@ -90,16 +90,20 @@ jobs:
         run: |
           for app in "$WORKER_APP" "$API_APP"; do
             az containerapp update -g "$AZURE_GROUP" -n "$app" --image "$IMAGE" -o none --only-show-errors
-            revision="$(az containerapp show -g "$AZURE_GROUP" -n "$app" --query properties.latestRevisionName -o tsv --only-show-errors)"
-            actual="$(az containerapp revision show -g "$AZURE_GROUP" -n "$app" --revision "$revision" \
-              --query properties.template.containers[0].image -o tsv --only-show-errors)"
-            test "$actual" = "$IMAGE"
+            deployed=false
             for attempt in {1..45}; do
-              ready="$(az containerapp show -g "$AZURE_GROUP" -n "$app" --query properties.latestReadyRevisionName -o tsv --only-show-errors)"
-              if [[ "$ready" == "$revision" ]]; then break; fi
+              state="$(az containerapp show -g "$AZURE_GROUP" -n "$app" \
+                --query '{image:properties.template.containers[0].image,latest:properties.latestRevisionName,ready:properties.latestReadyRevisionName}' -o json --only-show-errors)" || state=''
+              if [[ -n "$state" ]] && jq -e --arg image "$IMAGE" '.image == $image and .latest != null and .latest == .ready' <<< "$state" >/dev/null; then
+                deployed=true
+                break
+              fi
               sleep 5
             done
-            test "$ready" = "$revision"
+            if [[ "$deployed" != true ]]; then
+              echo "Azure did not report a ready revision for $app using $IMAGE." >&2
+              exit 1
+            fi
           done
           host="$(az containerapp show -g "$AZURE_GROUP" -n "$API_APP" --query properties.configuration.ingress.fqdn -o tsv --only-show-errors)"
           test -n "$host"
