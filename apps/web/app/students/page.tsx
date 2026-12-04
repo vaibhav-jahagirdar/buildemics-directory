@@ -30,10 +30,9 @@ export default async function Students({ searchParams }: Props) {
   return (
     <main className={`content-page ${styles.directory} page-enter`}>
       <div className={styles.hero}>
-        <header className={styles.masthead}>
-          <div className={styles.heroCopy}><span className={styles.kicker}>Student directory</span>
-          <h1>Explore what students<br /><em>investigated and built.</em></h1>
-          <p>Discover student projects, research questions, and the people behind them.</p></div>
+        <header>
+          <span className={styles.kicker}>Student directory</span>
+          <h1>Explore what students <em>investigated and built.</em></h1>
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>

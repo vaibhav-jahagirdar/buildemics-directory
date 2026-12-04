@@ -1,8 +1,11 @@
-import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
+import { getDirectory } from '../features/directory/api.server';
 import Link from 'next/link';
 import styles from '../features/landing/styles.module.css';
 
-export default function Home() {
+export default async function Home() {
+  const directory = await getDirectory(new URLSearchParams(), 1);
+  const projects = directory?.students.filter((student) => student.project).slice(0, 3) ?? [];
   return (
     <main className={styles.page}>
       <section className={`${styles.hero} page-enter`} aria-labelledby="landing-title">
@@ -15,17 +18,15 @@ export default function Home() {
             <Link className="platform-secondary" href="/sign-in">Create your profile</Link>
           </div>
         </div>
-        <figure className={styles.showcase}>
-          <div className={styles.photo}>
-            <Image src="/images/research-lab.jpg" alt="" fill sizes="(max-width: 800px) 100vw, 540px" preload />
-            <span className={styles.caption}>Example profile</span>
-          </div>
-          <figcaption className={styles.example}>
-            <p className={styles.category}>Geography</p>
-            <h2>Does tree canopy keep city streets cooler?</h2>
-            <div className={styles.byline}><span className="student-monogram" aria-hidden="true">AM</span><span>Anika Mehta <small>Grade 11</small></span></div>
-          </figcaption>
-        </figure>
+        {projects.length > 0 && <section className={styles.showcase} aria-labelledby="student-work-title">
+          <h2 id="student-work-title">From the directory</h2>
+          <ul>{projects.map(({ slug, displayName, project }) => (
+            <li key={slug}><Link href={`/students/${encodeURIComponent(slug)}`}>
+              <span><small>{displayName}</small><strong>{project?.researchQuestion || project?.title}</strong></span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link></li>
+          ))}</ul>
+        </section>}
       </section>
       <section className={styles.process} aria-labelledby="process-title">
         <h2 id="process-title">From first draft to public profile</h2>

@@ -1,13 +1,9 @@
 .directory { display: grid; gap: 2rem; padding-top: clamp(1rem, 3vw, 2.2rem); }
 .hero { display: grid; gap: 1.15rem; }
-.masthead { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.25rem; background: var(--lavender); border: 1px solid #e3dcf2; }
-.masthead::after { content: ''; position: absolute; inset: 0 0 0 52%; z-index: -1; background: linear-gradient(90deg, var(--lavender), transparent 36%), linear-gradient(0deg, #5c1fd025, #ba8cee20), url('/images/research-lab.jpg') center 42% / cover; }
-.heroCopy { padding: clamp(1.35rem, 3vw, 2.65rem); max-width: 60%; }
 .kicker { font-size: .75rem; font-weight: 700; color: var(--deep); }
 .kicker { display: block; margin-bottom: .65rem; }
-.hero h1 { font-size: clamp(2.1rem, 4.3vw, 3.65rem); line-height: 1.03; letter-spacing: -.06em; font-weight: 650; }
+.hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.03; letter-spacing: -.06em; font-weight: 650; }
 .hero h1 em { font-style: normal; color: var(--spark); }
-.hero p { max-width: 45ch; margin: .85rem 0 0; font-size: .96rem; color: var(--muted); }
 .search { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .55rem; padding: .65rem; border: 1px solid var(--line); border-radius: .95rem; background: white; }
 .searchRow, .filterPanel { display: contents; }
 .searchBox { display: flex; align-items: center; gap: .65rem; min-width: 0; padding: 0 .75rem; border-radius: .55rem; color: var(--muted); }
@@ -112,14 +108,10 @@
 
 
 @media (max-width: 680px) {
-  .heroCopy { max-width: 78%; }
-  .masthead::after { inset-inline-start: 62%; opacity: .5; }
   .filters button { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) {
   .hero h1 { font-size: clamp(1.7rem, 7.5vw, 2.1rem); }
-  .heroCopy { max-width: 100%; }
-  .masthead::after { display: none; }
   .search { grid-template-columns: 1fr 1fr; }
   .searchBox { grid-column: 1 / -1; border-bottom: 1px solid var(--line); border-radius: 0; }
   .searchBox input { font-size: .9rem; }
