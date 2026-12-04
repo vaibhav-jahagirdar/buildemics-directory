@@ -6,7 +6,7 @@ Open the live directory and choose **Anika Mehta (Sample)**. The profile shows a
 
 | Time | What to try | What to look for |
 | --- | --- | --- |
-| 0–10 s | Open `/students`. Search **“Who investigated whether shade from trees keeps city streets cooler?”** and open Anika’s card. | The card leads with the question. The profile shows what the student personally did. The fictional sample profiles have no programme completion badge. |
+| 0–10 s | Open `/students`. Search **“Who investigated whether shade from trees keeps city streets cooler?”** and open Anika’s card. | The card leads with the question. The profile shows what the student personally did. On the unfiltered directory, Yash Pillai (Sample) demonstrates the Buildemics Researcher badge and featured-first ordering using fictional data. |
 | 10–20 s | Choose **Student sign-in**, then **Continue with Google**. Open **My profile** and enable directory consent. | Consent grants permission to publish. The directory entry appears after the explicit publish step. |
 | 20–35 s | Add [the synthetic résumé](../apps/api/test/fixtures/student-resume.pdf) and paste a sentence about the project. Choose **Generate draft**. | The editor reports progress and makes the suggestion available for review. For a recorded walkthrough, prepare a completed result before recording or cut the wait. |
 | 35–50 s | Review the suggestion, correct a field, pick the work to feature, then **Save draft** and **Publish profile**. | The card preview follows the student’s choices. The published page reflects the saved revision. |
