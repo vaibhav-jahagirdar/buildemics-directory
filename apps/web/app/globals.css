@@ -263,3 +263,14 @@ a:hover { color: var(--deep); }
   .site-nav-actions > a:first-child, .site-nav-actions .auth-button { font-size: .8rem; }
   .site-nav-actions .auth-button { padding-inline: .65rem; }
 }
+
+.student-card { gap: .75rem; }
+.student-card .student-card-work { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; padding: 1rem 0 0; margin: .25rem 0 0; }
+.student-card-work > span { text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+.student-card .student-card-work strong { font-size: 1.24rem; line-height: 1.28; letter-spacing: -.035em; }
+.student-card .student-card-headline { color: var(--muted); font-size: .94rem; }
+.student-card .profile-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.student-card .profile-tags li { background: var(--chalk); color: var(--ink); border-radius: .4rem; }
+.public-profile-page .featured-work { padding: clamp(1.25rem, 4vw, 2.5rem); }
+.public-profile-page .featured-work .work-details { padding-top: 1rem; border-top: 1px solid var(--line); }
+.public-profile-page .work-link-type { padding: .12rem .38rem; border-radius: .3rem; color: var(--deep); background: var(--lavender); }

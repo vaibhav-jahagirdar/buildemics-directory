@@ -133,3 +133,21 @@
 .filterPanel { padding-top: .85rem; border-top: 1px solid var(--line); }
 .filterPanel summary { width: fit-content; color: var(--deep); font-size: .9rem; font-weight: 600; cursor: pointer; }
 .filterPanel[open] .filters { margin-top: 1rem; }
+
+.hero { gap: 0; border-radius: 1.2rem; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.masthead { padding: clamp(1.5rem, 4vw, 3.3rem); color: white; background-color: var(--ink); background-image: linear-gradient(90deg, var(--ink) 24%, rgb(37 40 41 / 91%) 50%, rgb(37 40 41 / 25%)), url('/images/research-lab.jpg'); background-size: cover; background-position: center 42%; }
+.masthead p { color: var(--chalk); max-width: 44ch; }
+.search { box-shadow: none; border: 0; border-radius: 0; padding: clamp(1rem, 2.4vw, 1.65rem); }
+.searchBox { display: flex; align-items: center; gap: .65rem; padding: 0 .85rem; min-width: 0; border: 1px solid var(--input-line); border-radius: .65rem; color: var(--muted); background: white; }
+.searchBox:focus-within { outline: 2px solid var(--spark); outline-offset: 2px; }
+.searchBox svg { flex: none; }
+.searchBox input { min-width: 0; width: 100%; min-height: 2.75rem; border: 0; outline: 0; font: inherit; color: var(--ink); background: transparent; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.filterPanel summary { display: flex; align-items: center; gap: .55rem; color: var(--muted); }
+.filterPanel summary::-webkit-details-marker { display: none; }
+.filterPanel summary::after { content: ''; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.filterPanel[open] summary::after { transform: rotate(225deg); }
+.cardAction { align-items: center; }
+@media (max-width: 38rem) {
+  .masthead { background-image: linear-gradient(90deg, rgb(37 40 41 / 97%), rgb(37 40 41 / 80%)), url('/images/research-lab.jpg'); }
+}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { publicSiteOrigin } from '../../lib/discovery.server';
+import { Search, SlidersHorizontal, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import {
   directoryFields, directoryHref, getDirectory, maxDirectoryPage, parseDirectorySearch,
@@ -29,20 +30,21 @@ export default async function Students({ searchParams }: Props) {
   return (
     <main className={`content-page ${styles.directory} page-enter`}>
       <div className={styles.hero}>
-        <header>
+        <header className={styles.masthead}>
           <h1>Student directory</h1>
-          <p>Explore student research by question, skill, or subject. Open a profile to see the work behind it.</p>
+          <p>Find the people behind student research. Explore their questions, methods, and published work.</p>
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>
-            <label className="profile-field">Search students
+            <label className={styles.searchBox}><Search aria-hidden="true" size={20} />
+              <span className={styles.srOnly}>Search students</span>
               <input type="search" name="q" defaultValue={filters.get('q') ?? ''} maxLength={180}
                 placeholder="Try a name or topic, like climate research" />
             </label>
             <button type="submit" className="auth-button">Search</button>
           </div>
           <details className={styles.filterPanel} open={directoryFields.some(({ name }) => name !== 'q' && filters.has(name))}>
-            <summary>Filter by skill, subject, grade or project</summary>
+            <summary><SlidersHorizontal size={16} />Filter by skill, subject, grade or project</summary>
             <div className={styles.filters}>
               <label className="profile-field">Skill
                 <input name="skill" defaultValue={filters.get('skill') ?? ''} maxLength={100} placeholder="e.g. Python" />
@@ -99,7 +101,7 @@ export default async function Students({ searchParams }: Props) {
               <Link prefetch={false} className={styles.cardLink} href={`/students/${encodeURIComponent(student.slug)}`}
                 aria-label={`View ${student.displayName}’s profile`}>
                 <PublicProfileCard profile={student} />
-                <span className={styles.cardAction} aria-hidden="true">View profile <span>→</span></span>
+                <span className={styles.cardAction} aria-hidden="true">View profile <ArrowUpRight size={17} /></span>
               </Link>
             </li>
           ))}

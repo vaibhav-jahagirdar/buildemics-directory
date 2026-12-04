@@ -1,5 +1,6 @@
 'use client';
 
+import { FileInput, NotebookPen, PanelsTopLeft, Eye, LockKeyhole, Globe2 } from 'lucide-react';
 import styles from '../styles.module.css';
 import { useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -17,10 +18,10 @@ import { profileGenerationKey } from '../../../lib/query-keys';
 export function ProfileEditor() {
   const profile = useProfileEditor();
 
-  return <main className="content-page page-enter">
+  return <main className={`content-page page-enter ${styles.workspace}`}>
     <header className="page-heading">
       <h1>My profile</h1>
-      <p>Build a student profile around your research, projects, and skills.</p>
+      <p>Manage your materials, edit your research profile, and choose what appears in the directory.</p>
     </header>
     {profile.isPending && <p role="status">Opening your profile…</p>}
     {profile.isError && !profile.data && <p className="profile-message" role="alert">{profile.error.message}</p>}
@@ -118,51 +119,65 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
     preview?.displayName && preview.headline && !isDirty;
 
   return <>
-    <section className={`profile-section ${styles.visibilityPanel}`} aria-labelledby="profile-visibility">
-      <div>
-        <h2 id="profile-visibility">Directory visibility</h2>
-        <p className="profile-note">{publication.publishedAt ? 'Published' : 'Private'}
-          {publication.publishedAt && publication.slug &&
-            <> · <a href={`/students/${publication.slug}`}>Open public profile</a></>}
-        </p>
-      </div>
-      <label className={`profile-toggle ${styles.consentToggle}`}>
-        <input type="checkbox" disabled={busy} checked={publication.consent}
-          onChange={(event) => changeConsent(event.target.checked)} />
-        Show my profile in the Buildemics public directory
-      </label>
-    </section>
-    <ProfileMaterials run={generation.data} waitingForRun={generation.isPending && !generation.isError}
-      statusError={generation.isError} onRetryStatus={() => void generation.refetch()}
-      canApply={!busy} replacesEdits={isDirty || revision > 0} onQueued={setRunId} onApply={applySuggestion} />
-    {failure && <p className="profile-message" role="alert">{failure}</p>}
-    {notice && <p className="profile-message" role="status">{notice}</p>}
+    <nav className={styles.workspaceNav} aria-label="Profile workspace">
+      <a href="#source-materials"><FileInput />Materials</a>
+      <a href="#manual-profile"><NotebookPen />Profile details</a>
+      <a href="#card-settings"><PanelsTopLeft />Card settings</a>
+      <a href="#publish-panel"><Eye />Preview &amp; publish</a>
+    </nav>
     <FormProvider {...form}>
-      <div id="manual-profile" className={styles.editorLayout} ref={editorSection} tabIndex={-1}>
-        <form onSubmit={form.handleSubmit(save)}>
-          <ProfileFields disabled={busy} />
-          <CardSettings disabled={busy} />
-          <div className="profile-actions">
-            <button className="auth-button" disabled={busy || (!isDirty && !!draft)}>
-              {saveDraft.isPending ? 'Saving…' : 'Save draft'}
-            </button>
-            <span className="profile-note">{isDirty ? 'Unsaved changes' : draft ? 'Draft saved' : ''}</span>
+      <div className={styles.editorLayout}>
+        <div className={styles.editorColumn}>
+          <ProfileMaterials run={generation.data} waitingForRun={generation.isPending && !generation.isError}
+            statusError={generation.isError} onRetryStatus={() => void generation.refetch()}
+            canApply={!busy} replacesEdits={isDirty || revision > 0} onQueued={setRunId} onApply={applySuggestion} />
+          {failure && <p className="profile-message" role="alert">{failure}</p>}
+          {notice && <p className="profile-message" role="status">{notice}</p>}
+          <div id="manual-profile" ref={editorSection} tabIndex={-1}>
+            <h2 className={styles.sectionTitle}>Profile details</h2>
+            <form onSubmit={form.handleSubmit(save)}>
+              <ProfileFields disabled={busy} />
+              <CardSettings disabled={busy} />
+              <div className={styles.saveBar}>
+                <button className="auth-button" disabled={busy || (!isDirty && !!draft)}>
+                  {saveDraft.isPending ? 'Saving…' : 'Save draft'}
+                </button>
+                <span className="profile-note">{isDirty ? 'Unsaved changes' : draft ? 'Draft saved' : ''}</span>
+              </div>
+            </form>
           </div>
-        </form>
-        <section className="profile-preview" aria-labelledby="preview-heading">
-          <h2 id="preview-heading">Directory card preview</h2>
-          <p className="profile-note">Changes appear here as you edit. Publish a saved draft to update the public card.</p>
-          <p className="profile-note"><a href="#card-settings">Edit card settings</a></p>
-          <LiveCard isBuildemicsResearcher={publication.isBuildemicsResearcher} />
-          {preview &&
-            <details className="profile-section"><summary>Full profile preview from saved draft</summary>
-              <PublicProfileContent profile={preview} preview />
-            </details>}
-          <button type="button" className="auth-button" disabled={busy || !readyToPublish} onClick={publishDraft}>
-            {publish.isPending ? 'Publishing…' : publication.publishedAt ? 'Publish changes' : 'Publish profile'}
-          </button>
-          {!readyToPublish && <p className="profile-note">Save a display name and headline, then turn on directory consent to publish.</p>}
-        </section>
+        </div>
+        <aside id="publish-panel" className={styles.inspector}>
+          <section className="profile-preview" aria-labelledby="preview-heading">
+            <h2 id="preview-heading">Directory card preview</h2>
+            <p className="profile-note">Your directory card updates here as you edit.</p>
+            <LiveCard isBuildemicsResearcher={publication.isBuildemicsResearcher} />
+            <p className="profile-note"><a href="#card-settings">Edit card settings</a></p>
+            {preview &&
+              <details className="profile-section"><summary>Full profile preview from saved draft</summary>
+                <PublicProfileContent profile={preview} preview />
+              </details>}
+          </section>
+          <section className={`profile-section ${styles.visibilityPanel}`} aria-labelledby="profile-visibility">
+            <div>
+              <h2 id="profile-visibility">Directory visibility</h2>
+              <p className={styles.visibilityStatus}>{publication.publishedAt ? <Globe2 size={15} /> : <LockKeyhole size={15} />}{publication.publishedAt ? 'Published' : 'Private'}
+                {publication.publishedAt && publication.slug &&
+                  <> · <a href={`/students/${publication.slug}`}>Open public profile</a></>}
+              </p>
+            </div>
+            <label className={`profile-toggle ${styles.consentToggle}`}>
+              <input type="checkbox" disabled={busy} checked={publication.consent}
+                onChange={(event) => changeConsent(event.target.checked)} />
+              Show my profile in the Buildemics public directory
+            </label>
+
+            <button type="button" className="auth-button" disabled={busy || !readyToPublish} onClick={publishDraft}>
+              {publish.isPending ? 'Publishing…' : publication.publishedAt ? 'Publish changes' : 'Publish profile'}
+            </button>
+            {!readyToPublish && <p className="profile-note">Save a display name and headline, then turn on directory consent to publish.</p>}
+          </section>
+        </aside>
       </div>
     </FormProvider>
   </>;

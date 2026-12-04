@@ -1,5 +1,6 @@
 'use client';
 
+import { FolderOpen, GraduationCap, Link2, Trophy, UserRound } from 'lucide-react';
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import type { CardPreferences, ProfileDraft, ProjectDraft } from '@buildemics/contracts/profile';
 
@@ -84,39 +85,48 @@ function Education() {
   const { control, register, setValue } = useFormContext<DraftFields>();
   const [institution, grade] = useWatch({ control, name: ['institutionName', 'gradeLevel'] });
   return <details className="profile-section" open>
-    <summary>Education and interests</summary>
+    <summary><GraduationCap />Education and interests</summary>
     <div className="profile-grid">
-      <label className="profile-field">School or college
-        <input maxLength={180} {...register('institutionName', {
-          onChange: (event) => {
-            if (!event.target.value.trim()) setValue('showInstitution', false, { shouldDirty: true });
-          },
-        })} />
-      </label>
-      <label className="profile-field">Grade
-        <select {...register('gradeLevel', {
-          setValueAs: (value: string) => value ? Number(value) : null,
-          onChange: (event) => {
-            if (!event.target.value) setValue('showGradeLevel', false, { shouldDirty: true });
-          },
-        })}>
-          <option value="">None</option>
-          {Array.from({ length: 12 }, (_, index) => index + 1).map((level) => <option key={level} value={level}>Grade {level}</option>)}
-        </select>
-      </label>
-      <label className="profile-toggle">
-        <input type="checkbox" disabled={!institution.trim()} {...register('showInstitution')} />Show school or college on my public profile
-      </label>
-      <label className="profile-toggle">
-        <input type="checkbox" disabled={!grade} {...register('showGradeLevel')} />Show grade on my public profile
-      </label>
-      <label className="profile-field">Degree or programme<input maxLength={180} {...register('degreeName')} /></label>
-      <label className="profile-field">Majors<input {...register('majors')} /></label>
+      <div className="education-setting">
+        <label className="profile-field">School or college
+          <input maxLength={180} {...register('institutionName', {
+            onChange: (event) => {
+              if (!event.target.value.trim()) setValue('showInstitution', false, { shouldDirty: true });
+            },
+          })} />
+        </label>
+        <label className="profile-toggle">
+          <input type="checkbox" disabled={!institution.trim()} {...register('showInstitution')} />Show school or college on my public profile
+        </label>
+      </div>
+      <div className="education-setting">
+        <label className="profile-field">Grade
+          <select {...register('gradeLevel', {
+            setValueAs: (value: string) => value ? Number(value) : null,
+            onChange: (event) => {
+              if (!event.target.value) setValue('showGradeLevel', false, { shouldDirty: true });
+            },
+          })}>
+            <option value="">None</option>
+            {Array.from({ length: 12 }, (_, index) => index + 1).map((level) => <option key={level} value={level}>Grade {level}</option>)}
+          </select>
+        </label>
+        <label className="profile-toggle">
+          <input type="checkbox" disabled={!grade} {...register('showGradeLevel')} />Show grade on my public profile
+        </label>
+      </div>
       <label className="profile-field">Subjects<input {...register('subjects')} /></label>
       <label className="profile-field">Skills<input {...register('skills')} /></label>
       <label className="profile-field">Career interests<input {...register('careerInterests')} /></label>
     </div>
     <p className="profile-note">Separate tags with commas.</p>
+    <details className="additional-education">
+      <summary>Degree and majors</summary>
+      <div className="profile-grid">
+        <label className="profile-field">Degree or programme<input maxLength={180} {...register('degreeName')} /></label>
+        <label className="profile-field">Majors<input {...register('majors')} /></label>
+      </div>
+    </details>
   </details>;
 }
 
@@ -155,7 +165,7 @@ function Projects() {
   const { control } = useFormContext<DraftFields>();
   const { fields, append, remove } = useFieldArray({ control, name: 'projects' });
   return <details className="profile-section" open>
-    <summary>Projects and research</summary>
+    <summary><FolderOpen />Projects and research</summary>
     <div className="profile-items">
       {fields.map(({ id }, index) => <Project key={id} index={index} remove={() => remove(index)} />)}
       <button type="button" className="platform-secondary" disabled={fields.length >= 12} onClick={() => append({
@@ -170,7 +180,7 @@ function Achievements() {
   const { control, register } = useFormContext<DraftFields>();
   const { fields, append, remove } = useFieldArray({ control, name: 'achievements' });
   return <details className="profile-section">
-    <summary>Achievements and highlights</summary>
+    <summary><Trophy />Achievements and highlights</summary>
     <div className="profile-items">
       {fields.map(({ id }, index) => {
         const path = `achievements.${index}` as const;
@@ -201,16 +211,16 @@ export function ProfileFields({ disabled }: { disabled: boolean }) {
   const { register } = useFormContext<DraftFields>();
   return <fieldset disabled={disabled} className="profile-fields">
     <section className="profile-section">
-      <h2>Introduction</h2>
+      <h2 className="field-heading"><UserRound />Introduction</h2>
       <div className="profile-grid">
-        <label className="profile-field">Public display name<input maxLength={120} {...register('displayName')} /></label>
-        <label className="profile-field">Headline<input maxLength={200} {...register('headline')} /></label>
+        <label className="profile-field">Public display name<input placeholder="Your name or nickname" maxLength={120} {...register('displayName')} /></label>
+        <label className="profile-field">Headline<input placeholder="What are you investigating or building?" maxLength={200} {...register('headline')} /></label>
       </div>
       <p className="profile-note">Add a display name and headline before publishing. You can use a nickname.</p>
     </section>
     <Education />
     <Projects />
-    <details className="profile-section"><summary>Profile links</summary><Links name="profileLinks" /></details>
+    <details className="profile-section"><summary><Link2 />Profile links</summary><Links name="profileLinks" /></details>
     <Achievements />
   </fieldset>;
 }

@@ -700,7 +700,7 @@ try {
       await editor.getByLabel('Research question (optional)', { exact: true }).nth(1).fill('How do pollen counts change across seasons?');
       await editor.getByLabel('Your contribution', { exact: true }).nth(1).fill('I counted pollen grains and mapped the observations.');
       await editor.getByLabel('Work to feature').selectOption({ label: 'Seasonal pollen map' });
-      const liveCard = editor.locator('.student-card');
+      const liveCard = studentPage.getByRole('region', { name: 'Directory card preview' }).locator('.student-card');
       assert.deepEqual(await liveCard.locator('.profile-tags li').allTextContents(), ['Botany', 'Statistics']);
       await liveCard.getByText('Seasonal pollen map', { exact: true }).waitFor();
       await studentPage.getByRole('button', { name: 'Save draft', exact: true }).click();

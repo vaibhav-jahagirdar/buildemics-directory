@@ -1,5 +1,6 @@
 'use client';
 
+import { CloudUpload, Files, FileText, ShieldCheck } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -11,6 +12,28 @@ import { draftToFields, ProfileFields } from './fields';
 
 type Pdf = { file: File; sourceId?: never; filename: string } | { file?: never; sourceId: string; filename: string };
 type Document = Pdf & { context: string };
+
+function PdfPicker({ title, supporting = false, disabled, onPick }: {
+  title: string; supporting?: boolean; disabled: boolean; onPick: (files: File[]) => void;
+}) {
+  const [dragging, setDragging] = useState(false);
+  const Icon = supporting ? Files : CloudUpload;
+  return <label className={styles.picker} data-dragging={dragging && !disabled}
+    onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
+    onDragLeave={() => setDragging(false)}
+    onDrop={(event) => {
+      event.preventDefault();
+      setDragging(false);
+      if (!disabled) onPick(Array.from(event.dataTransfer.files));
+    }}>
+    <span className={styles.pickerIcon}><Icon size={23} /></span>
+    <strong>{title}</strong>
+    <span>{supporting ? 'Up to 3 PDFs · 5 MB each' : 'One text-readable PDF · 5 MB max'}</span>
+    <span className={styles.pickAction}>Choose {supporting ? 'files' : 'file'} or drop here</span>
+    <input aria-label={title} type="file" multiple={supporting} accept=".pdf,application/pdf" disabled={disabled}
+      onChange={(event) => { onPick(Array.from(event.target.files ?? [])); event.target.value = ''; }} />
+  </label>;
+}
 
 function SuggestionPreview({ result }: { result: NonNullable<ProfileGenerationRun['result']> }) {
   const form = useForm({ defaultValues: draftToFields(result) });
@@ -126,7 +149,7 @@ export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatu
 
   const hasMaterial = Boolean(resume || documents.length || text.trim() || links.trim());
   const finished = run?.state === 'ready' || run?.state === 'failed';
-  return <section className={`profile-section ${styles.materials}`} aria-labelledby="materials-heading">
+  return <section id="source-materials" className={`profile-section ${styles.materials}`} aria-labelledby="materials-heading">
     <header className={styles.materialsHeader}>
       <div>
         <h2 id="materials-heading">AI profile draft</h2>
@@ -135,37 +158,29 @@ export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatu
       <a href="#manual-profile">Edit profile manually</a>
     </header>
     {((!finished && !processing) || parentRunId) && <form onSubmit={generate}>
-      <p className="profile-note">Your materials are private. Azure stores AI responses for follow-up requests. Review the suggestion before saving or publishing.</p>
       {unavailablePdfs.length > 0 && <p className="profile-message">Upload these PDFs again to include them: {unavailablePdfs.join(', ')}.</p>}
       <fieldset className={`profile-fields ${styles.materialFields}`} disabled={locked}>
         <div className="profile-grid">
-          <div className={styles.uploadSlot}>
-            <label className="profile-field">{resume ? 'Replace resume PDF' : 'Resume PDF'} <input type="file" accept=".pdf,application/pdf" onChange={(event) => {
-              const file = event.target.files?.[0] ?? null;
-              change();
-              if (file && !accepts(file)) { setFileError('Choose a PDF up to 5 MB.'); event.target.value = ''; return; }
-              if (file) setResume({ file, filename: file.name });
-              event.target.value = '';
-            }} /></label>
-            <p className="profile-note">One PDF with selectable text, up to 5 MB.</p>
-            {resume && <><p className="profile-note">{resume.filename}</p><button type="button" className="platform-secondary" onClick={() => {
-              change(); setResume(null);
-            }}>Remove resume</button></>}
-          </div>
-          <div className={styles.uploadSlot}>
-            <label className="profile-field">Supporting PDFs <input type="file" multiple accept=".pdf,application/pdf" onChange={(event) => {
-              const picked = Array.from(event.target.files ?? []);
-              change();
-              if (picked.length + documents.length > 3 || picked.some((file) => !accepts(file))) {
-                setFileError('Choose up to three supporting PDFs, each up to 5 MB.');
-              } else {
-                setDocuments([...documents, ...picked.map((file) => ({ file, filename: file.name, context: '' }))]);
-              }
-              event.target.value = '';
-            }} /></label>
-            <p className="profile-note">Up to three supporting PDFs, 5 MB each.</p>
-          </div>
+          <PdfPicker title={resume ? 'Replace resume PDF' : 'Resume PDF'} disabled={locked} onPick={(files) => {
+            if (!files.length) return;
+            change();
+            const [file] = files;
+            if (files.length !== 1 || !file || !accepts(file)) { setFileError('Choose one PDF up to 5 MB.'); return; }
+            setResume({ file, filename: file.name });
+          }} />
+          <PdfPicker title="Supporting PDFs" supporting disabled={locked} onPick={(files) => {
+            if (!files.length) return;
+            change();
+            if (files.length + documents.length > 3 || files.some((file) => !accepts(file))) {
+              setFileError('Choose up to three supporting PDFs, each up to 5 MB.');
+            } else {
+              setDocuments([...documents, ...files.map((file) => ({ file, filename: file.name, context: '' }))]);
+            }
+          }} />
         </div>
+        {resume && <div className={styles.fileRow}><FileText size={18} /><strong>{resume.filename}</strong>
+          <button type="button" className="text-button" onClick={() => { change(); setResume(null); }}>Remove resume</button>
+        </div>}
         {documents.map(({ filename, context }, index) => <div className="profile-item" key={index}>
           <strong>{filename}</strong>
           <label className="profile-field">Replace supporting PDF <input type="file" accept=".pdf,application/pdf" onChange={(event) => {
@@ -194,7 +209,7 @@ export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatu
             <span className="profile-note">Up to 6,000 characters. Include the work you want to highlight.</span>
           </label>
           <label className="profile-field">Links (one per line)
-            <textarea rows={4} maxLength={16500} value={links} onChange={(event) => { change(); setLinks(event.target.value); }} />
+            <textarea rows={4} maxLength={16500} placeholder="https://github.com/your-project" value={links} onChange={(event) => { change(); setLinks(event.target.value); }} />
             <span className="profile-note">Up to eight links. Describe your contribution above because linked pages aren’t read by the AI.</span>
           </label>
         </div>
@@ -203,7 +218,8 @@ export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatu
             placeholder="Lead with my rainfall research and leave out the hackathon." />
           <span className="profile-note">Add new facts under your work or PDF notes so the AI can cite them.</span>
         </label>}
-        <div className="profile-actions">
+        <div className={styles.materialFooter}>
+          <p><ShieldCheck size={18} />Private materials. Azure stores AI responses for follow-up requests.</p>
           <button className="auth-button" disabled={!hasMaterial || locked}>
             {submit.isPending ? 'Uploading…' : parentRunId ? 'Rerun AI draft' : 'Generate draft'}
           </button>
