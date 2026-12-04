@@ -1,8 +1,57 @@
 import { ApiError } from '../api-error.js';
+import type { AuthError } from '@supabase/supabase-js';
 import { pool } from '../db/pool.js';
 import type { AuthLocals } from './types.js';
 
 type SupabaseAuth = AuthLocals['auth'];
+
+export function requireAuthSuccess(error: AuthError | null, failure: ApiError): void {
+  if (!error) return;
+  if (error.status === 429) throw new ApiError('RATE_LIMITED');
+  if (!error.status || error.status >= 500) throw new ApiError('AUTH_UNAVAILABLE');
+  throw failure;
+}
+
+export async function createPasswordAccount(auth: SupabaseAuth, email: string, password: string): Promise<boolean> {
+  const { data, error } = await auth.signUp({ email, password });
+  if (error?.code === 'user_already_exists' || error?.code === 'email_exists') return false;
+  requireAuthSuccess(error, new ApiError('VALIDATION_ERROR', 'Could not create the account. Check your email and password.'));
+  return Boolean(data.session && data.user?.email_confirmed_at);
+}
+
+export async function loginWithPassword(auth: SupabaseAuth, email: string, password: string): Promise<void> {
+  const { data, error } = await auth.signInWithPassword({ email, password });
+  const failure = new ApiError('AUTH_REQUIRED', 'Could not sign in. Check your email and password, and confirm your email if you just registered.');
+  requireAuthSuccess(error, failure);
+  if (!data.session || !data.user?.email_confirmed_at) throw failure;
+}
+
+export async function confirmPasswordAccount(auth: SupabaseAuth, email: string, token: string): Promise<void> {
+  await verifyEmailCode(auth, email, token, 'email');
+}
+
+async function verifyEmailCode(auth: SupabaseAuth, email: string, token: string, type: 'email' | 'recovery') {
+  const { data, error } = await auth.verifyOtp({ email, token, type });
+  const failure = new ApiError('VALIDATION_ERROR', 'This code is invalid or expired. Request a new code and try again.');
+  requireAuthSuccess(error, failure);
+  if (!data.session || !data.user?.email_confirmed_at) throw failure;
+}
+
+export async function sendEmailCode(auth: SupabaseAuth, email: string, purpose: 'confirmation' | 'recovery'): Promise<void> {
+  const { error } = purpose === 'confirmation'
+    ? await auth.resend({ type: 'signup', email })
+    : await auth.resetPasswordForEmail(email);
+  // Both endpoints return the same result whether an email can be sent or the address exists.
+  if (error && (!error.status || error.status >= 500)) console.error('Auth email delivery request failed.');
+}
+
+export async function replacePassword(auth: SupabaseAuth, email: string, token: string, password: string): Promise<void> {
+  await verifyEmailCode(auth, email, token, 'recovery');
+  const { error } = await auth.updateUser({ password });
+  requireAuthSuccess(error, new ApiError('VALIDATION_ERROR', 'Use a different password. Request a new code if this one was used.'));
+  const { error: signOutError } = await auth.signOut({ scope: 'global' });
+  if (signOutError) console.error('Could not revoke Supabase sessions after password reset.');
+}
 
 export async function googleSignInUrl(auth: SupabaseAuth, callbackUrl: string): Promise<string | null> {
   const { data, error } = await auth.signInWithOAuth({

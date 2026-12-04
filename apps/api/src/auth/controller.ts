@@ -1,8 +1,12 @@
 import { ApiError } from '../api-error.js';
 import { requireSameOrigin, sessionUserId } from './http.js';
-import { exchangeGoogleCode, googleSignInUrl, resolveLocalUser, signOut } from './service.js';
+import { confirmPasswordAccount, createPasswordAccount, exchangeGoogleCode, googleSignInUrl, loginWithPassword,
+  replacePassword, resolveLocalUser, sendEmailCode, signOut } from './service.js';
+import { isolatedEmailAuth } from './supabase.js';
 import type { AuthRequest, AuthResponse } from './types.js';
-import { callbackQuery, loginQuery } from './validators.js';
+import { callbackQuery, confirmEmailBody, emailBody, loginQuery, passwordLoginBody, passwordSignupBody,
+  resetPasswordBody } from './validators.js';
+import type { ZodType } from 'zod';
 
 export async function login(req: AuthRequest, res: AuthResponse) {
   const query = loginQuery.safeParse(req.query);
@@ -36,4 +40,47 @@ export async function logout(req: AuthRequest, res: AuthResponse) {
   requireSameOrigin(req, res);
   await signOut(res.locals.auth);
   return res.sendStatus(204);
+}
+
+function readEmailRequest<T>(req: AuthRequest, res: AuthResponse, schema: ZodType<T>, message: string): T {
+  requireSameOrigin(req, res);
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) throw new ApiError('VALIDATION_ERROR', message);
+  return parsed.data;
+}
+
+const invalidCredentials = 'Enter a valid email address and password.';
+const invalidNewPassword = 'Enter a valid email and a password of at least 12 characters and at most 72 bytes.';
+
+export async function emailSignup(req: AuthRequest, res: AuthResponse) {
+  const { email, password } = readEmailRequest(req, res, passwordSignupBody, invalidNewPassword);
+  const signedIn = await createPasswordAccount(res.locals.auth, email, password);
+  res.status(signedIn ? 200 : 202).json({ signedIn });
+}
+
+export async function emailLogin(req: AuthRequest, res: AuthResponse) {
+  const { email, password } = readEmailRequest(req, res, passwordLoginBody, invalidCredentials);
+  await loginWithPassword(res.locals.auth, email, password);
+  res.sendStatus(204);
+}
+
+export async function emailConfirm(req: AuthRequest, res: AuthResponse) {
+  const { email, token } = readEmailRequest(req, res, confirmEmailBody, 'Enter your email address and the code from your email.');
+  await confirmPasswordAccount(res.locals.auth, email, token);
+  res.sendStatus(204);
+}
+
+export function requestEmailCode(purpose: 'confirmation' | 'recovery') {
+  return async (req: AuthRequest, res: AuthResponse) => {
+    const { email } = readEmailRequest(req, res, emailBody, 'Enter a valid email address.');
+    await sendEmailCode(isolatedEmailAuth(res), email, purpose);
+    res.sendStatus(202);
+  };
+}
+
+export async function emailReset(req: AuthRequest, res: AuthResponse) {
+  const { email, token, password } = readEmailRequest(req, res, resetPasswordBody,
+    'Enter your email, password reset code, and a new password of at least 12 characters and at most 72 bytes.');
+  await replacePassword(isolatedEmailAuth(res), email, token, password);
+  res.sendStatus(204);
 }

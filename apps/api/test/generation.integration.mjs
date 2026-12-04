@@ -23,6 +23,21 @@ const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'profile-test', alg: 
 const exchanges = new Map();
 const azureRequests = [];
 const embeddingRequests = [];
+const emailUser = { id: randomUUID(), email: 'student@example.test', email_confirmed_at: '2026-01-01T00:00:00Z' };
+const emailCalls = [];
+let emailPassword = 'a-test-password-123';
+
+function authSession(user) {
+  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  const claims = { iss: process.env.SUPABASE_URL + '/auth/v1', aud: 'authenticated', role: 'authenticated',
+    sub: user.id, exp: Math.floor(Date.now() / 1000) + 600 };
+  const unsigned = [encode({ alg: 'RS256', kid: jwk.kid }), encode(claims)].join('.');
+  return { access_token: unsigned + '.' + sign('sha256', Buffer.from(unsigned), privateKey).toString('base64url'),
+    refresh_token: 'mock-refresh', expires_in: 600, token_type: 'bearer', user };
+}
+
+const emailOps = new Set(['/auth/v1/signup', '/auth/v1/token?grant_type=password', '/auth/v1/verify',
+  '/auth/v1/recover', '/auth/v1/resend', '/auth/v1/user', '/auth/v1/logout?scope=global']);
 const mock = createServer(async (req, res) => {
   res.setHeader('Content-Type', 'application/json');
   if (req.url?.startsWith('/auth/v1/authorize?')) {
@@ -43,14 +58,26 @@ const mock = createServer(async (req, res) => {
     const { auth_code, code_verifier } = JSON.parse(body);
     const expected = exchanges.get(auth_code);
     if (expected === createHash('sha256').update(code_verifier).digest('base64url')) {
-      const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
-      const claims = { iss: process.env.SUPABASE_URL + '/auth/v1', aud: 'authenticated', role: 'authenticated',
-        sub: auth_code, exp: Math.floor(Date.now() / 1000) + 600 };
-      const unsigned = [encode({ alg: 'RS256', kid: jwk.kid }), encode(claims)].join('.');
-      const access_token = unsigned + '.' + sign('sha256', Buffer.from(unsigned), privateKey).toString('base64url');
-      return res.end(JSON.stringify({ access_token, refresh_token: 'mock-refresh', expires_in: 600,
-        token_type: 'bearer', user: { id: auth_code } }));
+      return res.end(JSON.stringify(authSession({ id: auth_code })));
     }
+  }
+  if (emailOps.has(req.url) && ['POST', 'PUT'].includes(req.method)) {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    const input = body ? JSON.parse(body) : {};
+    emailCalls.push({ route: req.url, type: input.type });
+    if (req.url === '/auth/v1/signup') return res.end(JSON.stringify({ ...emailUser, email_confirmed_at: null }));
+    if (req.url === '/auth/v1/recover' || req.url === '/auth/v1/resend') return res.end('{}');
+    if (req.url === '/auth/v1/token?grant_type=password' && input.email === emailUser.email && input.password === emailPassword
+      || req.url === '/auth/v1/verify' && input.email === emailUser.email && input.token === '123456') {
+      return res.end(JSON.stringify(authSession(emailUser)));
+    }
+    if (req.url === '/auth/v1/user' && req.headers.authorization?.startsWith('Bearer ey')) {
+      emailPassword = input.password;
+      return res.end(JSON.stringify(emailUser));
+    }
+    if (req.url === '/auth/v1/logout?scope=global') return res.writeHead(204).end();
+    return res.writeHead(400).end(JSON.stringify({ code: 'invalid_credentials', msg: 'Invalid credentials' }));
   }
   if (req.url === '/openai/v1/embeddings') {
     let body = '';
@@ -123,6 +150,37 @@ async function expect(response, status) {
   return response;
 }
 
+async function testEmailAuth() {
+  const { email } = emailUser;
+  const emailBrowser = browser();
+  const path = '/api/auth/email';
+  await expect(await emailBrowser.request(path + '/signup', 'POST', { email, password: emailPassword }, 'https://other.test'), 403);
+  await expect(await emailBrowser.request(path + '/signup', 'POST', { email, password: 'short' }), 400);
+  assert.equal(emailCalls.length, 0);
+  const signup = await expect(await emailBrowser.request(path + '/signup', 'POST', { email, password: emailPassword }), 202);
+  assert.deepEqual(await signup.json(), { signedIn: false });
+  await expect(await emailBrowser.request('/api/auth/session'), 401);
+  await expect(await emailBrowser.request(path + '/resend', 'POST', { email }), 202);
+  const confirm = await expect(await emailBrowser.request(path + '/confirm', 'POST', { email, token: '123456' }), 204);
+  assert.ok(confirm.headers.getSetCookie().some((cookie) => /HttpOnly/i.test(cookie)));
+  await expect(await emailBrowser.request('/api/auth/session'), 200);
+  const recovery = browser();
+  const oldPassword = emailPassword;
+  await expect(await recovery.request(path + '/recover', 'POST', { email: 'unknown@example.test' }), 202);
+  await expect(await recovery.request(path + '/recover', 'POST', { email }), 202);
+  await expect(await recovery.request(path + '/reset', 'POST', { email, token: '000000', password: 'another-password-456' }), 400);
+  const reset = await expect(await recovery.request(path + '/reset', 'POST', { email, token: '123456', password: 'another-password-456' }), 204);
+  assert.equal(reset.headers.getSetCookie().length, 0);
+  assert.deepEqual(emailCalls.slice(-3), [
+    { route: '/auth/v1/verify', type: 'recovery' },
+    { route: '/auth/v1/user', type: undefined },
+    { route: '/auth/v1/logout?scope=global', type: undefined },
+  ]);
+  await expect(await recovery.request('/api/auth/session'), 401);
+  await expect(await recovery.request(path + '/login', 'POST', { email, password: oldPassword }), 401);
+  await expect(await recovery.request(path + '/login', 'POST', { email, password: emailPassword }), 204);
+  await expect(await recovery.request('/api/auth/session'), 200);
+}
 
 const { getProfileQueue, profileQueue, stopProfileQueue } = await import('../dist/src/generation/queue.js');
 const { getR2Uploads } = await import('../dist/src/integrations/r2.js');
@@ -241,6 +299,7 @@ try {
     try { return (await visitor(endpoint + '/latest')).status === 401; }
     catch (error) { if (!(error instanceof TypeError)) throw error; return false; }
   }, 50);
+  await testEmailAuth();
 
   Object.assign(process.env, {
     R2_ACCOUNT_ID: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', R2_ACCESS_KEY_ID: 'fake', R2_SECRET_ACCESS_KEY: 'fake', R2_BUCKET: 'test-bucket',

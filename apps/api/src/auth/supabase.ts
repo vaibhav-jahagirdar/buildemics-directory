@@ -1,4 +1,5 @@
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
+import { createClient } from '@supabase/supabase-js';
 import type { NextFunction } from 'express';
 import { ApiError } from '../api-error.js';
 import { asyncHandler } from '../middleware/async-handler.js';
@@ -50,3 +51,12 @@ export const requireSupabaseUser = asyncHandler(async (_req: AuthRequest, res: A
   res.locals.supabaseUserId = await verifySession(res.locals.auth, res.locals.authIssuer);
   next();
 });
+
+export function isolatedEmailAuth(res: AuthResponse): AuthResponse['locals']['auth'] {
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+  if (!key) throw new ApiError('AUTH_UNAVAILABLE');
+  // OTP recovery gets its own in-memory session and never writes browser cookies.
+  return createClient(new URL(res.locals.authIssuer).origin, key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  }).auth;
+}
