@@ -45,19 +45,22 @@
 .activeFilters a:hover { border-color: var(--lilac); }
 .activeFilters span { margin-inline-start: 0.2rem; }
 
-.cards { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cards { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.85rem, 1.5vw, 1.25rem); isolation: isolate; position: relative; }
+.cards::before { content: ''; position: absolute; z-index: -1; inset: -.75rem; pointer-events: none; border-radius: 2rem; background: radial-gradient(ellipse at 16% 18%, #ba8cee55, transparent 53%), radial-gradient(ellipse at 92% 66%, #ba8cee40, transparent 55%); }
 
 .cardLink {
+  position: relative;
   height: 100%;
   display: flex;
   min-width: 0;
   flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, #ffffffec, #ffffff99 65%, #f4f2ffb8);
+  backdrop-filter: blur(12px);
   color: var(--ink);
   text-decoration: none;
-  box-shadow: 0 2px 5px rgb(37 40 41 / 4%);
+  box-shadow: inset 0 1px 0 white, 0 0 0 1px rgb(47 26 163 / 9%), 0 5px 16px -9px rgb(47 26 163 / 18%);
   transition: border-color var(--transition), transform var(--transition);
 }
 
@@ -66,6 +69,8 @@
 
 .cardLink :global(.student-card) {
   flex: 1;
+  min-height: 14rem;
+  padding-bottom: 3.75rem;
   margin: 0;
   border: 0;
   border-radius: inherit;
@@ -73,8 +78,14 @@
   box-shadow: none;
 }
 
-.cardAction { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: 0 1rem; padding: .55rem 0 .7rem; border-top: 1px solid var(--line); color: var(--deep); font-size: .8rem; font-weight: 650; }
-.cardLink:is(:hover, :focus-visible) .cardAction { color: var(--spark); }
+.cardLink :global(.profile-tags) { padding-right: 5.8rem; margin-bottom: -2.4rem; min-height: 1.8rem; align-items: center; }
+.cardAction { position: absolute; bottom: 1.2rem; right: 1.25rem; display: inline-flex; align-items: center; gap: .25rem; color: var(--deep); font-size: .77rem; font-weight: 600; }
+.cardAction svg { width: .95rem; }
+.cardLink:is(:hover, :focus-visible) .cardAction { text-decoration: underline; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .cards::before { display: none; }
+  .cardLink { background: var(--surface); backdrop-filter: none; border-color: var(--line); }
+}
 .empty {
   padding: clamp(1.25rem, 4vw, 2rem);
   border: 1px solid var(--line);

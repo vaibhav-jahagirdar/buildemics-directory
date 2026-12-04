@@ -181,28 +181,28 @@ a:hover { color: var(--deep); }
 .student-card {
   display: flex;
   flex-direction: column;
-  gap: .6rem;
-  padding: 1rem;
+  gap: 1.1rem;
+  padding: clamp(1.2rem, 2vw, 1.55rem);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 .student-card-header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .65rem; }
 .student-card-identity { display: grid; gap: .15rem; }
-.student-card .student-monogram { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--deep); color: white; font-size: .94rem; }
+.student-card .student-monogram { width: 2.8rem; height: 2.8rem; border: 1px solid #ffffffb3; border-radius: .95rem; background: linear-gradient(145deg, var(--lavender), #dac9f6); color: var(--deep); box-shadow: inset 0 1px 1px white; font-size: .94rem; }
 .student-card-header > div { min-width: 0; }
 .student-card-header h3 { margin: 0; font-size: 1.13rem; line-height: 1.25; }
 .student-card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .5rem; font-size: .78rem; color: var(--muted); }
 
 .student-card .profile-badge { display: inline-flex; align-items: center; gap: .2rem; margin: 0; padding: .08rem .38rem; font-size: .7rem; }
 .student-card p, .student-card .profile-tags { margin: 0; }
-.student-card-work { display: grid; gap: .18rem; }
-.student-card-work strong { font-size: 1rem; line-height: 1.35; font-weight: 600; }
+.student-card-work { display: grid; gap: .45rem; }
+.student-card-work strong { font-size: clamp(1.16rem, 1.6vw, 1.38rem); line-height: 1.22; letter-spacing: -.035em; font-weight: 610; }
 .student-card-headline, .student-card-detail { color: var(--muted); font-size: .88rem; }
 .student-card-headline, .student-card-work strong, .student-card-work .profile-note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.student-card-detail { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+.student-card-detail { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
 .student-card-artifacts { display: flex; align-items: center; gap: .35rem; font-size: .8rem; color: var(--deep); }
 .student-card .profile-tags { gap: .3rem; margin-top: auto; }
-.student-card .profile-tags li { max-width: 100%; padding: .14rem .5rem; font-size: .75rem; }
+.student-card .profile-tags li { max-width: 100%; padding: .2rem .58rem; font-size: .75rem; color: var(--deep); background: rgb(92 31 208 / 6%); }
 
 .public-profile-back { margin: 0 0 1rem; font-size: 0.9rem; }
 

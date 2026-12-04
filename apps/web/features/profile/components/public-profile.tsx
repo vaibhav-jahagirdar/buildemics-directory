@@ -85,12 +85,12 @@ export function PublicProfileCard({ profile }: { profile: Omit<DirectoryCard, 's
         </div>
       </div>
     </header>
-    {(showHeadline || !project) && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
+    {!project && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
     {project && <div className="student-card-work">
       <strong>{workTitle}</strong>
       {project.researchQuestion && normalized(project.researchQuestion) !== normalized(project.title) &&
         <p className="profile-note">{project.title}</p>}
-      {detail && <p className="student-card-detail">{detail}</p>}
+      {(detail || showHeadline) && <p className="student-card-detail">{detail || profile.headline}</p>}
       {artifacts.length > 0 && <p className="student-card-artifacts"><Paperclip size={14} aria-hidden="true" />{artifacts.map((kind) => resourceTypes[kind]).join(' · ')}</p>}
     </div>}
     {!!skills.length && <Tags tags={skills.slice(0, 4)} />}
