@@ -1,12 +1,12 @@
 # Reviewer guide
 
-Start at **`/students`** and open **Anika Mehta**. The synthetic demo profile shows a featured research question, the student’s contribution, and a public dataset link. No account is needed to browse. The live submission URL and walkthrough recording are pending. For a local review, [start and seed the app](setup.md#local-setup).
+Open the live directory and choose **Anika Mehta (Sample)**. The profile shows a featured research question, the student's contribution, and the public dataset she used. Browse without an account, or choose Student sign-in to try the editor with Google or email. [Live directory](https://buildemics-directory-neon.vercel.app/students) · [Sample profile](https://buildemics-directory-neon.vercel.app/students/anika-mehta-sample-3cee69998b) · [Local setup](setup.md#local-setup)
 
 ## One-minute walkthrough
 
 | Time | What to try | What to look for |
 | --- | --- | --- |
-| 0–10 s | Open `/students`. Search **“Who investigated whether shade from trees keeps city streets cooler?”** and open Anika’s card. | The card leads with the question. The profile shows what the student personally did, and the badge explains programme completion. Live semantic search requires the Azure embedding configuration. |
+| 0–10 s | Open `/students`. Search **“Who investigated whether shade from trees keeps city streets cooler?”** and open Anika’s card. | The card leads with the question. The profile shows what the student personally did. The fictional sample profiles have no programme completion badge. |
 | 10–20 s | Choose **Student sign-in**, then **Continue with Google**. Open **My profile** and enable directory consent. | Consent grants permission to publish. The directory entry appears after the explicit publish step. |
 | 20–35 s | Add [the synthetic résumé](../apps/api/test/fixtures/student-resume.pdf) and paste a sentence about the project. Choose **Generate draft**. | The editor reports progress and makes the suggestion available for review. For a recorded walkthrough, prepare a completed result before recording or cut the wait. |
 | 35–50 s | Review the suggestion, correct a field, pick the work to feature, then **Save draft** and **Publish profile**. | The card preview follows the student’s choices. The published page reflects the saved revision. |

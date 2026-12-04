@@ -6,8 +6,8 @@ export const dynamic = 'force-dynamic';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: '/api/' },
-      { userAgent: 'OAI-SearchBot', allow: '/', disallow: '/api/' },
+      { userAgent: '*', disallow: '/api/' },
+      { userAgent: 'OAI-SearchBot', disallow: '/api/' },
       { userAgent: 'GPTBot', disallow: '/' },
     ],
     sitemap: `${publicSiteOrigin()}/sitemap.xml`,

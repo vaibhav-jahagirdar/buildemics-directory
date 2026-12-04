@@ -32,7 +32,8 @@ export async function testDiscovery({ signIn, expect, visitor, pool, origin }) {
   }), 400);
   const saved = await (await expect(await signedIn.request('/api/profiles/me/draft', 'PUT', { content, revision: 0 }), 200)).json();
   const robots = await (await expect(await visitor('/robots.txt'), 200)).text();
-  assert.match(robots, /User-Agent: OAI-SearchBot\s+Allow: \/\s+Disallow: \/api\//i);
+  assert.match(robots, /User-Agent: OAI-SearchBot\s+Disallow: \/api\//i);
+  assert.doesNotMatch(robots, /^Allow: \/[ \t]*$/im);
   assert.match(robots, /User-Agent: GPTBot\s+Disallow: \//i);
   assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'));
 
