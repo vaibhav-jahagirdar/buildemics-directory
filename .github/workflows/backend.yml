@@ -1,0 +1,107 @@
+name: Backend
+
+on:
+  pull_request:
+    paths: &backend_paths
+      - apps/api/**
+      - apps/web/package.json
+      - shared/**
+      - .dockerignore
+      - .github/workflows/backend.yml
+      - package.json
+      - package-lock.json
+      - tsconfig.base.json
+  push:
+    branches: [main]
+    paths: *backend_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:generation --workspace @buildemics/api
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: buildemics-azure-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AZURE_GROUP: buildemics-prod
+      ACR_NAME: buildemicsdirprod7416
+      ACR_HOST: buildemicsdirprod7416.azurecr.io
+      MIGRATION_JOB: buildemics-migrate-us
+      API_APP: buildemics-api
+      WORKER_APP: buildemics-worker
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: azure/login@8216e11d8cd9b42fe925c852af8e76311ff067ac # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Publish backend image
+        id: image
+        run: |
+          az acr login --name "$ACR_NAME" --only-show-errors
+          image="$ACR_HOST/backend:$GITHUB_SHA-$GITHUB_RUN_ATTEMPT"
+          docker build --file apps/api/Dockerfile --tag "$image" .
+          docker push "$image"
+          digest_ref="$(docker inspect --format '{{index .RepoDigests 0}}' "$image")"
+          [[ "$digest_ref" == "$ACR_HOST/backend@sha256:"* ]]
+          echo "ref=$digest_ref" >> "$GITHUB_OUTPUT"
+      - name: Apply database migrations
+        env:
+          IMAGE: ${{ steps.image.outputs.ref }}
+        run: |
+          az containerapp job update -g "$AZURE_GROUP" -n "$MIGRATION_JOB" --image "$IMAGE" -o none --only-show-errors
+          execution="$(az containerapp job start -g "$AZURE_GROUP" -n "$MIGRATION_JOB" --query name -o tsv --only-show-errors)"
+          test -n "$execution"
+          for attempt in {1..60}; do
+            state="$(az containerapp job execution list -g "$AZURE_GROUP" -n "$MIGRATION_JOB" \
+              --query "[?name=='$execution'].properties.status | [0]" -o tsv --only-show-errors)"
+            case "$state" in
+              Succeeded) exit 0 ;;
+              Failed|Stopped|Degraded) echo "Migration $execution ended with status $state." >&2; exit 1 ;;
+            esac
+            sleep 5
+          done
+          echo "Migration $execution did not finish in time." >&2
+          exit 1
+      - name: Roll out API and worker
+        env:
+          IMAGE: ${{ steps.image.outputs.ref }}
+        run: |
+          for app in "$WORKER_APP" "$API_APP"; do
+            az containerapp update -g "$AZURE_GROUP" -n "$app" --image "$IMAGE" -o none --only-show-errors
+            revision="$(az containerapp show -g "$AZURE_GROUP" -n "$app" --query properties.latestRevisionName -o tsv --only-show-errors)"
+            actual="$(az containerapp revision show -g "$AZURE_GROUP" -n "$app" --revision "$revision" \
+              --query properties.template.containers[0].image -o tsv --only-show-errors)"
+            test "$actual" = "$IMAGE"
+            for attempt in {1..45}; do
+              ready="$(az containerapp show -g "$AZURE_GROUP" -n "$app" --query properties.latestReadyRevisionName -o tsv --only-show-errors)"
+              if [[ "$ready" == "$revision" ]]; then break; fi
+              sleep 5
+            done
+            test "$ready" = "$revision"
+          done
+          host="$(az containerapp show -g "$AZURE_GROUP" -n "$API_APP" --query properties.configuration.ingress.fqdn -o tsv --only-show-errors)"
+          test -n "$host"
+          curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 45 "https://$host/readyz"
+          curl --fail --silent --show-error --max-time 45 "https://$host/api/directory" | jq -e '.students | type == "array"' >/dev/null

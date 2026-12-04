@@ -29,6 +29,7 @@ async function openProfileQueue(): Promise<PgBoss> {
   const boss = new PgBoss({
     schema: 'pgboss', application_name: 'buildemics-profile-queue',
     connectionTimeoutMillis: 5000, max: 4, schedule: false,
+    createSchema: process.env.PGBOSS_CREATE_SCHEMA !== 'false',
   });
   boss.on('error', () => console.error('Profile generation queue error.'));
   const settings = {

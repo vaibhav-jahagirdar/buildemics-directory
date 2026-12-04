@@ -10,3 +10,4 @@ npm-debug.log*
 
 # Keep the supplied assignment brief local.
 /docs/Buildemics_Tech_Intern_Assignment.pdf
+.vercel
