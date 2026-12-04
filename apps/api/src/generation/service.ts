@@ -11,7 +11,7 @@ import { validateSources } from './inputs.js';
 import type { GenerationInput } from './inputs.js';
 import { getProfileQueue, profileQueue, queueDb } from './queue.js';
 
-export const promptVersion = 'profile-evidence-v4';
+export const promptVersion = 'profile-evidence-v5';
 export type FailureCode = 'unreadable_pdf' | 'pdf_missing' | 'pdf_integrity_failed' | 'invalid_model_output' | 'generation_unavailable';
 export type Evidence = { fieldPath: string; sourceId: string };
 export type GenerationOutcome = { result: ProfileDraft; evidence: Evidence[]; omittedClaims: number; providerResponseId?: string } | { failureCode: FailureCode };

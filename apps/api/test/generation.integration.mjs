@@ -251,7 +251,7 @@ const { getR2Uploads } = await import('../dist/src/integrations/r2.js');
 const { registerProfileGenerationWorker } = await import('../dist/src/generation/worker.js');
 const { ApiError } = await import('../dist/src/api-error.js');
 const { createAzureRawResponses, createAzureEmbeddings } = await import('../dist/src/integrations/azure-openai.js');
-const { emptyProfile, validateCandidate, groundedProfile } = await import('../dist/src/generation/model.js');
+const { emptyProfile, generatedShape, validateCandidate, groundedProfile } = await import('../dist/src/generation/model.js');
 const { purgeGenerationPayloads } = await import('../dist/src/generation/checkpoints.js');
 
 const endpoint = '/api/profiles/me/generations';
@@ -313,8 +313,60 @@ function assertArtifactEvidence() {
   const grounded = groundedProfile(candidate.draft, supported, [{ sourceId: 'source_4', kind: 'text', note: '', text, url: null }]);
   assert.deepEqual(grounded.projects[0].links, [{ kind: 'poster', url: artifactUrl, label: 'Poster', isPublic: false }]);
 }
+
+function assertRecoveredProjectTitle() {
+  const url = 'https://example.test/quiet-route-poster';
+  const reference = 'https://example.test/public-street-map';
+  const title = 'Quiet Route (QGIS)';
+  const question = 'Which route has fewer noisy crossings?';
+  const profile = { ...emptyProfile(), projects: [{
+    kind: 'research', title, description: '', contribution: '', researchQuestion: question,
+    resultOrDeliverable: '', completedOn: '', topics: [], isPublic: false, isCardFeatured: false,
+    links: [{ kind: 'poster', url, label: 'Our draft poster', isPublic: false },
+      { kind: 'other', url: reference, label: 'Street map (reference)', isPublic: false }],
+  }] };
+  const passage = `Quiet Route\n(QGIS): I marked noisy crossings. ${question} Our draft poster: ${url}. We used this map as a reference: ${reference}`;
+  const sources = [
+    { sourceId: 'source_0', kind: 'text', text: passage, note: '', url: null },
+    { sourceId: 'source_1', kind: 'link', text: '', note: '', url },
+  ];
+  const evidence = [
+    { fieldPath: 'projects.0.title', sourceId: 'source_0', quote: 'Quiet Route (ArcGIS)' },
+    { fieldPath: 'projects.0.researchQuestion', sourceId: 'source_0', quote: question },
+    { fieldPath: 'projects.0.links.0', sourceId: 'source_1', quote: url },
+  ];
+  const output = raw({ profile, evidence }).toString();
+  assert.equal(validateCandidate(output, sources).availableClaims.length, 1);
+  const candidate = validateCandidate(output, sources, generatedShape, true);
+  const [titleClaim] = candidate.availableClaims;
+  assert.equal(titleClaim.value, title);
+  assert.equal(titleClaim.projectKind, 'research');
+  assert.equal(titleClaim.evidence[0].quote, title);
+  assert.match(titleClaim.evidence[0].surroundingExcerpt, /I marked noisy crossings/);
+  const linkClaim = candidate.availableClaims.find(({ fieldPath }) => fieldPath === 'projects.0.links.0');
+  assert.equal(linkClaim.evidence[0].sourceId, 'source_0');
+  assert.match(linkClaim.evidence[0].surroundingExcerpt, /Our draft poster/);
+  const referenceClaim = candidate.availableClaims.find(({ fieldPath }) => fieldPath === 'projects.0.links.1');
+  assert.equal(referenceClaim.value.kind, 'reference');
+  assert.match(referenceClaim.evidence[0].surroundingExcerpt, /used this map as a reference/);
+  assert.deepEqual(validateCandidate(output, [sources[1]], generatedShape, true).availableClaims, []);
+
+  const verified = new Set(candidate.availableClaims.map(({ fieldPath }) => fieldPath));
+  const accepted = groundedProfile(candidate.draft, verified, sources, true, true);
+  assert.equal(accepted.projects[0].researchQuestion, question);
+  assert.deepEqual(accepted.profileLinks, []);
+  verified.delete('projects.0.title');
+  const rejected = groundedProfile(candidate.draft, verified, sources, true, true);
+  assert.deepEqual(rejected.projects, []);
+  assert.equal(rejected.profileLinks[0].url, url);
+
+  const nearMatch = [{ ...sources[0], text: passage.replace('Quiet Route', 'UnQuiet Route') }];
+  assert.ok(!validateCandidate(output, nearMatch, generatedShape, true).availableClaims.some(({ fieldPath }) =>
+    fieldPath === 'projects.0.title'));
+}
 assertArtifactEvidence();
 assertResearchQuestionEvidence();
+assertRecoveredProjectTitle();
 
 function submission(requestId, { text = 'Asha studies rainfall using Python. Participated in the climate hackathon. Email asha@example.test.', includePdf = true } = {}) {
   const data = new FormData();

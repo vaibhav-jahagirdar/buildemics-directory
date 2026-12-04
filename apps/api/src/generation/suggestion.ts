@@ -5,7 +5,13 @@ import { createAzureRawResponses } from '../integrations/azure-openai.js';
 import { readAzureOpenAIConfig } from '../integrations/config.js';
 import { getR2Uploads } from '../integrations/r2.js';
 import { enterStage, findResponse, saveExtraction, saveResponse } from './checkpoints.js';
-import { cleanForModel, formatFor, generatedShape, generationInstructions, legacyGeneratedShape, legacyGenerationInstructions, researchGeneratedShape, researchGenerationInstructions, showcaseVerificationInstructions, groundedProfile, linkOnlyDraft, refinementInstructions, storedResponseId, submittedLinks, validateCandidate, verificationInstructions, verificationShape, verifyDecisions, visibleClaimPath } from './model.js';
+import {
+  cleanForModel, formatFor, generatedShape, generationInstructions, groundedProfile, legacyGeneratedShape,
+  legacyGenerationInstructions, linkOnlyDraft, projectGenerationInstructions, projectVerificationInstructions,
+  refinementInstructions, researchGeneratedShape, researchGenerationInstructions, showcaseVerificationInstructions,
+  storedResponseId, submittedLinks, validateCandidate, verificationInstructions, verificationShape, verifyDecisions,
+  visibleClaimPath,
+} from './model.js';
 import type { Material } from './model.js';
 import { findGenerationSources, promptVersion, sha256 } from './service.js';
 import type { FailureCode, GenerationOutcome, Phase, RunRow } from './service.js';
@@ -97,8 +103,9 @@ export async function generateProfileSuggestion(
   }
 
   const currentPrompt = run.prompt_version === promptVersion;
+  const showcasePrompt = currentPrompt || run.prompt_version === 'profile-evidence-v4';
   const researchPrompt = run.prompt_version === 'profile-evidence-v3';
-  const stableIds = currentPrompt || researchPrompt || run.prompt_version === 'profile-evidence-v2';
+  const stableIds = showcasePrompt || researchPrompt || run.prompt_version === 'profile-evidence-v2';
   const materials = assembleContext(sources, stableIds);
   const sourceIds = new Map(sources.map((source) => [materialId(source, stableIds), source.id]));
   if (!materials.some((source) => source.text || source.note)) {
@@ -144,22 +151,25 @@ export async function generateProfileSuggestion(
     return bytes.toString('utf8');
   }
 
-  const instructions = currentPrompt ? generationInstructions : researchPrompt ? researchGenerationInstructions : legacyGenerationInstructions;
-  const shape = currentPrompt ? generatedShape : researchPrompt ? researchGeneratedShape : legacyGeneratedShape;
+  const instructions = currentPrompt ? projectGenerationInstructions : showcasePrompt ? generationInstructions
+    : researchPrompt ? researchGenerationInstructions : legacyGenerationInstructions;
+  const verification = currentPrompt ? projectVerificationInstructions : showcasePrompt ? showcaseVerificationInstructions
+    : verificationInstructions;
+  const shape = showcasePrompt ? generatedShape : researchPrompt ? researchGeneratedShape : legacyGeneratedShape;
   const rawCandidate = await model('generate', stableIds ? `${instructions} ${refinementInstructions}` : instructions,
     stableIds ? { materials, guidance: cleanForModel(run.refinement_note ?? '') } : { materials },
     formatFor('profile_candidate', shape));
-  const candidate = validateCandidate(rawCandidate, materials, shape);
+  const candidate = validateCandidate(rawCandidate, materials, shape, currentPrompt);
   if (!candidate) return { failureCode: 'invalid_model_output' };
 
   const sourceNotes = materials.filter(({ note }) => note !== '').map(({ sourceId, note }) => ({ sourceId, note }));
   const supported = candidate.availableClaims.length
-    ? verifyDecisions(await model('verify', currentPrompt ? showcaseVerificationInstructions : verificationInstructions, { claims: candidate.availableClaims, sourceNotes },
+    ? verifyDecisions(await model('verify', verification, { claims: candidate.availableClaims, sourceNotes },
       formatFor('profile_claim_decisions', verificationShape)), candidate.availableClaims)
     : new Set<string>();
   if (!supported) return { failureCode: 'invalid_model_output' };
 
-  const result = groundedProfile(candidate.draft, supported, materials, currentPrompt);
+  const result = groundedProfile(candidate.draft, supported, materials, showcasePrompt, currentPrompt);
   const evidence = candidate.availableClaims.flatMap((claim) => {
     const fieldPath = visibleClaimPath(claim.fieldPath, supported);
     return fieldPath ? claim.evidence.flatMap(({ sourceId }) => {
