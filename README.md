@@ -11,7 +11,7 @@ Explore what students investigated and built. Students turn a résumé or projec
 | Run the app or prepare a deployment | [Setup and deployment](docs/setup.md) |
 | Inspect the semantic-search results | [Directory benchmark](docs/directory-benchmark.md) |
 
-**Live on Vercel and Azure.** The Chromium suite covers signup through publication and withdrawal using simulated OAuth, storage, and profile generation. The live API uses private Azure PostgreSQL, and the Azure worker runs profile generation and embedding jobs. Live Google sign-in and the recorded walkthrough are pending. [Live directory](https://buildemics-directory.vercel.app/students)
+**Live on Vercel and Azure.** The Chromium suite covers signup through publication and withdrawal using simulated OAuth, storage, and profile generation. The live API uses private Azure PostgreSQL, and the Azure worker runs profile generation and embedding jobs. Live Google sign-in and the recorded walkthrough are pending. [Live directory](https://buildemics-directory-neon.vercel.app/students)
 
 ## Assignment coverage
 
@@ -23,7 +23,7 @@ Explore what students investigated and built. Students turn a résumé or projec
 | Feature Buildemics students | Staff grant the visible **Buildemics Researcher** badge for programme completion. Badged students appear first on browse. Search qualifies matches before applying badge priority within strong groups. |
 | Make profiles readable and citable | Public pages have stable URLs, canonical tags, and `ProfilePage` / `Person` JSON-LD. `/sitemap.xml` lists published profiles, and `/robots.txt` and `/llms.txt` help crawlers find them. |
 | Apply the brand and support mobile | Inter, the Buildemics palette, responsive cards, and a live card preview in the editor. |
-| Deploy on a public URL | Next.js runs on Vercel and uses the Azure API. [Live site](https://buildemics-directory.vercel.app/) · [Deployment setup](docs/setup.md#deployment) |
+| Deploy on a public URL | Next.js runs on Vercel and uses the Azure API. [Live site](https://buildemics-directory-neon.vercel.app/) · [Deployment setup](docs/setup.md#deployment) |
 
 The optional work includes **hybrid semantic search**, field and card visibility controls, synthetic demo profiles, and **Share / Copy link** with a branded Open Graph image. The featured-work showcase highlights the research question, the student’s contribution, the method, the result, and public artifacts.
 

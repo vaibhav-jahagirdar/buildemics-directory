@@ -60,7 +60,7 @@ The integration suite uses a temporary PostgreSQL instance with pgvector. It use
 
 ### Azure backend and Vercel frontend
 
-The Next.js site runs on Vercel. The API and worker run in Central US in the `buildemics-prod` resource group. The deployment uses Azure Container Apps and a private PostgreSQL 16 Flexible Server. [Live site](https://buildemics-directory.vercel.app/) · [API readiness check](https://buildemics-api.livelyisland-6aeaf656.centralus.azurecontainerapps.io/readyz)
+The Next.js site runs on Vercel. The API and worker run in Central US in the `buildemics-prod` resource group. The deployment uses Azure Container Apps and a private PostgreSQL 16 Flexible Server. [Live site](https://buildemics-directory-neon.vercel.app/) · [API readiness check](https://buildemics-api.livelyisland-6aeaf656.centralus.azurecontainerapps.io/readyz)
 
 The [backend Dockerfile](../apps/api/Dockerfile) builds the Express API, pg-boss worker, and migration command into one image. Deploy the image to Azure Container Registry and use its digest for both Container Apps and the manual migration job.
 
@@ -76,10 +76,12 @@ Vercel uses `apps/web` as the root directory and includes the shared workspace f
 
 ```dotenv
 API_ORIGIN=https://buildemics-api.livelyisland-6aeaf656.centralus.azurecontainerapps.io
-PUBLIC_SITE_URL=https://buildemics-directory.vercel.app
+PUBLIC_SITE_URL=https://buildemics-directory-neon.vercel.app
 ```
 
-GitHub's [backend workflow](../.github/workflows/backend.yml) runs PostgreSQL integration tests on pull requests and matching pushes to `main`. A passing run on `main` uses a federated Azure identity to publish an image, run the migration job, then deploy the same image digest to the worker and API. It waits for both revisions and checks API readiness. The [frontend workflow](../.github/workflows/frontend.yml) checks the Next.js production build.
+GitHub's [backend workflow](../.github/workflows/backend.yml) runs PostgreSQL integration tests on pull requests and matching pushes to `main`. A passing run on `main` uses a federated Azure identity to publish an image, run the migration job, then deploy the same image digest to the worker and API. It waits for both revisions and checks API readiness.
+
+The [frontend workflow](../.github/workflows/frontend.yml) checks the Next.js production build. A passing run on `main` deploys to Vercel and checks the server-rendered directory and same-origin API proxy. Configure `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository variables and store the project-scoped `VERCEL_TOKEN` as a GitHub Actions secret.
 
 ### Other hosting
 
