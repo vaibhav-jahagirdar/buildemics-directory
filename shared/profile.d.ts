@@ -76,6 +76,9 @@ type PublicLink = Pick<ProfileLink<string>, 'kind' | 'label' | 'url'>;
 
 export type PublicCardProject = Pick<ProjectDraft, 'kind' | 'title'> & {
   researchQuestion: string | null;
+  contribution: string | null;
+  resultOrDeliverable: string | null;
+  description: string | null;
   artifactKinds: ProjectLinkKind[];
 };
 

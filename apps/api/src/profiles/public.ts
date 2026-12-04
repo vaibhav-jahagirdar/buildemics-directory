@@ -4,6 +4,7 @@ import { pool } from '../db/pool.js';
 export const publicCardProjectJoin = `
   LEFT JOIN LATERAL (
     SELECT jsonb_build_object('kind', w.kind, 'title', w.title, 'researchQuestion', w.research_question, 'resultOrDeliverable', w.result_or_deliverable,
+      'contribution', w.contribution, 'description', w.description,
       'artifactKinds', ARRAY(SELECT DISTINCT l.kind FROM public_student_project_links l WHERE l.project_id = w.id)) AS project
     FROM public_student_projects w WHERE p.card_show_work AND w.profile_user_id = p.user_id
     ORDER BY w.is_card_featured DESC, w.sort_order, w.id

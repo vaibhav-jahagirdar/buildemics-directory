@@ -91,6 +91,7 @@ export async function testDiscovery({ signIn, expect, visitor, pool, origin }) {
   const directory = await (await expect(await visitor('/students?q=Atlas+%5BDiscovery%5D'), 200)).text();
   assert.match(directory, /How does shade change the rate of soil drying\?/);
   assert.match(directory, /Paper · Poster/);
+  assert.ok(directory.includes(content.projects[1].contribution));
   assert.doesNotMatch(directory, /private-working-notes/);
   for (const kind of ['paper', 'poster', 'code']) assert.ok(showcase.includes('https://example.test/soil-' + kind));
   assert.doesNotMatch(html, /private-working-notes|Private working notes/);

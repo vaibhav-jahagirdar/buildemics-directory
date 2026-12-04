@@ -68,19 +68,27 @@ export function PublicProfileCard({ profile }: { profile: Omit<DirectoryCard, 's
     (title) => normalized(title) === normalized(profile.headline),
   );
 
+  const detail = [project?.contribution, project?.resultOrDeliverable, project?.description].find(
+    (value) => value?.trim() && ![workTitle, project?.title, profile.headline].some(
+      (shown) => normalized(shown) === normalized(value),
+    ),
+  );
+
   return <article className="student-card">
     <header className="student-card-header">
-      <Monogram name={profile.displayName} />
-      <div><h3>{profile.displayName || 'Your public name'}</h3>
-      <div className="student-card-meta">
-        {education && <span>{education}</span>}
-      {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
-      </div></div>
+      <div className="student-card-identity">
+        <Monogram name={profile.displayName} />
+        {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
+      </div>
+      <h3>{profile.displayName || 'Your public name'}</h3>
+      {education && <p className="student-card-meta">{education}</p>}
     </header>
     {(showHeadline || !project) && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
     {project && <div className="student-card-work">
       <strong>{workTitle}</strong>
-      {project.researchQuestion && normalized(project.researchQuestion) !== normalized(project.title) && <p className="profile-note student-card-project-title">{project.title}</p>}
+      {detail ? <p className="student-card-detail">{detail}</p> :
+        project.researchQuestion && normalized(project.researchQuestion) !== normalized(project.title) &&
+          <p className="student-card-detail">{project.title}</p>}
       {artifacts.length > 0 && <p className="student-card-artifacts"><Paperclip size={14} aria-hidden="true" />{artifacts.map((kind) => resourceTypes[kind]).join(' · ')}</p>}
     </div>}
     {!!skills.length && <Tags tags={skills.slice(0, 4)} />}

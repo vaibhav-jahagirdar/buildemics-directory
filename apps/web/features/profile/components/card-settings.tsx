@@ -109,6 +109,8 @@ export function LiveCard({ isBuildemicsResearcher }: { isBuildemicsResearcher: b
     skills: [...new Set(cardSkills)],
     isBuildemicsResearcher,
     project: featured && preferences.showWork ? { kind: featured.kind, title: featured.title.trim(), researchQuestion: featured.researchQuestion.trim() || null,
+      contribution: featured.contribution.trim() || null, description: featured.description.trim() || null,
+      resultOrDeliverable: featured.resultOrDeliverable.trim() || null,
       artifactKinds: [...new Set(featured.links.filter(({ isPublic, url }) => isPublic && url.trim()).map(({ kind }) => kind))] } : null,
   }} />;
 }

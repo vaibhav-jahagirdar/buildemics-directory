@@ -42,6 +42,8 @@ function preview(content: ProfileDraft, state: Publication): PublicProfile {
     profileLinks: publicLinks(content.profileLinks),
     cardProject: featured && content.cardPreferences?.showWork !== false ? {
       title: featured.title, kind: featured.kind, researchQuestion: nullable(featured.researchQuestion ?? ''),
+      contribution: nullable(featured.contribution), description: nullable(featured.description),
+      resultOrDeliverable: nullable(featured.resultOrDeliverable ?? ''),
       artifactKinds: [...new Set(featured.links.filter(({ isPublic }) => isPublic).map(({ kind }) => kind))],
     } : null,
     projects: publicProjects.map((project) => ({
