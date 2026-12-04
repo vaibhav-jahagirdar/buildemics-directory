@@ -24,6 +24,14 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function Students({ searchParams }: Props) {
   const { filters, page } = parseDirectorySearch(await searchParams);
   const result = await getDirectory(filters, page);
+  const suggestedSkills = new Map<string, string>();
+  if (!filters.size) {
+    for (const skill of result?.students.flatMap(({ skills }) => skills) ?? []) {
+      const name = skill.trim();
+      if (name) suggestedSkills.set(name.toLowerCase(), name);
+      if (suggestedSkills.size === 3) break;
+    }
+  }
   const canGoBack = page > 1;
   const canGoForward = page < maxDirectoryPage && Boolean(result?.hasNextPage);
 
@@ -31,20 +39,19 @@ export default async function Students({ searchParams }: Props) {
     <main className={`content-page ${styles.directory} page-enter`}>
       <div className={styles.hero}>
         <header>
-          <span className={styles.kicker}>Student directory</span>
-          <h1>Explore what students <em>investigated and built.</em></h1>
-          <p>Search by name, skill, or subject to discover a student’s work.</p>
+          <h1>Explore student <span>work</span></h1>
+          <p>Search by student, skill, or research question.</p>
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>
             <label className={styles.searchBox}><Search aria-hidden="true" size={20} />
               <span className={styles.srOnly}>Search students</span>
               <input type="search" name="q" defaultValue={filters.get('q') ?? ''} maxLength={180}
-                placeholder="Try a topic, like urban heat" />
+                placeholder="Search the directory…" />
             </label>
             <button type="submit" className="auth-button">Search</button>
           </div>
-          <details className={styles.filterPanel} open={directoryFields.some(({ name }) => name !== 'q' && filters.has(name))}>
+          <details className={styles.filterPanel}>
             <summary><SlidersHorizontal size={16} />Filters</summary>
             <div className={styles.filters}>
               <label className="profile-field">Skill
@@ -67,16 +74,11 @@ export default async function Students({ searchParams }: Props) {
             </div>
           </details>
         </form>
-      </div>
-
-      <section aria-labelledby="directory-results">
-        <div className={styles.resultHeader}>
-          <div className={styles.resultTitle}><h2 id="directory-results">{filters.size > 0 ? 'Search results' : 'Browse students'}</h2>
-            {result && <span>{result.students.length} {result.students.length === 1 ? 'profile' : 'profiles'}{(canGoBack || canGoForward) && ' on this page'}</span>}
-          </div>
-          {filters.size > 0 ? <Link href="/students">Clear search and filters</Link> :
-            <span className={styles.badgeKey}>Buildemics Researcher · Programme completed</span>}
-        </div>
+        {suggestedSkills.size > 0 && <nav className={styles.skillRow} aria-label="Suggested skills">
+          <span>Try a skill</span>
+          {Array.from(suggestedSkills.values(), (skill) =>
+            <Link key={skill} href={directoryHref(new URLSearchParams({ skill }))}>{skill}</Link>)}
+        </nav>}
         {filters.size > 0 && (
           <ul className={styles.activeFilters} aria-label="Active search and filters">
             {directoryFields.flatMap(({ name, label }) => {
@@ -91,6 +93,16 @@ export default async function Students({ searchParams }: Props) {
             })}
           </ul>
         )}
+      </div>
+
+      <section aria-labelledby="directory-results">
+        <div className={styles.resultHeader}>
+          <div className={styles.resultTitle}><h2 id="directory-results">{filters.size > 0 ? 'Search results' : 'Browse students'}</h2>
+            {result && <span>{result.students.length} {result.students.length === 1 ? 'profile' : 'profiles'}{(canGoBack || canGoForward) && ' on this page'}</span>}
+          </div>
+          {filters.size > 0 ? <Link href="/students">Clear search and filters</Link> :
+            <span className={styles.badgeKey}>Buildemics Researcher · Programme completed</span>}
+        </div>
         {!result && <div className={styles.empty} role="status">
           <h3>The directory is temporarily unavailable</h3>
           <p><a href={directoryHref(filters, page)}>Try again</a></p>

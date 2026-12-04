@@ -1,11 +1,14 @@
 .directory { display: grid; gap: 2rem; padding-top: clamp(1rem, 3vw, 2.2rem); }
-.hero { display: grid; gap: clamp(1rem, 2vw, 1.7rem); padding: clamp(1.1rem, 3.3vw, 2.65rem); border-radius: 1.5rem; border: 1px solid #ded8ed; background: radial-gradient(ellipse at 98% 0%, #ba8cee40, transparent 60%), linear-gradient(115deg, #fff, var(--lavender)); }
+.hero { display: grid; gap: .9rem; background: var(--chalk); }
 .badgeKey { font-size: .75rem; color: var(--muted); }
-.kicker { font-size: .75rem; font-weight: 700; color: var(--deep); }
-.kicker { display: block; margin-bottom: .65rem; }
 .hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.03; letter-spacing: -.06em; font-weight: 650; }
 .hero header p { max-width: 76ch; margin: .6rem 0 0; color: var(--muted); font-size: .9rem; }
-.hero h1 em { font-style: normal; color: var(--spark); }
+.hero h1 span { position: relative; display: inline-block; }
+.hero h1 span::after { content: ''; position: absolute; bottom: -.08em; left: .04em; width: 78%; height: .08em; background: var(--spark); border-radius: 1em; transform: rotate(-3deg); }
+.skillRow { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; font-size: .84rem; color: var(--muted); }
+.skillRow span { margin-right: .2rem; }
+.skillRow a { padding: .23rem .68rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--deep); text-decoration: none; overflow-wrap: anywhere; }
+.skillRow a:hover { border-color: var(--lilac); background: var(--lavender); }
 .search { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .55rem; padding: .5rem; border: 1px solid #ded8ee; border-radius: .95rem; background: #ffffffeb; box-shadow: 0 4px 18px #2f1aa30c; }
 .searchRow, .filterPanel { display: contents; }
 .searchBox { position: relative; display: flex; align-items: center; gap: .65rem; min-width: 0; padding: 0 .75rem; border-radius: .55rem; color: var(--muted); }
@@ -30,7 +33,7 @@
   list-style: none;
 }
 
-.activeFilters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+.activeFilters { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .activeFilters li { min-width: 0; }
 .activeFilters a {
   display: inline-block;
