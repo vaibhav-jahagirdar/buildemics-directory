@@ -11,7 +11,7 @@ Explore what students investigated and built. Students turn a résumé or projec
 | Run the app or prepare a deployment | [Setup and deployment](docs/setup.md) |
 | Inspect the semantic-search results | [Directory benchmark](docs/directory-benchmark.md) |
 
-**Live on Vercel and Azure.** The Chromium suite covers signup through publication and withdrawal using simulated OAuth, storage, and profile generation. The live API uses private Azure PostgreSQL, and the Azure worker runs profile generation and embedding jobs. Live Google sign-in and the recorded walkthrough are pending. [Live directory](https://buildemics-directory-neon.vercel.app/students)
+**Live on Vercel and Azure.** Google sign-in was verified on the deployed student site. The Chromium suite covers signup through publication and withdrawal using simulated OAuth, storage, and profile generation. The live API uses private Azure PostgreSQL, and the Azure worker runs profile generation and embedding jobs. The recorded walkthrough is pending. [Live directory](https://buildemics-directory-neon.vercel.app/students)
 
 ## Assignment coverage
 
