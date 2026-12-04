@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useSession, useSignOut } from '../hooks';
 import { GoogleSignIn } from './sign-in-screen';
+import { EmailSignIn } from './email-sign-in';
 
 export function StudentSession({ loginFailed }: { loginFailed: boolean }) {
   const session = useSession();
@@ -15,6 +16,7 @@ export function StudentSession({ loginFailed }: { loginFailed: boolean }) {
   if (!session.data) return <>
     {loginFailed && <p role="alert">Google sign-in did not complete. Please try again.</p>}
     <GoogleSignIn />
+    <EmailSignIn />
     <p>Your profile stays private until you publish it.</p>
   </>;
 

@@ -36,6 +36,10 @@
 
 .google { width: 100%; }
 
+.emailSection { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.emailForm { display: grid; gap: 0.75rem; }
+.emailLinks { display: flex; flex-wrap: wrap; gap: 0.55rem 1rem; margin-top: 0.8rem; }
+
 .links {
   display: flex;
   justify-content: space-between;

@@ -7,6 +7,7 @@ import type { FormEvent } from 'react';
 import { platformAccessKey, platformSessionKey } from '../../../lib/query-keys';
 import { useSignOut } from '../../auth/hooks';
 import { GoogleSignIn, SignInScreen } from '../../auth/components/sign-in-screen';
+import { EmailSignIn } from '../../auth/components/email-sign-in';
 import { acceptInvitation, cancelInvitation, createInvitation, revokeAdmin, updateResearcherBadge } from '../api';
 import { usePlatformAccess, usePlatformSession } from '../hooks';
 
@@ -45,6 +46,7 @@ export function PlatformPortal({ loginFailed }: { loginFailed: boolean }) {
       {session.data === null && <>
         {loginFailed && <p role="alert">Google sign-in did not complete. Please try again.</p>}
         <GoogleSignIn staff />
+        <EmailSignIn staff />
         <p>Staff access is by invitation.</p>
       </>}
     </SignInScreen>;

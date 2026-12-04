@@ -45,6 +45,10 @@ Start `npm run dev:web` and `npm run dev:api` in separate terminals. Open [the l
 
 Start `npm run dev:worker` in a third terminal. It needs the same PostgreSQL, R2, and Azure settings as the API. Test the full flow from `/sign-in` once Google OAuth is enabled. `npm run integrations:check --workspace @buildemics/api` validates the local R2 and Azure configuration format without contacting the providers.
 
+### Email and password
+
+In Supabase Auth, enable the Email provider and keep **Confirm email** enabled. Configure a custom SMTP sender for external recipients. Set the **Confirm sign up** and **Reset password** email templates to display `{{ .Token }}` as a one-time code. Users enter the code on the sign-in screen they started from. Password recovery requires a new sign-in after the change.
+
 ## Verification
 
 ```bash
@@ -93,7 +97,7 @@ The [frontend workflow](../.github/workflows/frontend.yml) checks the Next.js pr
 
 ## Staff access
 
-A new Google session initially has student access. To provision a platform owner, have the designated person sign in and visit `/platform`, then use their verified Supabase user ID with a trusted PostgreSQL connection.
+A new session initially has student access. To provision a platform owner, have the designated person sign in and visit `/platform`, then use their verified Supabase user ID with a trusted PostgreSQL connection.
 
 ```sql
 \set owner_supabase_id 'REPLACE_WITH_VERIFIED_SUPABASE_USER_UUID'
@@ -102,4 +106,4 @@ SELECT id, 'owner' FROM users WHERE supabase_user_id = :'owner_supabase_id'::uui
 RETURNING user_id;
 ```
 
-The owner can invite admins by verified Google email. Staff can grant or remove the Buildemics Researcher badge by profile slug. The badge records programme completion. Project contribution and artifact claims come from the profile materials and student review.
+The owner can invite admins by verified email. Staff can grant or remove the Buildemics Researcher badge by profile slug. The badge records programme completion. Project contribution and artifact claims come from the profile materials and student review.
