@@ -1,9 +1,10 @@
+import { BadgeCheck, Paperclip } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { DirectoryCard } from '@buildemics/contracts/directory';
 import type { PublicProfile } from '@buildemics/contracts/profile';
 
 function Monogram({ name }: { name: string }) {
-  const words = name.trim().split(/\s+/u);
+  const words = name.replace(/\s*\((?:sample|synthetic demo)\)$/iu, '').trim().split(/\s+/u);
   const initials = [words[0], ...(words.length > 1 ? [words[words.length - 1]] : [])]
     .map((word) => Array.from(word ?? '')[0]).join('').toUpperCase();
   return <span className="student-monogram" aria-hidden="true">{initials || 'B'}</span>;
@@ -61,20 +62,26 @@ export function PublicProfileCard({ profile }: { profile: Omit<DirectoryCard, 's
   const artifacts = cardArtifactOrder.filter((kind) => project?.artifactKinds.includes(kind)).slice(0, 2);
   const education = [institutionName, gradeLevel ? `Grade ${gradeLevel}` : null].filter(Boolean).join(' · ');
 
+  const workTitle = project?.researchQuestion || project?.title;
+  const normalized = (text?: string | null) => text?.trim().toLowerCase();
+  const showHeadline = profile.headline && ![workTitle, project?.title].some(
+    (title) => normalized(title) === normalized(profile.headline),
+  );
+
   return <article className="student-card">
     <header className="student-card-header">
       <Monogram name={profile.displayName} />
       <div><h3>{profile.displayName || 'Your public name'}</h3>
-      {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}>Buildemics Researcher</span>}</div>
+      {education && <p className="profile-note student-card-education">{education}</p>}</div>
     </header>
+    {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
     {project && <div className="student-card-work">
-      <span>{project.kind === 'research' ? 'Research' : 'Project'}</span>
-      <strong>{project.researchQuestion || project.title}</strong>
-      {project.researchQuestion && <p className="profile-note student-card-project-title">{project.title}</p>}
-      {artifacts.length > 0 && <p className="student-card-artifacts">{artifacts.map((kind) => resourceTypes[kind]).join(' · ')}</p>}
+      <span>{project.kind === 'research' ? 'Featured research' : 'Featured project'}</span>
+      <strong>{workTitle}</strong>
+      {project.researchQuestion && normalized(project.researchQuestion) !== normalized(project.title) && <p className="profile-note student-card-project-title">{project.title}</p>}
+      {artifacts.length > 0 && <p className="student-card-artifacts"><Paperclip size={14} aria-hidden="true" />{artifacts.map((kind) => resourceTypes[kind]).join(' · ')}</p>}
     </div>}
-    <p className="student-card-headline">{profile.headline || 'Your headline'}</p>
-    {education && <p className="profile-note student-card-education">{education}</p>}
+    {(showHeadline || !project) && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
     {!!skills.length && <Tags tags={skills.slice(0, 4)} />}
   </article>;
 }

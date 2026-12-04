@@ -274,3 +274,12 @@ a:hover { color: var(--deep); }
 .public-profile-page .featured-work { padding: clamp(1.25rem, 4vw, 2.5rem); }
 .public-profile-page .featured-work .work-details { padding-top: 1rem; border-top: 1px solid var(--line); }
 .public-profile-page .work-link-type { padding: .12rem .38rem; border-radius: .3rem; color: var(--deep); background: var(--lavender); }
+
+.student-card .profile-badge { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; padding: .19rem .5rem; }
+.student-card-header h3 { font-size: 1.05rem; letter-spacing: -.03em; }
+.student-card-header .student-card-education { margin-top: .16rem; font-size: .79rem; }
+.student-card .student-card-work { gap: .42rem; }
+.student-card .student-card-work strong { -webkit-line-clamp: 3; font-weight: 640; }
+.student-card-work > span { font-size: .66rem; }
+.student-card-artifacts { display: flex; align-items: center; gap: .35rem; }
+.student-card .profile-tags { margin-top: auto; padding-top: .5rem; }

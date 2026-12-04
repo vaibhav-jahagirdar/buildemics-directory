@@ -31,20 +31,21 @@ export default async function Students({ searchParams }: Props) {
     <main className={`content-page ${styles.directory} page-enter`}>
       <div className={styles.hero}>
         <header className={styles.masthead}>
-          <h1>Student directory</h1>
-          <p>Find the people behind student research. Explore their questions, methods, and published work.</p>
+          <div className={styles.heroCopy}><span className={styles.kicker}>Student directory</span>
+          <h1>Explore what students<br /><em>investigated and built.</em></h1>
+          <p>Discover student projects, research questions, and the people behind them.</p></div>
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>
             <label className={styles.searchBox}><Search aria-hidden="true" size={20} />
               <span className={styles.srOnly}>Search students</span>
               <input type="search" name="q" defaultValue={filters.get('q') ?? ''} maxLength={180}
-                placeholder="Try a name or topic, like climate research" />
+                placeholder="Search names, skills, or topics" />
             </label>
             <button type="submit" className="auth-button">Search</button>
           </div>
           <details className={styles.filterPanel} open={directoryFields.some(({ name }) => name !== 'q' && filters.has(name))}>
-            <summary><SlidersHorizontal size={16} />Filter by skill, subject, grade or project</summary>
+            <summary><SlidersHorizontal size={16} />Filters</summary>
             <div className={styles.filters}>
               <label className="profile-field">Skill
                 <input name="skill" defaultValue={filters.get('skill') ?? ''} maxLength={100} placeholder="e.g. Python" />
@@ -62,6 +63,7 @@ export default async function Students({ searchParams }: Props) {
               <label className="profile-field">Project title
                 <input name="project" defaultValue={filters.get('project') ?? ''} maxLength={160} placeholder="e.g. Urban heat" />
               </label>
+              <button className="auth-button" type="submit">Apply filters</button>
             </div>
           </details>
         </form>
@@ -69,7 +71,9 @@ export default async function Students({ searchParams }: Props) {
 
       <section aria-labelledby="directory-results">
         <div className={styles.resultHeader}>
-          <h2 id="directory-results">{filters.size > 0 ? 'Search results' : 'Browse students'}</h2>
+          <div className={styles.resultTitle}><h2 id="directory-results">{filters.size > 0 ? 'Search results' : 'Browse students'}</h2>
+            {result && <span>{result.students.length} {result.students.length === 1 ? 'profile' : 'profiles'}{(canGoBack || canGoForward) && ' on this page'}</span>}
+          </div>
           {filters.size > 0 && <Link href="/students">Clear search and filters</Link>}
         </div>
         {filters.size > 0 && (
