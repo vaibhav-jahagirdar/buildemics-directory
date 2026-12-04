@@ -155,3 +155,8 @@
   .switchTrack { display: none; }
   .workspaceNav a[aria-current] { outline: 1px solid Highlight; }
 }
+
+.saveBar { flex-wrap: wrap; z-index: 2; }
+.saveBar > a { margin-inline-start: auto; font-size: .875rem; }
+.draftFeedback { margin: .1rem 0 0; font-size: .875rem; }
+.draftFeedback[role='alert'] { color: var(--danger); }

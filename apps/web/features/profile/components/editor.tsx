@@ -42,10 +42,11 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
   const [revision, setRevision] = useState(editor.draft?.revision ?? 0);
   const [notice, setNotice] = useState('');
   const [failure, setFailure] = useState('');
+  const [draftFeedback, setDraftFeedback] = useState<{ message: string; error?: true } | null>(null);
   const [activeSection, setActiveSection] = useState<string>(sections[0].id);
   const [runId, setRunId] = useState<string | null>(null);
   const editorSection = useRef<HTMLDivElement>(null);
-  const usedRun = useRef<string | null>(null);
+  const [appliedRunId, setAppliedRunId] = useState<string | null>(null);
   const { isDirty } = form.formState;
   const generation = useQuery({
     queryKey: [...profileGenerationKey, runId],
@@ -71,15 +72,15 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
 
   useEffect(() => {
     const run = generation.data;
-    if (!run?.result || run.parentRunId || usedRun.current === run.id || revision > 0 || isDirty || saveDraft.isPending) return;
-    usedRun.current = run.id;
+    if (!run?.result || run.parentRunId || appliedRunId === run.id || revision > 0 || isDirty || saveDraft.isPending) return;
+    setAppliedRunId(run.id);
     form.reset(draftToFields(run.result), { keepDefaultValues: true });
-    setNotice('AI filled the editor. Review the details, then save your private draft.');
-  }, [form, generation.data, isDirty, revision, saveDraft.isPending]);
+    setDraftFeedback({ message: 'AI draft loaded. Review the fields, then save your private draft.' });
+  }, [appliedRunId, form, generation.data, isDirty, revision, saveDraft.isPending]);
 
   function applySuggestion(run: ProfileGenerationRun) {
     if (!run.result || busy) return;
-    usedRun.current = run.id;
+    setAppliedRunId(run.id);
     clearFeedback();
     const previous = form.getValues();
     const next = draftToFields(run.result);
@@ -95,7 +96,7 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
       };
     });
     form.reset(next, { keepDefaultValues: true });
-    setNotice('Suggestion loaded into the editor. Review it before saving.');
+    setDraftFeedback({ message: 'AI draft loaded. Review the fields, then save your private draft.' });
     if (window.location.hash === '#manual-profile') editorSection.current?.scrollIntoView();
     else window.location.hash = 'manual-profile';
     editorSection.current?.focus({ preventScroll: true });
@@ -109,13 +110,14 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
   function save(values: DraftFields) {
     if (busy) return;
     clearFeedback();
+    setDraftFeedback(null);
     saveDraft.mutate({ content: fieldsToDraft(values), revision }, {
       onSuccess: (state) => {
         form.reset(draftToFields(state.draft?.content));
         setRevision(state.draft?.revision ?? 0);
-        setNotice('Private draft saved.');
+        setDraftFeedback({ message: 'Private draft saved.' });
       },
-      onError: (error) => setFailure(error.message),
+      onError: (error) => setDraftFeedback({ message: error.message, error: true }),
     });
   }
 
@@ -155,19 +157,27 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
         <div className={styles.editorColumn}>
           <ProfileMaterials run={generation.data} waitingForRun={generation.isPending && !generation.isError}
             statusError={generation.isError} onRetryStatus={() => void generation.refetch()}
-            canApply={!busy} replacesEdits={isDirty || revision > 0} onQueued={setRunId} onApply={applySuggestion} />
-          {failure && <p className="profile-message" role="alert">{failure}</p>}
-          {notice && <p className="profile-message" role="status">{notice}</p>}
+            applied={generation.data?.id === appliedRunId} canApply={!busy} replacesEdits={isDirty || revision > 0} onQueued={setRunId} onApply={applySuggestion} />
           <div id="manual-profile" ref={editorSection} tabIndex={-1}>
             <h2 className={styles.sectionTitle}>Profile details</h2>
-            <form onSubmit={form.handleSubmit(save)}>
+            <form onSubmit={form.handleSubmit(save)} onInvalidCapture={(event) => {
+              if (!(event.target instanceof HTMLElement)) return;
+              for (let parent = event.target.parentElement; parent && parent !== event.currentTarget; parent = parent.parentElement) {
+                if (parent instanceof HTMLDetailsElement) parent.open = true;
+              }
+              setDraftFeedback({ message: 'Check the highlighted fields before saving. Your edits are still in the editor.', error: true });
+            }}>
               <ProfileFields disabled={busy} />
               <CardSettings disabled={busy} />
               <div className={styles.saveBar}>
-                <button className="auth-button" disabled={busy || (!isDirty && !!draft)}>
+                <button type="submit" className="auth-button" disabled={busy || (!isDirty && !!draft)}>
                   {saveDraft.isPending ? 'Saving…' : 'Save draft'}
                 </button>
-                <span className="profile-note">{isDirty ? 'Unsaved changes' : draft ? 'Draft saved' : ''}</span>
+                <div>
+                  <span className="profile-note">{isDirty ? 'Unsaved changes' : draft ? 'Draft saved' : ''}</span>
+                  {draftFeedback && <p className={styles.draftFeedback} role={draftFeedback.error ? 'alert' : 'status'}>{draftFeedback.message}</p>}
+                </div>
+                {draft && !isDirty && <a href="#publish-panel">Preview &amp; publish</a>}
               </div>
             </form>
           </div>
@@ -201,7 +211,11 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
             <button type="button" className="auth-button" disabled={busy || !readyToPublish} onClick={publishDraft}>
               {publish.isPending ? 'Publishing…' : publication.publishedAt ? 'Publish changes' : 'Publish profile'}
             </button>
-            {!readyToPublish && <p className="profile-note">Save a display name and headline, then turn on directory consent to publish.</p>}
+            {!readyToPublish && <p className="profile-note">{isDirty ? 'Save your changes before publishing.' :
+              !draft || !preview?.displayName || !preview.headline ? 'Save a display name and headline before publishing.' :
+                !publication.consent ? 'Turn on directory consent to publish.' : 'Review the latest saved draft before publishing.'}</p>}
+            {failure && <p className="profile-message" role="alert">{failure}</p>}
+            {notice && <p className="profile-message" role="status">{notice}</p>}
           </section>
         </aside>
       </div>

@@ -616,6 +616,8 @@ try {
       await page.getByRole('button', { name: 'Replace editor fields with AI draft', exact: true }).click();
       await page.getByRole('button', { name: 'Replace editor fields', exact: true }).click();
       assert.equal(await editor.getByLabel('Public display name').inputValue(), '');
+      await page.getByRole('link', { name: 'Go to profile details' }).waitFor();
+      await editor.getByRole('status').filter({ hasText: 'AI draft loaded.' }).waitFor();
       assert.equal((await (await student.request('/api/profiles/me')).json()).draft.content.displayName, 'Asha');
       const browserRun = await (await student.request(endpoint + '/latest')).json();
       assert.equal(browserRun.parentRunId, runId);
@@ -710,8 +712,19 @@ try {
       const liveCard = studentPage.getByRole('region', { name: 'Directory card preview' }).locator('.student-card');
       assert.deepEqual(await liveCard.locator('.profile-tags li').allTextContents(), ['Botany', 'Statistics']);
       await liveCard.getByText('Seasonal pollen map', { exact: true }).waitFor();
-      await studentPage.getByRole('button', { name: 'Save draft', exact: true }).click();
-      await studentPage.getByText('Private draft saved.', { exact: true }).waitFor();
+      const saveButton = studentPage.getByRole('button', { name: 'Save draft', exact: true });
+      const skills = editor.getByLabel('Skills', { exact: true });
+      await skills.fill('Statistics, Botany, botany');
+      await saveButton.click();
+      await editor.getByRole('alert').filter({ hasText: 'Remove duplicate tags.' }).waitFor();
+      assert.equal(await displayName.inputValue(), 'Leena Pollen');
+      await skills.fill('Statistics, Botany');
+      await saveButton.click();
+      await editor.getByText('Private draft saved.', { exact: true }).waitFor();
+      await studentPage.reload();
+      await displayName.waitFor();
+      assert.equal(await displayName.inputValue(), 'Leena Pollen');
+      assert.equal(await saveButton.isDisabled(), true);
 
       await directoryPage.goto(origin + '/students?q=Leena+Pollen');
       await directoryPage.getByRole('heading', { name: 'No matching students' }).waitFor();

@@ -57,11 +57,12 @@ const failureText = {
   generation_unavailable: 'Generation could not finish. Your saved draft is safe. Try again later.',
 };
 
-export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatus, canApply, replacesEdits, onQueued, onApply }: {
+export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatus, applied, canApply, replacesEdits, onQueued, onApply }: {
   run?: ProfileGenerationRun | null;
   waitingForRun: boolean;
   statusError: boolean;
   onRetryStatus: () => void;
+  applied: boolean;
   canApply: boolean;
   replacesEdits: boolean;
   onQueued: (runId: string) => void;
@@ -240,7 +241,8 @@ export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatu
     {run?.state === 'ready' && run.result && <div className={styles.review}>
       <div>
         <strong>AI draft ready</strong>
-        <p className="profile-note">Check the details against your materials before saving the profile.</p>
+        <p className="profile-note">{applied ? 'This AI draft is loaded in Profile details. Review it there before publishing.' :
+          'Review the suggestion, then use it in Profile details. Save draft stores those edits privately.'}</p>
       </div>
       {run.omittedClaims > 0 && <p className="profile-note">Some details were left out because the materials didn’t support them.</p>}
       {run.evidence.length > 0 && <p className="profile-note">Sources used: {run.sources
@@ -250,7 +252,8 @@ export function ProfileMaterials({ run, waitingForRun, statusError, onRetryStatu
         <button className="platform-secondary" type="button" aria-expanded={preview} onClick={() => setPreviewRunId(preview ? null : run.id)}>
           {preview ? 'Hide AI draft' : 'Review AI draft'}
         </button>
-        {!confirming && <button className="auth-button" type="button" disabled={!canApply} onClick={() => {
+        {applied && <a className="auth-button" href="#manual-profile">Go to profile details</a>}
+        {!applied && !confirming && <button className="auth-button" type="button" disabled={!canApply} onClick={() => {
           if (replacesEdits) setConfirmRunId(run.id);
           else onApply(run);
         }}>{replacesEdits ? 'Replace editor fields with AI draft' : 'Use AI draft'}</button>}
