@@ -68,17 +68,14 @@ export function PublicProfileCard({ profile }: { profile: Omit<DirectoryCard, 's
     (title) => normalized(title) === normalized(profile.headline),
   );
 
-  // Public-name artwork stays consistent between preview, search, and browse.
-  const coverStyles = ['orbit', 'fold', 'wave', 'tile'] as const;
-  const nameHash = Array.from(profile.displayName).reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) | 0, 0);
-  return <article className="student-card" data-cover={coverStyles[(nameHash >>> 16) % coverStyles.length]}>
-    <div className="student-cover">
-      {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
-    </div>
+  return <article className="student-card">
     <header className="student-card-header">
       <Monogram name={profile.displayName} />
       <div><h3>{profile.displayName || 'Your public name'}</h3>
-      {education && <p className="profile-note student-card-education">{education}</p>}</div>
+      <div className="student-card-meta">
+        {education && <span>{education}</span>}
+      {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
+      </div></div>
     </header>
     {(showHeadline || !project) && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
     {project && <div className="student-card-work">
