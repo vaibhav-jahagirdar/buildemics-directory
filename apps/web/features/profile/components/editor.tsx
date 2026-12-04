@@ -96,7 +96,8 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
     });
     form.reset(next, { keepDefaultValues: true });
     setNotice('Suggestion loaded into the editor. Review it before saving.');
-    window.location.hash = 'manual-profile';
+    if (window.location.hash === '#manual-profile') editorSection.current?.scrollIntoView();
+    else window.location.hash = 'manual-profile';
     editorSection.current?.focus({ preventScroll: true });
   }
 

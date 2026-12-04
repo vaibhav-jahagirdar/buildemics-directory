@@ -102,8 +102,8 @@
   background: var(--spark);
 }
 .workspaceNav svg { flex: none; }
-.workspace :is(#source-materials, #manual-profile, #card-settings, #publish-panel) { scroll-margin-top: 4.5rem; }
-.workspace :is(#source-materials, #manual-profile, #card-settings, #publish-panel):target { outline: 2px solid var(--lilac); outline-offset: .18rem; border-radius: var(--radius); }
+.workspace :is([id="source-materials"], [id="manual-profile"], [id="card-settings"], [id="publish-panel"]) { scroll-margin-top: 4.5rem; }
+.workspace :is([id="source-materials"], [id="manual-profile"], [id="card-settings"], [id="publish-panel"]):target { outline: 2px solid var(--lilac); outline-offset: .18rem; border-radius: var(--radius); }
 .consentToggle {
   position: relative;
   align-items: center;
@@ -145,7 +145,7 @@
 @media (max-width: 39rem) {
   .workspaceNav a { justify-content: flex-start; font-size: .8rem; }
   .workspaceNav a[aria-current]::after { inset-inline-start: .5rem; }
-  .workspace :is(#source-materials, #manual-profile, #card-settings, #publish-panel) { scroll-margin-top: 6.4rem; }
+  .workspace :is([id="source-materials"], [id="manual-profile"], [id="card-settings"], [id="publish-panel"]) { scroll-margin-top: 6.4rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :global(html):has(.workspace) { scroll-behavior: smooth; }
