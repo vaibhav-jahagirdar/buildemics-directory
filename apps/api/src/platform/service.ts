@@ -5,6 +5,11 @@ import { pool } from '../db/pool.js';
 import { withTransaction } from '../db/transaction.js';
 
 type PlatformRole = 'owner' | 'admin';
+const permittedRoles = {
+  manageStaff: ['owner'],
+  manageResearcherBadge: ['owner', 'admin'],
+} satisfies Record<string, readonly PlatformRole[]>;
+type PlatformPermission = keyof typeof permittedRoles;
 
 export async function platformRole(userId: string, client?: PoolClient): Promise<PlatformRole | null> {
   const { rows: [member] } = await (client ?? pool).query<{ role: PlatformRole }>(
@@ -14,9 +19,10 @@ export async function platformRole(userId: string, client?: PoolClient): Promise
   return member?.role ?? null;
 }
 
-async function requirePlatformRole(userId: string, roles: readonly PlatformRole[], client?: PoolClient) {
+async function requirePlatformPermission(userId: string, permission: PlatformPermission, client?: PoolClient) {
   const role = await platformRole(userId, client);
-  if (!role || !roles.includes(role)) throw new ApiError('FORBIDDEN');
+  const allowed: readonly PlatformRole[] = permittedRoles[permission];
+  if (!role || !allowed.includes(role)) throw new ApiError('FORBIDDEN');
 }
 
 function withMembershipTransaction<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
@@ -32,7 +38,7 @@ function inviteHash(code: string): Buffer {
 }
 
 export async function listPlatformAccess(actorId: string) {
-  await requirePlatformRole(actorId, ['owner']);
+  await requirePlatformPermission(actorId, 'manageStaff');
   const [members, invites] = await Promise.all([
     pool.query<{ user_id: string; email: string; granted_at: Date }>(
       `SELECT user_id, invite_email AS email, granted_at FROM platform_memberships
@@ -51,7 +57,7 @@ export async function listPlatformAccess(actorId: string) {
 export async function inviteAdmin(actorId: string, email: string) {
   const code = randomBytes(32).toString('base64url');
   return withMembershipTransaction(async (client) => {
-    await requirePlatformRole(actorId, ['owner'], client);
+    await requirePlatformPermission(actorId, 'manageStaff', client);
     const member = await client.query('SELECT 1 FROM platform_memberships WHERE invite_email = $1', [email]);
     if (member.rowCount) throw new ApiError('CONFLICT', 'This email already has admin access.');
 
@@ -92,7 +98,7 @@ export async function acceptAdminInvite(userId: string, email: string, code: str
 
 export async function cancelAdminInvite(actorId: string, inviteId: string) {
   return withMembershipTransaction(async (client) => {
-    await requirePlatformRole(actorId, ['owner'], client);
+    await requirePlatformPermission(actorId, 'manageStaff', client);
     const updated = await client.query(
       `UPDATE platform_admin_invites SET cancelled_at = now()
        WHERE id = $1 AND accepted_at IS NULL AND cancelled_at IS NULL`, [inviteId],
@@ -103,7 +109,7 @@ export async function cancelAdminInvite(actorId: string, inviteId: string) {
 
 export async function revokeAdmin(actorId: string, memberId: string) {
   return withMembershipTransaction(async (client) => {
-    await requirePlatformRole(actorId, ['owner'], client);
+    await requirePlatformPermission(actorId, 'manageStaff', client);
     const { rows: [member] } = await client.query<{ invite_email: string }>(
       `DELETE FROM platform_memberships WHERE user_id = $1 AND role = 'admin' RETURNING invite_email`, [memberId],
     );
@@ -117,7 +123,7 @@ export async function revokeAdmin(actorId: string, memberId: string) {
 
 export async function setResearcherBadge(actorId: string, slug: string, isResearcher: boolean) {
   return withTransaction(async (client) => {
-    await requirePlatformRole(actorId, ['owner', 'admin'], client);
+    await requirePlatformPermission(actorId, 'manageResearcherBadge', client);
     const updated = await client.query(
       'UPDATE user_profiles SET is_buildemics_researcher = $1 WHERE slug = $2', [isResearcher, slug],
     );

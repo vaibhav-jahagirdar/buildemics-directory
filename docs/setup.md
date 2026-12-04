@@ -97,13 +97,18 @@ The [frontend workflow](../.github/workflows/frontend.yml) checks the Next.js pr
 
 ## Staff access
 
-A new session initially has student access. To provision a platform owner, have the designated person sign in and visit `/platform`, then use their verified Supabase user ID with a trusted PostgreSQL connection.
+A new session initially has student access. Have the designated owner sign in and open `/platform`. Confirm the account’s email in Supabase Auth Users and copy its user UUID. Run the following from the backend image using the migration job’s PostgreSQL administrator connection.
 
-```sql
-\set owner_supabase_id 'REPLACE_WITH_VERIFIED_SUPABASE_USER_UUID'
-INSERT INTO platform_memberships (user_id, role)
-SELECT id, 'owner' FROM users WHERE supabase_user_id = :'owner_supabase_id'::uuid
-RETURNING user_id;
+```sh
+node apps/api/dist/scripts/provision-platform-owner.js VERIFIED_SUPABASE_USER_UUID
 ```
 
-The owner can invite admins by verified email. Staff can grant or remove the Buildemics Researcher badge by profile slug. The badge records programme completion. Project contribution and artifact claims come from the profile materials and student review.
+The command provisions the first owner and can be rerun for that same account. PostgreSQL protects owner memberships from changes by the application’s database role.
+
+| Platform permission | Owner | Admin | Student |
+| --- | --- | --- | --- |
+| View staff access, invite admins, cancel invitations, and revoke admins | Yes | | |
+| Grant or remove the Buildemics Researcher badge | Yes | Yes | |
+| Accept a valid invitation for the signed-in, verified email | | | Yes |
+
+Invitations expire after seven days and can be used once. Staff sign in through Supabase. The badge records programme completion. Project contribution and artifact claims come from the profile materials and student review.

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createHash, generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
@@ -26,6 +26,9 @@ const embeddingRequests = [];
 const emailUser = { id: randomUUID(), email: 'student@example.test', email_confirmed_at: '2026-01-01T00:00:00Z' };
 const emailCalls = [];
 let emailPassword = 'a-test-password-123';
+const platformAccounts = Object.fromEntries(['owner', 'admin', 'student'].map((role) => [
+  role, { id: randomUUID(), email: role + '@platform.example.test', email_confirmed_at: '2026-01-01T00:00:00Z' },
+]));
 
 function authSession(user) {
   const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -52,6 +55,12 @@ const mock = createServer(async (req, res) => {
     return res.end();
   }
   if (req.url === '/auth/v1/.well-known/jwks.json') return res.end(JSON.stringify({ keys: [jwk] }));
+  if (req.url === '/auth/v1/user' && req.method === 'GET') {
+    const claims = req.headers.authorization?.split('.')[1];
+    const userId = claims && JSON.parse(Buffer.from(claims, 'base64url').toString()).sub;
+    const user = Object.values(platformAccounts).find(({ id }) => id === userId);
+    if (user) return res.end(JSON.stringify(user));
+  }
   if (req.url === '/auth/v1/token?grant_type=pkce') {
     let body = '';
     for await (const chunk of req) body += chunk;
@@ -182,6 +191,61 @@ async function testEmailAuth() {
   await expect(await recovery.request('/api/auth/session'), 200);
 }
 
+async function testPlatformAccess() {
+  const path = '/api/platform';
+  const owner = await signIn(platformAccounts.owner.id);
+  const admin = await signIn(platformAccounts.admin.id);
+  const student = await signIn(platformAccounts.student.id);
+  for (const actor of [owner, admin, student]) {
+    assert.deepEqual(await (await expect(await actor.request(path + '/session'), 200)).json(), { role: null });
+  }
+
+  const command = workspace + '/apps/api/dist/scripts/provision-platform-owner.js';
+  execFileSync(process.execPath, [command, platformAccounts.owner.id], { stdio: 'pipe' });
+  execFileSync(process.execPath, [command, platformAccounts.owner.id], { stdio: 'pipe' });
+  assert.throws(() => execFileSync(process.execPath, [command, platformAccounts.student.id], { stdio: 'pipe' }));
+  await expect(await browser().request(path + '/access'), 401);
+  await expect(await student.request(path + '/access'), 403);
+  await expect(await student.request(path + '/invitations', 'POST', { email: platformAccounts.admin.email }), 403);
+
+  const invitation = async () => (await expect(await owner.request(path + '/invitations', 'POST',
+    { email: platformAccounts.admin.email }), 201)).json();
+  const first = await invitation();
+  const second = await invitation();
+  await expect(await admin.request(path + '/invitations/accept', 'POST', { code: first.code }), 403);
+  await expect(await student.request(path + '/invitations/accept', 'POST', { code: second.code }), 403);
+  await expect(await admin.request(path + '/invitations/accept', 'POST', { code: second.code }), 204);
+  await expect(await admin.request(path + '/invitations/accept', 'POST', { code: second.code }), 409);
+  await expect(await admin.request(path + '/access'), 403);
+
+  const studentProfile = await pool.query('SELECT id FROM users WHERE supabase_user_id = $1', [platformAccounts.student.id]);
+  const studentId = studentProfile.rows[0].id;
+  const slug = 'rbac-private-fixture';
+  await pool.query('INSERT INTO user_profiles (user_id, slug) VALUES ($1, $2)', [studentId, slug]);
+  const badge = { slug, isResearcher: true };
+  await expect(await student.request(path + '/researcher-badge', 'PATCH', badge), 403);
+  await expect(await admin.request(path + '/researcher-badge', 'PATCH', badge), 204);
+  const { admins } = await (await expect(await owner.request(path + '/access'), 200)).json();
+  await expect(await owner.request(path + '/admins/' + admins[0].user_id, 'DELETE'), 204);
+  await expect(await admin.request(path + '/researcher-badge', 'PATCH', { ...badge, isResearcher: false }), 403);
+
+  const db = await pool.connect();
+  try {
+    await db.query('BEGIN');
+    await db.query('CREATE ROLE platform_rbac_fixture');
+    await db.query('GRANT SELECT, INSERT, UPDATE, DELETE ON platform_memberships TO platform_rbac_fixture');
+    await db.query('SET LOCAL ROLE platform_rbac_fixture');
+    await assert.rejects(
+      db.query("INSERT INTO platform_memberships (user_id, role) VALUES ($1, 'owner')", [studentId]),
+      { code: '42501', message: 'Platform owner memberships require a database administrator' },
+    );
+  } finally {
+    await db.query('ROLLBACK');
+    db.release();
+  }
+  console.log('Passed: platform ownership, invitation checks, badge permissions and immediate admin revocation.');
+}
+
 const { getProfileQueue, profileQueue, stopProfileQueue } = await import('../dist/src/generation/queue.js');
 const { getR2Uploads } = await import('../dist/src/integrations/r2.js');
 const { registerProfileGenerationWorker } = await import('../dist/src/generation/worker.js');
@@ -300,6 +364,7 @@ try {
     catch (error) { if (!(error instanceof TypeError)) throw error; return false; }
   }, 50);
   await testEmailAuth();
+  await testPlatformAccess();
 
   Object.assign(process.env, {
     R2_ACCOUNT_ID: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', R2_ACCESS_KEY_ID: 'fake', R2_SECRET_ACCESS_KEY: 'fake', R2_BUCKET: 'test-bucket',
