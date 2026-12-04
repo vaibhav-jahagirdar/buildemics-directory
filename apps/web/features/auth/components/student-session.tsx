@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { LockKeyhole } from 'lucide-react';
+import styles from '../styles.module.css';
 import { useSession, useSignOut } from '../hooks';
 import { GoogleSignIn } from './sign-in-screen';
 import { EmailSignIn } from './email-sign-in';
@@ -17,7 +19,7 @@ export function StudentSession({ loginFailed }: { loginFailed: boolean }) {
     {loginFailed && <p role="alert">Google sign-in did not complete. Please try again.</p>}
     <GoogleSignIn />
     <EmailSignIn />
-    <p>Your profile stays private until you publish it.</p>
+    <p className={styles.privacy}><LockKeyhole size={15} aria-hidden="true" />Your profile stays private until you publish it.</p>
   </>;
 
   return <>

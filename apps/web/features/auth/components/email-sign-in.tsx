@@ -82,6 +82,12 @@ export function EmailSignIn({ staff = false }: { staff?: boolean }) {
 
   return (
     <section aria-label="Email and password" className={styles.emailSection}>
+      {(mode === 'login' || mode === 'signup') && <div className={styles.modePicker} role="group" aria-label="Email account options">
+        <button type="button" aria-pressed={mode === 'login'} disabled={busy} onClick={() => show('login')}>Sign in</button>
+        <button type="button" aria-pressed={mode === 'signup'} disabled={busy} onClick={() => show('signup')}>Create an account</button>
+      </div>}
+      {needsCode && <h2 className={styles.modeHeading}>{labels[mode]}</h2>}
+      {mode === 'recover' && <h2 className={styles.modeHeading}>Reset your password</h2>}
       <form key={mode} className={styles.emailForm} onSubmit={submit}>
         <label className="profile-field">Email
           <input className="form-control" type="email" name="email" autoComplete="username" required maxLength={254}
@@ -116,7 +122,6 @@ export function EmailSignIn({ staff = false }: { staff?: boolean }) {
       {error && <p role="alert">{error}</p>}
       <div className={styles.emailLinks}>
         {mode === 'login' ? <>
-          <button className="text-button" type="button" disabled={busy} onClick={() => show('signup')}>Create an account</button>
           <button className="text-button" type="button" disabled={busy} onClick={() => show('recover')}>Forgot password?</button>
           <button className="text-button" type="button" disabled={busy} onClick={() => show('confirm')}>Have a confirmation code?</button>
         </> : <>
