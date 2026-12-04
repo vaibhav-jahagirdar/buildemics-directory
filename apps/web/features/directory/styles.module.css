@@ -8,9 +8,10 @@
 .hero h1 em { font-style: normal; color: var(--spark); }
 .search { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .55rem; padding: .5rem; border: 1px solid #ded8ee; border-radius: .95rem; background: #ffffffeb; box-shadow: 0 4px 18px #2f1aa30c; }
 .searchRow, .filterPanel { display: contents; }
-.searchBox { display: flex; align-items: center; gap: .65rem; min-width: 0; padding: 0 .75rem; border-radius: .55rem; color: var(--muted); }
+.searchBox { position: relative; display: flex; align-items: center; gap: .65rem; min-width: 0; padding: 0 .75rem; border-radius: .55rem; color: var(--muted); }
 .searchBox svg { flex: none; }
 .searchBox:focus-within { outline: 2px solid var(--spark); }
+.searchBox:focus-within::after { content: ''; position: absolute; bottom: .22rem; left: .78rem; width: 2.5rem; height: .18rem; border-radius: 2rem; background: var(--spark); transform: rotate(-3deg); pointer-events: none; }
 .searchBox input { width: 100%; min-width: 0; min-height: 2.8rem; border: 0; outline: 0; font: inherit; color: var(--ink); background: transparent; }
 .filterPanel summary { display: flex; align-items: center; justify-content: center; gap: .45rem; padding: .5rem .85rem; border: 1px solid var(--line); border-radius: .65rem; cursor: pointer; font-size: .88rem; font-weight: 600; }
 .filterPanel summary::-webkit-details-marker { display: none; }

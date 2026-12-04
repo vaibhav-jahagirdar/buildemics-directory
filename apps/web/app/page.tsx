@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, FileUp, NotebookPen, Search, Send } from 'lucide-react';
-import Image from 'next/image';
+import { ResearchNotebook } from '../features/landing/research-notebook';
 import Link from 'next/link';
 import { getDirectory } from '../features/directory/api.server';
 import styles from '../features/landing/styles.module.css';
@@ -33,11 +33,10 @@ export default function Home() {
   return (
     <main className={styles.page}>
       <section className={`${styles.hero} page-enter`} aria-labelledby="landing-title">
-        <Image src="/images/charles-river-aerial.webp" fill preload alt="Aerial view of the Charles River between Boston and Cambridge, Massachusetts" sizes="(max-width: 76rem) 100vw, 76rem" />
         <div className={styles.intro}>
           <p className={styles.eyebrow}>Buildemics student directory</p>
-          <h1 id="landing-title">Meet the students<br />behind the <em>research.</em></h1>
-          <p className={styles.description}>Explore their questions, read about their contributions, and follow the work from a first idea to a paper or project.</p>
+          <h1 id="landing-title">What happens when students <em>follow a question?</em></h1>
+          <p className={styles.description}>Explore what students investigated, what they contributed, and what they made.</p>
           <form className={styles.search} role="search" action="/students">
             <Search size={20} aria-hidden="true" />
             <input type="search" name="q" aria-label="Search student research" placeholder="Search by name, skill, or research topic" maxLength={180} />
@@ -45,7 +44,7 @@ export default function Home() {
           </form>
           <Link className={styles.browse} href="/students">Explore the directory <ArrowRight size={17} /></Link>
         </div>
-        <a className={styles.credit} href="https://www.usgs.gov/programs/national-geospatial-program/national-map">Charles River · USDA / USGS</a>
+        <ResearchNotebook />
       </section>
 
       <PublishedWork />
