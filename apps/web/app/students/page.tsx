@@ -33,14 +33,14 @@ export default async function Students({ searchParams }: Props) {
         <header>
           <span className={styles.kicker}>Student directory</span>
           <h1>Explore what students <em>investigated and built.</em></h1>
-          <p>Open a profile to explore the student’s work. The Buildemics Researcher badge marks students who completed the programme.</p>
+          <p>Search by name, skill, or subject to discover a student’s work.</p>
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>
             <label className={styles.searchBox}><Search aria-hidden="true" size={20} />
               <span className={styles.srOnly}>Search students</span>
               <input type="search" name="q" defaultValue={filters.get('q') ?? ''} maxLength={180}
-                placeholder="Search names, skills, or topics" />
+                placeholder="Try a topic, like urban heat" />
             </label>
             <button type="submit" className="auth-button">Search</button>
           </div>
@@ -74,7 +74,8 @@ export default async function Students({ searchParams }: Props) {
           <div className={styles.resultTitle}><h2 id="directory-results">{filters.size > 0 ? 'Search results' : 'Browse students'}</h2>
             {result && <span>{result.students.length} {result.students.length === 1 ? 'profile' : 'profiles'}{(canGoBack || canGoForward) && ' on this page'}</span>}
           </div>
-          {filters.size > 0 && <Link href="/students">Clear search and filters</Link>}
+          {filters.size > 0 ? <Link href="/students">Clear search and filters</Link> :
+            <span className={styles.badgeKey}>Buildemics Researcher · Programme completed</span>}
         </div>
         {filters.size > 0 && (
           <ul className={styles.activeFilters} aria-label="Active search and filters">

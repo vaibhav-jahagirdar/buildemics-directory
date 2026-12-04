@@ -1,11 +1,12 @@
 .directory { display: grid; gap: 2rem; padding-top: clamp(1rem, 3vw, 2.2rem); }
-.hero { display: grid; gap: 1.15rem; }
+.hero { display: grid; gap: clamp(1rem, 2vw, 1.7rem); padding: clamp(1.1rem, 3.3vw, 2.65rem); border-radius: 1.5rem; border: 1px solid #ded8ed; background: radial-gradient(ellipse at 98% 0%, #ba8cee40, transparent 60%), linear-gradient(115deg, #fff, var(--lavender)); }
+.badgeKey { font-size: .75rem; color: var(--muted); }
 .kicker { font-size: .75rem; font-weight: 700; color: var(--deep); }
 .kicker { display: block; margin-bottom: .65rem; }
 .hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.03; letter-spacing: -.06em; font-weight: 650; }
 .hero header p { max-width: 76ch; margin: .6rem 0 0; color: var(--muted); font-size: .9rem; }
 .hero h1 em { font-style: normal; color: var(--spark); }
-.search { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .55rem; padding: .65rem; border: 1px solid var(--line); border-radius: .95rem; background: white; }
+.search { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .55rem; padding: .5rem; border: 1px solid #ded8ee; border-radius: .95rem; background: #ffffffeb; box-shadow: 0 4px 18px #2f1aa30c; }
 .searchRow, .filterPanel { display: contents; }
 .searchBox { display: flex; align-items: center; gap: .65rem; min-width: 0; padding: 0 .75rem; border-radius: .55rem; color: var(--muted); }
 .searchBox svg { flex: none; }
@@ -21,7 +22,7 @@
 .resultHeader { justify-content: space-between; margin-bottom: 1rem; }
 .resultHeader h2 { margin: 0; font-size: 1.4rem; }
 .resultTitle span,.resultHeader a { font-size: .82rem; }
-.resultTitle span { color: var(--muted); }
+.resultTitle span { padding: .12rem .55rem; border-radius: 99px; background: white; color: var(--muted); }
 .activeFilters, .cards {
   margin: 0;
   padding: 0;
