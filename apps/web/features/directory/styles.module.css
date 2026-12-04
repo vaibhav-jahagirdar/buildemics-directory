@@ -3,6 +3,7 @@
 .kicker { font-size: .75rem; font-weight: 700; color: var(--deep); }
 .kicker { display: block; margin-bottom: .65rem; }
 .hero h1 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.03; letter-spacing: -.06em; font-weight: 650; }
+.hero header p { max-width: 76ch; margin: .6rem 0 0; color: var(--muted); font-size: .9rem; }
 .hero h1 em { font-style: normal; color: var(--spark); }
 .search { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .55rem; padding: .65rem; border: 1px solid var(--line); border-radius: .95rem; background: white; }
 .searchRow, .filterPanel { display: contents; }
@@ -44,10 +45,10 @@
 .activeFilters a:hover { border-color: var(--lilac); }
 .activeFilters span { margin-inline-start: 0.2rem; }
 
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cards { display: grid; grid-auto-rows: 1fr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 
 .cardLink {
-  position: relative;
+  height: 100%;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -64,6 +65,7 @@
 .cardLink:hover h3 { color: var(--deep); text-decoration: underline; text-underline-offset: 0.2em; }
 
 .cardLink :global(.student-card) {
+  flex: 1;
   margin: 0;
   border: 0;
   border-radius: inherit;
@@ -71,10 +73,8 @@
   box-shadow: none;
 }
 
-.cardLink :global(.student-card-header) { padding-inline-end: 1.4rem; }
-.cardAction { position: absolute; right: .8rem; top: .8rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; color: var(--muted); }
-.cardLink:is(:hover, :focus-visible) .cardAction { background: var(--ink); color: white; }
-
+.cardAction { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: 0 1rem; padding: .55rem 0 .7rem; border-top: 1px solid var(--line); color: var(--deep); font-size: .8rem; font-weight: 650; }
+.cardLink:is(:hover, :focus-visible) .cardAction { color: var(--spark); }
 .empty {
   padding: clamp(1.25rem, 4vw, 2rem);
   border: 1px solid var(--line);

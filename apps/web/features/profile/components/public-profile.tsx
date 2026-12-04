@@ -76,12 +76,14 @@ export function PublicProfileCard({ profile }: { profile: Omit<DirectoryCard, 's
 
   return <article className="student-card">
     <header className="student-card-header">
+      <Monogram name={profile.displayName} />
       <div className="student-card-identity">
-        <Monogram name={profile.displayName} />
-        {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
+        <h3>{profile.displayName || 'Your public name'}</h3>
+        <div className="student-card-meta">
+          {education && <span>{education}</span>}
+          {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
+        </div>
       </div>
-      <h3>{profile.displayName || 'Your public name'}</h3>
-      {education && <p className="student-card-meta">{education}</p>}
     </header>
     {(showHeadline || !project) && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
     {project && <div className="student-card-work">

@@ -33,6 +33,7 @@ export default async function Students({ searchParams }: Props) {
         <header>
           <span className={styles.kicker}>Student directory</span>
           <h1>Explore what students <em>investigated and built.</em></h1>
+          <p>Open a profile to explore the student’s work. The Buildemics Researcher badge marks students who completed the programme.</p>
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>
@@ -104,7 +105,7 @@ export default async function Students({ searchParams }: Props) {
               <Link prefetch={false} className={styles.cardLink} href={`/students/${encodeURIComponent(student.slug)}`}
                 aria-label={`View ${student.displayName}’s profile`}>
                 <PublicProfileCard profile={student} />
-                <span className={styles.cardAction} aria-hidden="true"><ArrowUpRight size={17} /></span>
+                <span className={styles.cardAction} aria-hidden="true">View profile <ArrowUpRight size={17} /></span>
               </Link>
             </li>
           ))}
