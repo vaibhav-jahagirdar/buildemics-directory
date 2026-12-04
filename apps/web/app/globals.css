@@ -283,3 +283,17 @@ a:hover { color: var(--deep); }
 .student-card-work > span { font-size: .66rem; }
 .student-card-artifacts { display: flex; align-items: center; gap: .35rem; }
 .student-card .profile-tags { margin-top: auto; padding-top: .5rem; }
+
+/* Personal covers use abstract prints so a profile never needs a public photo. */
+.student-card[data-cover] { --card-pad: 1.25rem; --cover-ink: #482490; --cover-base: #e1cefc; --cover-print: repeating-radial-gradient(ellipse at 80% 160%, transparent 0 11px, #7245b9 12px 15px, transparent 16px 23px); padding: 0 var(--card-pad) var(--card-pad); overflow: hidden; gap: .65rem; }
+.student-card[data-cover="fold"] { --cover-base: #dce4ff; --cover-ink: #293b77; --cover-print: repeating-conic-gradient(from 28deg at 80% 160%, #94a6e1 0deg 7deg, transparent 7deg 16deg); }
+.student-card[data-cover="wave"] { --cover-base: #cce9df; --cover-ink: #205d56; --cover-print: repeating-radial-gradient(ellipse at 10% -140%, transparent 0 10px, #70b0a1 11px 16px, transparent 17px 24px); }
+.student-card[data-cover="tile"] { --cover-base: #f8deca; --cover-ink: #784b39; --cover-print: repeating-linear-gradient(120deg, transparent 0 19px, #e8a97f 20px 34px, transparent 35px 47px); }
+.student-cover { min-height: 5.25rem; margin-inline: calc(0px - var(--card-pad)); padding: .8rem; background: var(--cover-print), var(--cover-base); }
+.student-cover .profile-badge { background: white; color: var(--deep); }
+.student-card .student-card-header { display: grid; align-items: start; gap: .45rem; margin-top: -2.1rem; }
+.student-card .student-monogram { width: 3.25rem; height: 3.25rem; border: 3px solid white; border-radius: 50%; background: var(--cover-ink); color: white; font-size: 1.05rem; }
+.student-card-header h3 { font-size: 1.35rem; line-height: 1.2; }
+.student-card[data-cover] .student-card-work { padding: .2rem 0 .15rem; border: 0; margin: 0; }
+.student-card[data-cover] .student-card-work strong { font-size: 1rem; line-height: 1.4; font-weight: 530; letter-spacing: -.014em; }
+.student-card[data-cover] .profile-tags li { font-size: .75rem; background: var(--lavender); color: var(--deep); border-radius: 999px; }

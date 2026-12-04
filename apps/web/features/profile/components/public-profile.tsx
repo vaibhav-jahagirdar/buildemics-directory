@@ -68,20 +68,24 @@ export function PublicProfileCard({ profile }: { profile: Omit<DirectoryCard, 's
     (title) => normalized(title) === normalized(profile.headline),
   );
 
-  return <article className="student-card">
+  // Public-name artwork stays consistent between preview, search, and browse.
+  const coverStyles = ['orbit', 'fold', 'wave', 'tile'] as const;
+  const nameHash = Array.from(profile.displayName).reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) | 0, 0);
+  return <article className="student-card" data-cover={coverStyles[(nameHash >>> 16) % coverStyles.length]}>
+    <div className="student-cover">
+      {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
+    </div>
     <header className="student-card-header">
       <Monogram name={profile.displayName} />
       <div><h3>{profile.displayName || 'Your public name'}</h3>
       {education && <p className="profile-note student-card-education">{education}</p>}</div>
     </header>
-    {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}><BadgeCheck size={14} aria-hidden="true" /> Buildemics Researcher</span>}
+    {(showHeadline || !project) && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
     {project && <div className="student-card-work">
-      <span>{project.kind === 'research' ? 'Featured research' : 'Featured project'}</span>
       <strong>{workTitle}</strong>
       {project.researchQuestion && normalized(project.researchQuestion) !== normalized(project.title) && <p className="profile-note student-card-project-title">{project.title}</p>}
       {artifacts.length > 0 && <p className="student-card-artifacts"><Paperclip size={14} aria-hidden="true" />{artifacts.map((kind) => resourceTypes[kind]).join(' · ')}</p>}
     </div>}
-    {(showHeadline || !project) && <p className="student-card-headline">{profile.headline || 'Your headline'}</p>}
     {!!skills.length && <Tags tags={skills.slice(0, 4)} />}
   </article>;
 }

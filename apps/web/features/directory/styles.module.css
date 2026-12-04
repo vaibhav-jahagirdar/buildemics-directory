@@ -51,6 +51,7 @@
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 
 .cardLink {
+  position: relative;
   display: flex;
   height: 100%;
   min-width: 0;
@@ -76,18 +77,8 @@
   box-shadow: none;
 }
 
-.cardAction {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-inline: clamp(1rem, 3vw, 1.5rem);
-  padding-block: 0.75rem;
-  border-top: 1px solid var(--line);
-  align-items: center;
-  color: var(--deep);
-  font-size: 0.83rem;
-  font-weight: 650;
-}
+.cardAction { position: absolute; right: .8rem; top: .8rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--ink); background: white; box-shadow: 0 1px 4px #25282922; }
+.cardLink:is(:hover, :focus-visible) .cardAction { background: var(--ink); color: white; }
 
 .empty {
   padding: clamp(1.25rem, 4vw, 2rem);

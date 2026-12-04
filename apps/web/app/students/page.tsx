@@ -105,7 +105,7 @@ export default async function Students({ searchParams }: Props) {
               <Link prefetch={false} className={styles.cardLink} href={`/students/${encodeURIComponent(student.slug)}`}
                 aria-label={`View ${student.displayName}’s profile`}>
                 <PublicProfileCard profile={student} />
-                <span className={styles.cardAction} aria-hidden="true">View profile <ArrowUpRight size={17} /></span>
+                <span className={styles.cardAction} aria-hidden="true"><ArrowUpRight size={17} /></span>
               </Link>
             </li>
           ))}
