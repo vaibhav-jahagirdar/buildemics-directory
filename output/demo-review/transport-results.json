@@ -1,0 +1,29 @@
+{
+  "small": {
+    "bytes": 2537,
+    "status": 400,
+    "ms": 471,
+    "code": "VALIDATION_ERROR",
+    "vercelRouterError": false
+  },
+  "withdrawnProfile": {
+    "status": 404
+  },
+  "withdrawnImage": {
+    "status": 404
+  },
+  "4 MiB": {
+    "bytes": 4194304,
+    "status": 400,
+    "ms": 7335,
+    "code": "VALIDATION_ERROR",
+    "vercelRouterError": false
+  },
+  "4.8 MiB": {
+    "bytes": 5033164,
+    "status": 400,
+    "ms": 6620,
+    "code": "VALIDATION_ERROR",
+    "vercelRouterError": false
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "public": {
+    "robots": {
+      "status": 200,
+      "ms": 590
+    },
+    "sitemap": {
+      "status": 200,
+      "ms": 675
+    },
+    "publicBrowse": {
+      "status": 200,
+      "ms": 683,
+      "students": 9
+    },
+    "llms": {
+      "status": 200,
+      "ms": 797
+    },
+    "azureReady": {
+      "status": 200,
+      "ms": 931
+    },
+    "anonymousProfile": {
+      "status": 401,
+      "ms": 1005
+    },
+    "invalidDirectoryPage": {
+      "status": 400,
+      "ms": 1172
+    },
+    "publicSearch": {
+      "status": 200,
+      "ms": 2209,
+      "students": 3
+    }
+  },
+  "directorySamples": [
+    {
+      "status": 200,
+      "ms": 1199
+    },
+    {
+      "status": 200,
+      "ms": 374
+    },
+    {
+      "status": 200,
+      "ms": 314
+    },
+    {
+      "status": 200,
+      "ms": 340
+    },
+    {
+      "status": 200,
+      "ms": 355
+    },
+    {
+      "status": 200,
+      "ms": 421
+    },
+    {
+      "status": 200,
+      "ms": 316
+    },
+    {
+      "status": 200,
+      "ms": 324
+    },
+    {
+      "status": 200,
+      "ms": 415
+    },
+    {
+      "status": 200,
+      "ms": 387
+    }
+  ],
+  "authenticated": {
+    "login": 204,
+    "profile": {
+      "status": 200,
+      "consent": false,
+      "publishedAt": null,
+      "hasSavedDraft": true
+    },
+    "previousGeneration": {
+      "status": 200,
+      "state": "ready",
+      "projectCount": 1
+    },
+    "upload": {
+      "status": 202,
+      "ms": 2003,
+      "code": null
+    },
+    "repeat": {
+      "status": 202,
+      "sameRun": true
+    },
+    "generation": {
+      "state": "ready",
+      "code": null,
+      "ms": 41208,
+      "evidenceCount": 22,
+      "omittedClaims": 0,
+      "result": {
+        "majors": [],
+        "skills": [
+          "Python",
+          "spreadsheet cleaning",
+          "data visualisation",
+          "field sampling"
+        ],
+        "headline": "Student researcher on street shade and temperature",
+        "projects": [
+          {
+            "kind": "research",
+            "links": [
+              {
+                "url": "https://example.org/nila-street-shade-poster",
+                "kind": "poster",
+                "label": "Draft poster",
+                "isPublic": false
+              },
+              {
+                "url": "https://example.org/city-temperature-reference",
+                "kind": "reference",
+                "label": "City temperature guide",
+                "isPublic": false
+              }
+            ],
+            "title": "Shade and Street Temperature",
+            "topics": [
+              "tree cover",
+              "surface temperature",
+              "Python",
+              "field sampling"
+            ],
+            "isPublic": false,
+            "completedOn": "",
+            "description": "The team measured midday surface temperatures at 24 street segments: 12 shaded and 12 exposed, with three visits to each area.",
+            "contribution": "I cleaned the 24 paired readings and wrote the Python chart.",
+            "isCardFeatured": false,
+            "researchQuestion": "Are streets with more tree cover cooler at midday?",
+            "resultOrDeliverable": "The team observed a 2.4 C difference in this sample."
+          }
+        ],
+        "subjects": [
+          "Geography",
+          "data analysis"
+        ],
+        "degreeName": "",
+        "gradeLevel": 11,
+        "displayName": "Nila Sen",
+        "achievements": [],
+        "profileLinks": [],
+        "showGradeLevel": false,
+        "careerInterests": [],
+        "institutionName": "Lakeview Learning School",
+        "showInstitution": false
+      }
+    }
+  }
+}

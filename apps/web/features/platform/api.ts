@@ -17,6 +17,6 @@ export const acceptInvitation = (code: string) => api.post('/platform/invitation
 export const updateResearcherBadge = (body: { slug: string; isResearcher: boolean }) =>
   api.patch('/platform/researcher-badge', body);
 export const createInvitation = async (email: string) =>
-  (await api.post<{ code: string }>('/platform/invitations', { email })).data;
+  (await api.post<{ invitation: Invitation; code: string }>('/platform/invitations', { email })).data;
 export const cancelInvitation = (id: string) => api.delete(`/platform/invitations/${id}`);
 export const revokeAdmin = (id: string) => api.delete(`/platform/admins/${id}`);

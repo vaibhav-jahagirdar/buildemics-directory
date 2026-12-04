@@ -1,0 +1,509 @@
+{
+  "attempts": 1,
+  "results": [
+    {
+      "name": "Nila / résumé and project PDF",
+      "attempt": 3,
+      "providerRetries": [],
+      "milliseconds": 31218,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": true,
+        "artifact": true,
+        "draftStatus": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Nila Sen",
+        "headline": "Cleaned paired street-temperature readings and made a Python comparison chart",
+        "institutionName": "Lakeview Learning School",
+        "gradeLevel": 11,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [
+          "Geography",
+          "data analysis"
+        ],
+        "skills": [
+          "Python",
+          "spreadsheet cleaning",
+          "data visualisation",
+          "field sampling"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "research",
+            "title": "Shade and Street Temperature",
+            "description": "The team measured midday surface temperatures at 24 street segments—12 shaded and 12 exposed—with three visits to each area.",
+            "contribution": "I cleaned the 24 paired readings and wrote the Python chart.",
+            "researchQuestion": "Are streets with more tree cover cooler at midday?",
+            "resultOrDeliverable": "In the sample, shaded segments averaged 2.4 C cooler than exposed segments.",
+            "topics": [
+              "tree cover",
+              "surface temperature",
+              "field sampling",
+              "Python"
+            ],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "poster",
+                "label": "Draft poster",
+                "url": "https://example.org/nila-street-shade-poster",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "City temperature guide",
+                "url": "https://example.org/city-temperature-reference",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": [
+        {
+          "kind": "research",
+          "title": "Shade and Street Temperature",
+          "description": "The team measured midday surface temperatures at 24 street segments—12 shaded and 12 exposed—with three visits to each area.",
+          "contribution": "I cleaned the 24 paired readings and wrote the Python chart.",
+          "researchQuestion": "Are streets with more tree cover cooler at midday?",
+          "resultOrDeliverable": "In the sample, shaded segments averaged 2.4 C cooler than exposed segments.",
+          "topics": [
+            "tree cover",
+            "surface temperature",
+            "field sampling",
+            "Python"
+          ],
+          "completedOn": "",
+          "isPublic": false,
+          "isCardFeatured": false,
+          "links": [
+            {
+              "kind": "poster",
+              "label": "Draft poster",
+              "url": "https://example.org/nila-street-shade-poster",
+              "isPublic": false
+            },
+            {
+              "kind": "reference",
+              "label": "City temperature guide",
+              "url": "https://example.org/city-temperature-reference",
+              "isPublic": false
+            }
+          ]
+        }
+      ],
+      "projectClaims": [
+        {
+          "fieldPath": "projects.0.title",
+          "value": "Shade and Street Temperature",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Shade and Street Temperature",
+              "surroundingExcerpt": "Fictional student and synthetic measurements. For product testing. 1 SYNTHETIC DEMO MATERIAL Nila Sen Grade 11 | Lakeview Learning School (fictional) | Geography and data analysis Student research Shade and Street Temperature Research question: Are streets with more tree cover cooler at midday? Our four-student team collected midday surface temperatures at 24 street segments. In our sample, shaded segments averaged 2.4 C cooler than exposed segments. I cleaned "
+            },
+            {
+              "sourceId": "source_1",
+              "quote": "Shade and Street Temperature",
+              "surroundingExcerpt": "Fictional student and synthetic measurements. For product testing. 1 SYNTHETIC DEMO MATERIAL Shade and Street Temperature Working project notes | Nila Sen | Fictional school poster Question and field notes Are streets with more tree cover cooler at midday? Field log Poster handoff 24 street segments 12 shaded, 12 exposed Midday surface temperatures Three visi"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.description",
+          "value": "The team measured midday surface temperatures at 24 street segments—12 shaded and 12 exposed—with three visits to each area.",
+          "evidence": [
+            {
+              "sourceId": "source_1",
+              "quote": "24 street segments 12 shaded, 12 exposed Midday surface temperatures Three visits to each area",
+              "surroundingExcerpt": "ts. For product testing. 1 SYNTHETIC DEMO MATERIAL Shade and Street Temperature Working project notes | Nila Sen | Fictional school poster Question and field notes Are streets with more tree cover cooler at midday? Field log Poster handoff 24 street segments 12 shaded, 12 exposed Midday surface temperatures Three visits to each area Personal work: I cleaned the readings and created the Python comparison chart. Team work: collected measurements and checked site labels. Results and limitations The team observed a 2.4 C difference in this sample. Time of day and pavement"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.contribution",
+          "value": "I cleaned the 24 paired readings and wrote the Python chart.",
+          "evidence": [
+            {
+              "sourceId": "source_2",
+              "quote": "I cleaned the 24 paired readings and wrote the Python chart.",
+              "surroundingExcerpt": "I am Nila Sen, a fictional Grade 11 student at Lakeview Learning School. For Shade and Street Temperature, I cleaned the 24 paired readings and wrote the Python chart. My teammates took the measurements. The 2.4 C difference was a team observation in our sample. The poster is an internal draft. The city temperature guide is someone else's reference."
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.researchQuestion",
+          "value": "Are streets with more tree cover cooler at midday?",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Are streets with more tree cover cooler at midday?",
+              "surroundingExcerpt": "onal student and synthetic measurements. For product testing. 1 SYNTHETIC DEMO MATERIAL Nila Sen Grade 11 | Lakeview Learning School (fictional) | Geography and data analysis Student research Shade and Street Temperature Research question: Are streets with more tree cover cooler at midday? Our four-student team collected midday surface temperatures at 24 street segments. In our sample, shaded segments averaged 2.4 C cooler than exposed segments. I cleaned 24 paired temperature entries, marked missing readings, and made the c"
+            },
+            {
+              "sourceId": "source_1",
+              "quote": "Are streets with more tree cover cooler at midday?",
+              "surroundingExcerpt": "Fictional student and synthetic measurements. For product testing. 1 SYNTHETIC DEMO MATERIAL Shade and Street Temperature Working project notes | Nila Sen | Fictional school poster Question and field notes Are streets with more tree cover cooler at midday? Field log Poster handoff 24 street segments 12 shaded, 12 exposed Midday surface temperatures Three visits to each area Personal work: I cleaned the readings and created the Python comparison chart. Team work: collected measurements and ch"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.resultOrDeliverable",
+          "value": "In the sample, shaded segments averaged 2.4 C cooler than exposed segments.",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "In our sample, shaded segments averaged 2.4 C cooler than exposed segments.",
+              "surroundingExcerpt": "fictional) | Geography and data analysis Student research Shade and Street Temperature Research question: Are streets with more tree cover cooler at midday? Our four-student team collected midday surface temperatures at 24 street segments. In our sample, shaded segments averaged 2.4 C cooler than exposed segments. I cleaned 24 paired temperature entries, marked missing readings, and made the comparison chart in Python. My teammates collected the readings and independently checked the labels. We drafted a school research poster. It has not been submi"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.topics.0",
+          "value": "tree cover",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Are streets with more tree cover cooler at midday?",
+              "surroundingExcerpt": "onal student and synthetic measurements. For product testing. 1 SYNTHETIC DEMO MATERIAL Nila Sen Grade 11 | Lakeview Learning School (fictional) | Geography and data analysis Student research Shade and Street Temperature Research question: Are streets with more tree cover cooler at midday? Our four-student team collected midday surface temperatures at 24 street segments. In our sample, shaded segments averaged 2.4 C cooler than exposed segments. I cleaned 24 paired temperature entries, marked missing readings, and made the c"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.topics.1",
+          "value": "surface temperature",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "collected midday surface temperatures at 24 street segments",
+              "surroundingExcerpt": " DEMO MATERIAL Nila Sen Grade 11 | Lakeview Learning School (fictional) | Geography and data analysis Student research Shade and Street Temperature Research question: Are streets with more tree cover cooler at midday? Our four-student team collected midday surface temperatures at 24 street segments. In our sample, shaded segments averaged 2.4 C cooler than exposed segments. I cleaned 24 paired temperature entries, marked missing readings, and made the comparison chart in Python. My teammates collected the readings and independently c"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.topics.2",
+          "value": "field sampling",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "field sampling",
+              "surroundingExcerpt": " comparison chart in Python. My teammates collected the readings and independently checked the labels. We drafted a school research poster. It has not been submitted to a journal. Skills Python, spreadsheet cleaning, data visualisation and field sampling. Personal contact fixture [email removed]. This is a fictional contact address, not for directory publication."
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.topics.3",
+          "value": "Python",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "made the comparison chart in Python",
+              "surroundingExcerpt": "at midday? Our four-student team collected midday surface temperatures at 24 street segments. In our sample, shaded segments averaged 2.4 C cooler than exposed segments. I cleaned 24 paired temperature entries, marked missing readings, and made the comparison chart in Python. My teammates collected the readings and independently checked the labels. We drafted a school research poster. It has not been submitted to a journal. Skills Python, spreadsheet cleaning, data visualisation and field sampling. Personal co"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.links.0",
+          "value": {
+            "kind": "poster",
+            "url": "https://example.org/nila-street-shade-poster",
+            "label": "Draft poster"
+          },
+          "evidence": [
+            {
+              "sourceId": "source_1",
+              "quote": "Our draft poster for Shade and Street Temperature: https://example.org/nila-street-shade-poster",
+              "surroundingExcerpt": " and checked site labels. Results and limitations The team observed a 2.4 C difference in this sample. Time of day and pavement type may have influenced the readings. This is an observational result for these streets. Artifacts and sources Our draft poster for Shade and Street Temperature: https://example.org/nila-street-shade-poster (fixture link). Dataset and background guide used as a reference: https://example.org/city-temperature-reference (fixture link for work by others). Publication status: internal poster draft. No journal acceptance, award, or mentor verifica"
+            },
+            {
+              "sourceId": "source_1",
+              "quote": "https://example.org/nila-street-shade-poster",
+              "surroundingExcerpt": "he team observed a 2.4 C difference in this sample. Time of day and pavement type may have influenced the readings. This is an observational result for these streets. Artifacts and sources Our draft poster for Shade and Street Temperature: https://example.org/nila-street-shade-poster (fixture link). Dataset and background guide used as a reference: https://example.org/city-temperature-reference (fixture link for work by others). Publication status: internal poster draft. No journal acceptance, award, or mentor verifica"
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.links.1",
+          "value": {
+            "kind": "reference",
+            "url": "https://example.org/city-temperature-reference",
+            "label": "City temperature guide"
+          },
+          "evidence": [
+            {
+              "sourceId": "source_1",
+              "quote": "Dataset and background guide used as a reference: https://example.org/city-temperature-reference",
+              "surroundingExcerpt": "ay and pavement type may have influenced the readings. This is an observational result for these streets. Artifacts and sources Our draft poster for Shade and Street Temperature: https://example.org/nila-street-shade-poster (fixture link). Dataset and background guide used as a reference: https://example.org/city-temperature-reference (fixture link for work by others). Publication status: internal poster draft. No journal acceptance, award, or mentor verification is claimed."
+            },
+            {
+              "sourceId": "source_1",
+              "quote": "https://example.org/city-temperature-reference",
+              "surroundingExcerpt": "ngs. This is an observational result for these streets. Artifacts and sources Our draft poster for Shade and Street Temperature: https://example.org/nila-street-shade-poster (fixture link). Dataset and background guide used as a reference: https://example.org/city-temperature-reference (fixture link for work by others). Publication status: internal poster draft. No journal acceptance, award, or mentor verification is claimed."
+            }
+          ],
+          "projectTitle": "Shade and Street Temperature",
+          "projectKind": "research",
+          "supported": true
+        }
+      ]
+    },
+    {
+      "name": "Aarav / copied planning notes and links",
+      "attempt": 3,
+      "providerRetries": [],
+      "milliseconds": 31923,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": true,
+        "artifact": true,
+        "draftStatus": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Aarav Rao",
+        "headline": "Built a QGIS route comparison for Quiet Route Map",
+        "institutionName": "Northbank Learning Centre",
+        "gradeLevel": 10,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [],
+        "skills": [
+          "QGIS"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "research",
+            "title": "Quiet Route Map",
+            "description": "Compared sound snapshots at 12 crossings on two routes, at the same time of day.",
+            "contribution": "I marked noisy crossings on the map and built the route comparison in QGIS.",
+            "researchQuestion": "Which walking route to our school has the fewest noisy crossings?",
+            "resultOrDeliverable": "Our team found that route B had two fewer noisy crossings in our sample.",
+            "topics": [],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "other",
+                "label": "Draft handout",
+                "url": "https://example.org/aarav-quiet-route-handout",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "Public street map",
+                "url": "https://example.org/public-street-map",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": [
+        {
+          "kind": "research",
+          "title": "Quiet Route Map",
+          "description": "Compared sound snapshots at 12 crossings on two routes, at the same time of day.",
+          "contribution": "I marked noisy crossings on the map and built the route comparison in QGIS.",
+          "researchQuestion": "Which walking route to our school has the fewest noisy crossings?",
+          "resultOrDeliverable": "Our team found that route B had two fewer noisy crossings in our sample.",
+          "topics": [],
+          "completedOn": "",
+          "isPublic": false,
+          "isCardFeatured": false,
+          "links": [
+            {
+              "kind": "other",
+              "label": "Draft handout",
+              "url": "https://example.org/aarav-quiet-route-handout",
+              "isPublic": false
+            },
+            {
+              "kind": "reference",
+              "label": "Public street map",
+              "url": "https://example.org/public-street-map",
+              "isPublic": false
+            }
+          ]
+        }
+      ],
+      "projectClaims": [
+        {
+          "fieldPath": "projects.0.title",
+          "value": "Quiet Route Map",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Quiet Route Map",
+              "surroundingExcerpt": "Fictional demo student: Aarav Rao | Northbank Learning Centre | Grade 10 === Working log copied from my team chat === Quiet Route Map Question >> Which walking route to our school has the fewest noisy crossings? Method >> Compared sound snapshots at 12 crossings on two routes, at the same time of day. My section (Aarav): I marked noisy crossings on the map and built the "
+            }
+          ],
+          "projectTitle": "Quiet Route Map",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.description",
+          "value": "Compared sound snapshots at 12 crossings on two routes, at the same time of day.",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Compared sound snapshots at 12 crossings on two routes, at the same time of day.",
+              "surroundingExcerpt": "Fictional demo student: Aarav Rao | Northbank Learning Centre | Grade 10 === Working log copied from my team chat === Quiet Route Map Question >> Which walking route to our school has the fewest noisy crossings? Method >> Compared sound snapshots at 12 crossings on two routes, at the same time of day. My section (Aarav): I marked noisy crossings on the map and built the route comparison in QGIS. My teammates collected every sound reading. I did not take the readings. Outcome >> Our team found that route B had two fewer noisy crossings i"
+            }
+          ],
+          "projectTitle": "Quiet Route Map",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.contribution",
+          "value": "I marked noisy crossings on the map and built the route comparison in QGIS.",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "I marked noisy crossings on the map and built the route comparison in QGIS.",
+              "surroundingExcerpt": "g log copied from my team chat === Quiet Route Map Question >> Which walking route to our school has the fewest noisy crossings? Method >> Compared sound snapshots at 12 crossings on two routes, at the same time of day. My section (Aarav): I marked noisy crossings on the map and built the route comparison in QGIS. My teammates collected every sound reading. I did not take the readings. Outcome >> Our team found that route B had two fewer noisy crossings in our sample. What we made >> Quiet Route Map has a draft handout: https://example.org/aarav-qui"
+            }
+          ],
+          "projectTitle": "Quiet Route Map",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.researchQuestion",
+          "value": "Which walking route to our school has the fewest noisy crossings?",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Which walking route to our school has the fewest noisy crossings?",
+              "surroundingExcerpt": "Fictional demo student: Aarav Rao | Northbank Learning Centre | Grade 10 === Working log copied from my team chat === Quiet Route Map Question >> Which walking route to our school has the fewest noisy crossings? Method >> Compared sound snapshots at 12 crossings on two routes, at the same time of day. My section (Aarav): I marked noisy crossings on the map and built the route comparison in QGIS. My teammates collected every sound reading. I did no"
+            }
+          ],
+          "projectTitle": "Quiet Route Map",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.resultOrDeliverable",
+          "value": "Our team found that route B had two fewer noisy crossings in our sample.",
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Our team found that route B had two fewer noisy crossings in our sample.",
+              "surroundingExcerpt": "ots at 12 crossings on two routes, at the same time of day. My section (Aarav): I marked noisy crossings on the map and built the route comparison in QGIS. My teammates collected every sound reading. I did not take the readings. Outcome >> Our team found that route B had two fewer noisy crossings in our sample. What we made >> Quiet Route Map has a draft handout: https://example.org/aarav-quiet-route-handout Background only >> We used this public street map as a reference for Quiet Route Map: https://example.org/public-street-map We did not make "
+            }
+          ],
+          "projectTitle": "Quiet Route Map",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.links.0",
+          "value": {
+            "kind": "other",
+            "url": "https://example.org/aarav-quiet-route-handout",
+            "label": "Draft handout"
+          },
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "What we made >> Quiet Route Map has a draft handout: https://example.org/aarav-quiet-route-handout",
+              "surroundingExcerpt": "arav): I marked noisy crossings on the map and built the route comparison in QGIS. My teammates collected every sound reading. I did not take the readings. Outcome >> Our team found that route B had two fewer noisy crossings in our sample. What we made >> Quiet Route Map has a draft handout: https://example.org/aarav-quiet-route-handout Background only >> We used this public street map as a reference for Quiet Route Map: https://example.org/public-street-map We did not make the base map. The handout is a draft and has never been published or submitted anywhere."
+            },
+            {
+              "sourceId": "source_0",
+              "quote": "https://example.org/aarav-quiet-route-handout",
+              "surroundingExcerpt": "the route comparison in QGIS. My teammates collected every sound reading. I did not take the readings. Outcome >> Our team found that route B had two fewer noisy crossings in our sample. What we made >> Quiet Route Map has a draft handout: https://example.org/aarav-quiet-route-handout Background only >> We used this public street map as a reference for Quiet Route Map: https://example.org/public-street-map We did not make the base map. The handout is a draft and has never been published or submitted anywhere."
+            }
+          ],
+          "projectTitle": "Quiet Route Map",
+          "projectKind": "research",
+          "supported": true
+        },
+        {
+          "fieldPath": "projects.0.links.1",
+          "value": {
+            "kind": "reference",
+            "url": "https://example.org/public-street-map",
+            "label": "Public street map"
+          },
+          "evidence": [
+            {
+              "sourceId": "source_0",
+              "quote": "Background only >> We used this public street map as a reference for Quiet Route Map: https://example.org/public-street-map",
+              "surroundingExcerpt": "lected every sound reading. I did not take the readings. Outcome >> Our team found that route B had two fewer noisy crossings in our sample. What we made >> Quiet Route Map has a draft handout: https://example.org/aarav-quiet-route-handout Background only >> We used this public street map as a reference for Quiet Route Map: https://example.org/public-street-map We did not make the base map. The handout is a draft and has never been published or submitted anywhere."
+            },
+            {
+              "sourceId": "source_0",
+              "quote": "https://example.org/public-street-map",
+              "surroundingExcerpt": "t route B had two fewer noisy crossings in our sample. What we made >> Quiet Route Map has a draft handout: https://example.org/aarav-quiet-route-handout Background only >> We used this public street map as a reference for Quiet Route Map: https://example.org/public-street-map We did not make the base map. The handout is a draft and has never been published or submitted anywhere."
+            }
+          ],
+          "projectTitle": "Quiet Route Map",
+          "projectKind": "research",
+          "supported": true
+        }
+      ]
+    }
+  ]
+}

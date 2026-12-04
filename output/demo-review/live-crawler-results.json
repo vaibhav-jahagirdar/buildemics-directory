@@ -1,0 +1,59 @@
+{
+  "sampleCount": 9,
+  "profile": "https://buildemics-directory-neon.vercel.app/students/anika-mehta-sample-3cee69998b",
+  "crawlers": [
+    {
+      "agent": "OAI-SearchBot",
+      "serverRendered": true,
+      "canonical": true,
+      "personJsonLd": true
+    },
+    {
+      "agent": "ChatGPT-User",
+      "serverRendered": true,
+      "canonical": true,
+      "personJsonLd": true
+    },
+    {
+      "agent": "Googlebot",
+      "serverRendered": true,
+      "canonical": true,
+      "personJsonLd": true
+    },
+    {
+      "agent": "PerplexityBot",
+      "serverRendered": true,
+      "canonical": true,
+      "personJsonLd": true
+    }
+  ],
+  "allProfilesInSitemap": true,
+  "allProfilesInLlmsTxt": true,
+  "allCardsInInitialHtml": true,
+  "robotsBlocksPrivateApi": true,
+  "gptBotTrainingOptOut": true,
+  "shareImageSize": [
+    1200,
+    630
+  ],
+  "searches": {
+    "semantic paraphrase": [
+      "Anika Mehta (Sample)",
+      "Isha Roy (Sample)"
+    ],
+    "exact skill": [
+      "Kiara Malik (Sample)"
+    ],
+    "skill filter": [
+      "Asha Rao (Sample)"
+    ],
+    "no-match filter": [],
+    "subject and grade": [
+      "Anika Mehta (Sample)",
+      "Yash Pillai (Sample)"
+    ],
+    "project filter": [
+      "Riya Desai (Sample)"
+    ]
+  }
+}

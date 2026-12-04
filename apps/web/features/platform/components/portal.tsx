@@ -1,35 +1,33 @@
 'use client';
 
+import { BadgeCheck, LogOut, ShieldCheck, UsersRound } from 'lucide-react';
+import { ApiError } from '../../../lib/api';
 import styles from '../styles.module.css';
-import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { FormEvent } from 'react';
-import { platformAccessKey, platformSessionKey } from '../../../lib/query-keys';
+import { platformSessionKey } from '../../../lib/query-keys';
 import { useSignOut } from '../../auth/hooks';
 import { GoogleSignIn, SignInScreen } from '../../auth/components/sign-in-screen';
 import { EmailSignIn } from '../../auth/components/email-sign-in';
-import { acceptInvitation, cancelInvitation, createInvitation, revokeAdmin, updateResearcherBadge } from '../api';
-import { usePlatformAccess, usePlatformSession } from '../hooks';
+import { acceptInvitation, updateResearcherBadge } from '../api';
+import { usePlatformSession } from '../hooks';
+
+import { TeamAccess } from './team-access';
 
 export function PlatformPortal({ loginFailed }: { loginFailed: boolean }) {
   const client = useQueryClient();
   const session = usePlatformSession();
   const role = session.data?.role;
-  const access = usePlatformAccess(role === 'owner');
-  const [invitationCode, setInvitationCode] = useState('');
-  const [message, setMessage] = useState('');
   const action = useMutation({
-    mutationFn: (work: () => Promise<void>) => work(),
-    onMutate: () => { setMessage(''); },
+    mutationFn: (work: () => Promise<string>) => work(),
+    onError: (error) => {
+      if (error instanceof ApiError && [401, 403].includes(error.status ?? 0)) void session.refetch();
+    },
   });
   const logout = useSignOut();
   const busy = action.isPending || logout.isPending;
 
-  function refreshAccess() {
-    return client.invalidateQueries({ queryKey: platformAccessKey });
-  }
-
-  function submit(work: (values: FormData) => Promise<void>) {
+  function submit(work: (values: FormData) => Promise<string>) {
     return (event: FormEvent<HTMLFormElement>) => {
       event.preventDefault();
       const values = new FormData(event.currentTarget);
@@ -57,7 +55,7 @@ export function PlatformPortal({ loginFailed }: { loginFailed: boolean }) {
       <form className={styles.invitationForm} onSubmit={submit(async (values) => {
         await acceptInvitation(String(values.get('code') ?? '').trim());
         client.setQueryData(platformSessionKey, { role: 'admin' });
-        setMessage('Admin access activated.');
+        return 'Admin access activated.';
       })}>
         <label className="profile-field">Invitation code
           <input className="form-control" name="code" type="password" required autoComplete="off" maxLength={43} />
@@ -73,82 +71,56 @@ export function PlatformPortal({ loginFailed }: { loginFailed: boolean }) {
     </SignInScreen>;
   }
 
+  if (role !== 'owner' && role !== 'admin') return null;
+  const owner = role === 'owner';
   return (
     <main className={`content-page ${styles.portal} page-enter`}>
-      <header className="page-heading"><h1>Buildemics Platform</h1></header>
-      {(role === 'owner' || role === 'admin') && (
-        <form onSubmit={submit(async (values) => {
-          await updateResearcherBadge({
-            slug: String(values.get('slug') ?? '').trim(),
-            isResearcher: values.get('badge') === 'grant',
-          });
-          setMessage('Researcher badge updated.');
-        })}>
-          <h2>Researcher badge</h2>
-          <label>Profile slug<input className="form-control" name="slug" placeholder="asha-rao" required maxLength={80} /></label>
-          <label>Action<select className="form-control" name="badge"><option value="grant">Grant badge</option><option value="remove">Remove badge</option></select></label>
-          <button className="auth-button" disabled={busy}>Update badge</button>
-        </form>
-      )}
-      {role === 'owner' && (
-        <section aria-labelledby="admin-access">
-          <h2 id="admin-access">Admin access</h2>
-          <form onSubmit={submit(async (values) => {
-            setInvitationCode('');
-            const { code } = await createInvitation(String(values.get('email') ?? ''));
-            setInvitationCode(code);
-            await refreshAccess();
-          })}>
-            <label>Admin email<input className="form-control" name="email" type="email" required maxLength={254} /></label>
-            <button className="auth-button" disabled={busy}>Create invitation</button>
-          </form>
-          {invitationCode && (
-            <label>Share this one-time code with the invitee for <code>/platform</code>
-              <input className="form-control" readOnly value={invitationCode} onFocus={(event) => event.currentTarget.select()} />
-            </label>
-          )}
-          {access.data && (
-            <>
-              <h3>Pending invitations</h3>
-              {access.data.invitations.length === 0 ? <p>No pending invitations.</p> : (
-                <ul>
-                  {access.data.invitations.map(({ id, email }) => (
-                    <li key={id}>{email}{' '}
-                      <button className="platform-secondary" disabled={busy} onClick={() => action.mutate(async () => {
-                        await cancelInvitation(id);
-                        setInvitationCode('');
-                        await refreshAccess();
-                      })}>Cancel invitation</button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <h3>Active admins</h3>
-              {access.data.admins.length === 0 ? <p>No admins yet.</p> : (
-                <ul>
-                  {access.data.admins.map(({ user_id, email }) => (
-                    <li key={user_id}>{email}{' '}
-                      <button className="platform-secondary" disabled={busy} onClick={() => action.mutate(async () => {
-                        await revokeAdmin(user_id);
-                        await refreshAccess();
-                      })}>Revoke access</button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </>
-          )}
-        </section>
-      )}
-      {(role === 'owner' || role === 'admin') && (
-        <button className="platform-secondary" disabled={busy} onClick={() => {
-          setMessage('');
-          logout.mutate(undefined, { onSuccess: () => setInvitationCode('') });
-        }}>{logout.isPending ? 'Signing out…' : 'Sign out'}</button>
-      )}
-      {(session.error || access.error || action.error || logout.error) &&
-        <p className="profile-message" role="alert">{(session.error || access.error || action.error || logout.error)?.message}</p>}
-      {message && <p role="status">{message}</p>}
+      <header className={styles.heading}>
+        <div>
+          <span className={styles.role}><ShieldCheck size={16} />{owner ? 'Owner' : 'Admin'}</span>
+          <h1>Staff workspace</h1>
+          <p>{owner ? 'Manage programme badges and the people who can award them.' : 'Manage programme badges on student profiles.'}</p>
+        </div>
+        <button className="platform-secondary" disabled={busy} onClick={() => logout.mutate()}>
+          <LogOut size={16} />{logout.isPending ? 'Signing out…' : 'Sign out'}
+        </button>
+      </header>
+      {logout.error && <p className="profile-message" role="alert">{logout.error.message}</p>}
+      <div className={styles.layout}>
+        <nav className={styles.nav} aria-label="Staff workspace">
+          <a href="#programme-badges"><BadgeCheck size={18} />Researcher badges</a>
+          {owner && <a href="#team-access"><UsersRound size={18} />Team access</a>}
+        </nav>
+        <div className={styles.panels}>
+          <section id="programme-badges" className={styles.panel} aria-labelledby="badge-heading">
+            <h2 id="badge-heading">Researcher badges</h2>
+            <p>Award the Buildemics Researcher badge when a student completes a Buildemics programme.</p>
+            <form className={styles.form} onSubmit={submit(async (values) => {
+              const input = String(values.get('profile') ?? '').trim();
+              let slug = input;
+              if (input.includes('/')) {
+                const url = URL.parse(input, window.location.origin);
+                slug = url?.origin === window.location.origin ? /^\/students\/([^/]+)\/?$/.exec(url.pathname)?.[1] ?? '' : '';
+              }
+              if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 80) {
+                throw new Error('Enter a student profile link from this directory or its slug.');
+              }
+              const grant = values.get('badge') === 'grant';
+              await updateResearcherBadge({ slug, isResearcher: grant });
+              return `Badge ${grant ? 'granted to' : 'removed from'} ${slug}.`;
+            })}>
+              <label>Student profile<input className="form-control" name="profile" placeholder="Paste a profile link or slug" required /></label>
+              <label>Badge action<select className="form-control" name="badge">
+                <option value="grant">Grant badge</option><option value="remove">Remove badge</option>
+              </select></label>
+              <button className="auth-button" disabled={busy}>{action.isPending ? 'Updating…' : 'Update badge'}</button>
+            </form>
+            {action.error && <p className="profile-message" role="alert">{action.error.message}</p>}
+            {action.data && <p className="profile-message" role="status">{action.data}</p>}
+          </section>
+          {owner && <TeamAccess />}
+        </div>
+      </div>
     </main>
   );
 }

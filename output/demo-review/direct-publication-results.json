@@ -1,0 +1,45 @@
+{
+  "signedOutStaff": 401,
+  "browse": {
+    "status": 200,
+    "students": 0
+  },
+  "llms": {
+    "status": 200
+  },
+  "sitemap": {
+    "status": 200
+  },
+  "studentStaffSession": {
+    "status": 200,
+    "hasMembership": false,
+    "role": null
+  },
+  "robots": {
+    "status": 200
+  },
+  "publicSearch": {
+    "status": 200,
+    "students": 0
+  },
+  "publishWithoutConsent": 409,
+  "optIn": 200,
+  "publish": 200,
+  "publication": {
+    "api": 200,
+    "ssr": 200,
+    "personJsonLd": true,
+    "schoolPrivate": true,
+    "emailPrivate": true,
+    "inSitemap": true,
+    "nameSearchHit": true,
+    "shareImage": 200,
+    "shareMime": "image/png"
+  },
+  "withdraw": 200,
+  "afterWithdrawal": {
+    "publicApi": 404,
+    "publicPage": 404,
+    "shareImage": 404
+  }
+}

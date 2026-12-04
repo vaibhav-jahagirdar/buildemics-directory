@@ -1,0 +1,181 @@
+{
+  "public": {
+    "robots": {
+      "status": 200,
+      "ms": 507
+    },
+    "llms": {
+      "status": 200,
+      "ms": 570
+    },
+    "anonymousProfile": {
+      "status": 401,
+      "ms": 868
+    },
+    "invalidDirectoryPage": {
+      "status": 400,
+      "ms": 944
+    },
+    "azureReady": {
+      "status": 200,
+      "ms": 3288
+    },
+    "sitemap": {
+      "error": "TypeError"
+    },
+    "publicBrowse": {
+      "error": "TypeError"
+    },
+    "publicSearch": {
+      "error": "TypeError"
+    }
+  },
+  "directorySamples": [
+    {
+      "status": 200,
+      "ms": 936
+    },
+    {
+      "status": 200,
+      "ms": 424
+    },
+    {
+      "status": 200,
+      "ms": 537
+    },
+    {
+      "status": 200,
+      "ms": 402
+    },
+    {
+      "status": 200,
+      "ms": 660
+    },
+    {
+      "status": 200,
+      "ms": 317
+    },
+    {
+      "status": 200,
+      "ms": 438
+    },
+    {
+      "status": 200,
+      "ms": 399
+    },
+    {
+      "status": 200,
+      "ms": 343
+    },
+    {
+      "status": 200,
+      "ms": 400
+    }
+  ],
+  "authenticated": {
+    "login": 204,
+    "profile": {
+      "status": 200,
+      "consent": false,
+      "publishedAt": null,
+      "hasSavedDraft": true
+    },
+    "previousGeneration": {
+      "status": 200,
+      "state": "ready",
+      "projectCount": 0
+    },
+    "upload": {
+      "status": 202,
+      "ms": 2017,
+      "code": null
+    },
+    "repeat": {
+      "status": 202,
+      "sameRun": true
+    },
+    "generation": {
+      "state": "ready",
+      "code": null,
+      "ms": 41272,
+      "evidenceCount": 23,
+      "omittedClaims": 0,
+      "result": {
+        "majors": [],
+        "skills": [
+          "Python",
+          "Spreadsheet cleaning",
+          "Data visualisation",
+          "Field sampling"
+        ],
+        "headline": "Investigating how tree cover relates to midday street temperatures",
+        "projects": [
+          {
+            "kind": "research",
+            "links": [
+              {
+                "url": "https://example.org/nila-street-shade-poster",
+                "kind": "poster",
+                "label": "Draft poster",
+                "isPublic": false
+              },
+              {
+                "url": "https://example.org/city-temperature-reference",
+                "kind": "reference",
+                "label": "City temperature reference",
+                "isPublic": false
+              }
+            ],
+            "title": "Shade and Street Temperature",
+            "topics": [
+              "Tree cover",
+              "Street temperature",
+              "Field sampling",
+              "Python",
+              "Data visualisation"
+            ],
+            "isPublic": false,
+            "completedOn": "",
+            "description": "A four-student team measured midday surface temperatures at 24 street segments: 12 shaded and 12 exposed, with three visits to each area. The team noted that time of day and pavement type may have influenced this observational result.",
+            "contribution": "I cleaned the 24 paired readings, marked missing readings, and made the comparison chart in Python.",
+            "isCardFeatured": false,
+            "researchQuestion": "Are streets with more tree cover cooler at midday?",
+            "resultOrDeliverable": "The team observed a 2.4 C difference in this sample, with shaded segments averaging cooler. The work has an internal poster draft."
+          }
+        ],
+        "subjects": [
+          "Geography",
+          "Data analysis"
+        ],
+        "degreeName": "",
+        "gradeLevel": 11,
+        "displayName": "Nila Sen",
+        "achievements": [],
+        "profileLinks": [
+          {
+            "url": "https://example.org/nila-street-shade-poster",
+            "kind": "other",
+            "label": "example.org",
+            "isPublic": false
+          },
+          {
+            "url": "https://example.org/city-temperature-reference",
+            "kind": "other",
+            "label": "example.org",
+            "isPublic": false
+          }
+        ],
+        "showGradeLevel": false,
+        "careerInterests": [],
+        "institutionName": "Lakeview Learning School",
+        "showInstitution": false
+      }
+    }
+  },
+  "directoryLatency": {
+    "successful": 10,
+    "medianMs": 413.0,
+    "minMs": 317,
+    "maxMs": 936
+  }
+}

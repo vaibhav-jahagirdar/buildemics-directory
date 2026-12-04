@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight, FileUp, NotebookPen, Search, Send } from 'lucide-react';
 import { ResearchNotebook } from '../features/landing/research-notebook';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { getDirectory } from '../features/directory/api.server';
 import styles from '../features/landing/styles.module.css';
 
@@ -32,12 +33,12 @@ async function PublishedWork() {
 export default function Home() {
   return (
     <main className={styles.page}>
-      <section className={`${styles.hero} page-enter`} aria-labelledby="landing-title">
+      <section className={styles.hero} aria-labelledby="landing-title">
         <div className={styles.intro}>
           <p className={styles.eyebrow}>Buildemics student directory</p>
           <h1 id="landing-title">What happens when students <em>follow a question?</em></h1>
           <p className={styles.description}>Explore what students investigated, what they contributed, and what they made.</p>
-          <form className={styles.search} role="search" action="/students">
+          <form className={`${styles.search} research-search`} role="search" action="/students">
             <Search size={20} aria-hidden="true" />
             <input type="search" name="q" aria-label="Search student research" placeholder="Search by name, skill, or research topic" maxLength={180} />
             <button className="auth-button" type="submit">Search</button>
@@ -47,7 +48,7 @@ export default function Home() {
         <ResearchNotebook />
       </section>
 
-      <PublishedWork />
+      <Suspense fallback={null}><PublishedWork /></Suspense>
 
       <section className={styles.process} aria-labelledby="process-title">
         <div>

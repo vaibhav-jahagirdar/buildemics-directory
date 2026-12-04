@@ -1,4 +1,5 @@
 :root {
+  --mark-angle: -16deg;
   --spark: #5c1fd0;
   --deep: #2f1aa3;
   --lilac: #ba8cee;
@@ -212,7 +213,7 @@ a:hover { color: var(--deep); }
 .skip-link:focus { top: .5rem; }
 .site-brand { display: inline-flex; align-items: center; }
 .brand-mark { position: relative; width: 1.7rem; height: 1.7rem; margin-right: .5rem; border-radius: .48rem; background: var(--spark); }
-.brand-mark::before, .brand-mark::after { content: ''; position: absolute; left: 25%; width: 50%; height: 20%; border-radius: 1px; transform: skewY(-16deg); }
+.brand-mark::before, .brand-mark::after { content: ''; position: absolute; left: 25%; width: 50%; height: 20%; border-radius: 1px; transform: skewY(var(--mark-angle)); }
 .brand-mark::before { top: 28%; background: white; }
 .brand-mark::after { top: 53%; background: var(--lilac); }
 .site-nav-actions > a:first-child { color: var(--muted); text-decoration: none; }
@@ -244,3 +245,6 @@ a:hover { color: var(--deep); }
 .public-profile-page .featured-work { padding: clamp(1.25rem, 4vw, 2.5rem); }
 .public-profile-page .featured-work .work-details { padding-top: 1rem; border-top: 1px solid var(--line); }
 .public-profile-page .work-link-type { padding: .12rem .38rem; border-radius: .3rem; color: var(--deep); background: var(--lavender); }
+
+.research-search { position: relative; }
+.research-search:focus-within::after { content: ''; position: absolute; bottom: .25rem; left: .8rem; width: 1.45rem; height: .2rem; border-radius: 2rem; background: var(--spark); transform: rotate(var(--mark-angle)); pointer-events: none; }

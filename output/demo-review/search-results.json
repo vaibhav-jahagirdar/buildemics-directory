@@ -1,0 +1,194 @@
+{
+  "indexedDemoProfiles": 28,
+  "model": "text-embedding-3-large",
+  "queries": 34,
+  "providerP50Ms": 241.963,
+  "providerP95Ms": 372.82,
+  "scores": {
+    "keyword": {
+      "queries": 34,
+      "hitAt1": 19,
+      "hitAt3": 19,
+      "judgedPositives": 29,
+      "ndcgAt5": 0.647,
+      "emptyResponses": 5,
+      "judgedNegatives": 5,
+      "sqlP50Ms": 6.548,
+      "sqlP95Ms": 9.314
+    },
+    "vector": {
+      "queries": 34,
+      "hitAt1": 21,
+      "hitAt3": 22,
+      "judgedPositives": 29,
+      "ndcgAt5": 0.746,
+      "emptyResponses": 5,
+      "judgedNegatives": 5,
+      "sqlP50Ms": 7.32,
+      "sqlP95Ms": 10.227
+    },
+    "hybrid": {
+      "queries": 34,
+      "hitAt1": 28,
+      "hitAt3": 28,
+      "judgedPositives": 29,
+      "ndcgAt5": 0.957,
+      "emptyResponses": 5,
+      "judgedNegatives": 5,
+      "sqlP50Ms": 7.814,
+      "sqlP95Ms": 9.736
+    }
+  },
+  "categories": {
+    "exact": {
+      "keyword": {
+        "queries": 10,
+        "hitAt1": 10,
+        "hitAt3": 10,
+        "judgedPositives": 10,
+        "ndcgAt5": 1,
+        "emptyResponses": 0,
+        "judgedNegatives": 0,
+        "sqlP50Ms": 6.971,
+        "sqlP95Ms": 28.709
+      },
+      "vector": {
+        "queries": 10,
+        "hitAt1": 6,
+        "hitAt3": 7,
+        "judgedPositives": 10,
+        "ndcgAt5": 0.663,
+        "emptyResponses": 0,
+        "judgedNegatives": 0,
+        "sqlP50Ms": 8.138,
+        "sqlP95Ms": 12.418
+      },
+      "hybrid": {
+        "queries": 10,
+        "hitAt1": 10,
+        "hitAt3": 10,
+        "judgedPositives": 10,
+        "ndcgAt5": 1,
+        "emptyResponses": 0,
+        "judgedNegatives": 0,
+        "sqlP50Ms": 7.814,
+        "sqlP95Ms": 10.539
+      }
+    },
+    "paraphrase": {
+      "keyword": {
+        "queries": 16,
+        "hitAt1": 6,
+        "hitAt3": 6,
+        "judgedPositives": 16,
+        "ndcgAt5": 0.375,
+        "emptyResponses": 0,
+        "judgedNegatives": 0,
+        "sqlP50Ms": 6.548,
+        "sqlP95Ms": 8.8
+      },
+      "vector": {
+        "queries": 16,
+        "hitAt1": 14,
+        "hitAt3": 14,
+        "judgedPositives": 16,
+        "ndcgAt5": 0.875,
+        "emptyResponses": 0,
+        "judgedNegatives": 0,
+        "sqlP50Ms": 7.155,
+        "sqlP95Ms": 9.781
+      },
+      "hybrid": {
+        "queries": 16,
+        "hitAt1": 15,
+        "hitAt3": 15,
+        "judgedPositives": 16,
+        "ndcgAt5": 0.938,
+        "emptyResponses": 0,
+        "judgedNegatives": 0,
+        "sqlP50Ms": 7.474,
+        "sqlP95Ms": 9.42
+      }
+    },
+    "filtered": {
+      "keyword": {
+        "queries": 4,
+        "hitAt1": 3,
+        "hitAt3": 3,
+        "judgedPositives": 3,
+        "ndcgAt5": 0.922,
+        "emptyResponses": 1,
+        "judgedNegatives": 1,
+        "sqlP50Ms": 6.153,
+        "sqlP95Ms": 6.825
+      },
+      "vector": {
+        "queries": 4,
+        "hitAt1": 1,
+        "hitAt3": 1,
+        "judgedPositives": 3,
+        "ndcgAt5": 0.333,
+        "emptyResponses": 1,
+        "judgedNegatives": 1,
+        "sqlP50Ms": 6.857,
+        "sqlP95Ms": 10.227
+      },
+      "hybrid": {
+        "queries": 4,
+        "hitAt1": 3,
+        "hitAt3": 3,
+        "judgedPositives": 3,
+        "ndcgAt5": 0.922,
+        "emptyResponses": 1,
+        "judgedNegatives": 1,
+        "sqlP50Ms": 8.03,
+        "sqlP95Ms": 9.696
+      }
+    },
+    "no-match": {
+      "keyword": {
+        "queries": 4,
+        "hitAt1": 0,
+        "hitAt3": 0,
+        "judgedPositives": 0,
+        "ndcgAt5": null,
+        "emptyResponses": 4,
+        "judgedNegatives": 4,
+        "sqlP50Ms": 6.285,
+        "sqlP95Ms": 6.478
+      },
+      "vector": {
+        "queries": 4,
+        "hitAt1": 0,
+        "hitAt3": 0,
+        "judgedPositives": 0,
+        "ndcgAt5": null,
+        "emptyResponses": 4,
+        "judgedNegatives": 4,
+        "sqlP50Ms": 6.89,
+        "sqlP95Ms": 7.087
+      },
+      "hybrid": {
+        "queries": 4,
+        "hitAt1": 0,
+        "hitAt3": 0,
+        "judgedPositives": 0,
+        "ndcgAt5": null,
+        "emptyResponses": 4,
+        "judgedNegatives": 4,
+        "sqlP50Ms": 7.338,
+        "sqlP95Ms": 8.6
+      }
+    }
+  },
+  "hybridMissesAt1": [
+    {
+      "q": "Identify a step-free way into public green space",
+      "expected": [
+        "maps"
+      ],
+      "top": []
+    }
+  ],
+  "unexpectedHybridMatches": []
+}

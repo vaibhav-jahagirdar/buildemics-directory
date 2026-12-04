@@ -44,7 +44,7 @@ export default async function Students({ searchParams }: Props) {
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>
-            <label className={styles.searchBox}><Search aria-hidden="true" size={20} />
+            <label className={`${styles.searchBox} research-search`}><Search aria-hidden="true" size={20} />
               <span className={styles.srOnly}>Search students</span>
               <input type="search" name="q" defaultValue={filters.get('q') ?? ''} maxLength={180}
                 placeholder="Search the directory…" />

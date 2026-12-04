@@ -1,0 +1,61 @@
+{
+  "results": {
+    "signupHttp": 202,
+    "emailConfirmedAndPrivate": true,
+    "upload": {
+      "status": 202,
+      "milliseconds": 2268
+    },
+    "firstGeneration": {
+      "state": "ready",
+      "failureCode": null,
+      "milliseconds": 86336,
+      "sources": [
+        "resume",
+        "document",
+        "text",
+        "link",
+        "link"
+      ],
+      "evidence": 10,
+      "omittedClaims": 12
+    }
+  },
+  "generated": {
+    "majors": [],
+    "skills": [
+      "Python",
+      "spreadsheet cleaning",
+      "data visualisation",
+      "field sampling"
+    ],
+    "headline": "Cleaned paired temperature readings and made a Python comparison chart",
+    "projects": [],
+    "subjects": [
+      "Geography",
+      "data analysis"
+    ],
+    "degreeName": "",
+    "gradeLevel": 11,
+    "displayName": "Nila Sen",
+    "achievements": [],
+    "profileLinks": [
+      {
+        "url": "https://example.org/nila-street-shade-poster",
+        "kind": "other",
+        "label": "example.org",
+        "isPublic": false
+      },
+      {
+        "url": "https://example.org/city-temperature-reference",
+        "kind": "other",
+        "label": "example.org",
+        "isPublic": false
+      }
+    ],
+    "showGradeLevel": false,
+    "careerInterests": [],
+    "institutionName": "Lakeview Learning School",
+    "showInstitution": false
+  }
+}

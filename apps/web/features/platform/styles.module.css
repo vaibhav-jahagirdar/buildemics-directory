@@ -1,30 +1,34 @@
-.portal:global(.content-page) { max-width: 48rem; }
-
-.portal > form, .portal > section {
-  margin-block-end: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  overflow-wrap: anywhere;
+.portal { max-width: 71rem; }
+.heading, .panel li, .confirm { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.25rem; }
+.heading { border-bottom: 1px solid var(--line); padding-bottom: 1.65rem; margin-bottom: 1.65rem; }
+.heading button, .role, .nav a { display: inline-flex; align-items: center; gap: .55rem; }
+.role { margin-bottom: .7rem; color: var(--deep); font-size: .875rem; font-weight: 650; }
+.heading h1 { letter-spacing: -.055em; font-weight: 650; }
+.heading p, .panel p { color: var(--muted); margin: .55rem 0; }
+.layout, .panels, .invitationForm { display: grid; gap: 1rem; align-items: start; }
+.nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+.nav a { padding: .65rem .8rem; color: var(--ink); font-weight: 600; font-size: .9rem; border-radius: .5rem; text-decoration: none; }
+.nav a:hover, .nav a:focus-visible { color: var(--deep); background: var(--lavender); }
+.panel { min-width: 0; overflow-wrap: anywhere; padding: clamp(1.2rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); scroll-margin: 1rem; }
+.panel h2 { font-size: 1.45rem; margin: 0; }
+.panel h3 { display: flex; align-items: baseline; gap: .55rem; margin: 1.65rem 0 .4rem; }
+.panel h3 span { font-size: .85rem; background: var(--lavender); color: var(--deep); padding: .15rem .45rem; border-radius: .4rem; }
+.panel label { display: grid; gap: .4rem; font-size: .9rem; font-weight: 600; min-width: 0; }
+.form, .invite { display: grid; gap: .8rem; margin-top: 1.25rem; align-items: end; }
+.panel ul { margin: 0; padding: 0; list-style: none; }
+.panel li { padding: .85rem 0; border-top: 1px solid var(--line); }
+.panel small { display: block; color: var(--muted); font-size: .83rem; }
+.rowAction, .danger { cursor: pointer; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: .55rem; background: white; color: var(--ink); font: inherit; font-size: .875rem; }
+.danger { color: var(--danger); border-color: currentColor; }
+.confirm { justify-content: flex-start; }
+.confirm span { width: 100%; }
+.code { margin-top: 1rem; padding: 1rem; border-radius: .65rem; background: var(--lavender); }
+.code p { font-size: .875rem; margin-bottom: 0; }
+@media (min-width: 43rem) {
+  .invite { grid-template-columns: 1fr auto; }
+  .form { grid-template-columns: minmax(0, 1fr) auto auto; }
 }
-
-.portal form > :first-child, .portal section > :first-child { margin-block-start: 0; }
-
-.portal label {
-  display: grid;
-  gap: 0.4rem;
-  min-width: 0;
-  margin-block: 0.8rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+@media (min-width: 58rem) {
+  .layout { grid-template-columns: 11rem minmax(0, 1fr); }
+  .nav { display: grid; position: sticky; top: 1rem; }
 }
-
-.portal li { margin-block: 0.65rem; overflow-wrap: anywhere; }
-
-.invitationForm { display: grid; gap: 0.85rem; }
-
-.portal > form h2, .portal > section > h2 { padding-bottom: 1rem; border-bottom: 1px solid var(--line); font-size: 1.35rem; }
-.portal > form, .portal > section { padding: clamp(1.25rem, 3vw, 2rem); }
-.portal li { padding-block: .5rem; border-bottom: 1px solid var(--line); }

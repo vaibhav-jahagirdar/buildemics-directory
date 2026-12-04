@@ -6,6 +6,7 @@ Explore what students investigated and built. Students turn a résumé or projec
 
 | I want to… | Where to go |
 | --- | --- |
+| Watch the narrated product demo | [Final walkthrough (68 seconds)](output/demo-review/buildemics-final-walkthrough.mp4) |
 | Review the assignment in about a minute | [Reviewer guide](docs/reviewer-guide.md) |
 | See how signup, AI generation, and publishing work | [Visual workflows](docs/workflows.md) |
 | Run the app or prepare a deployment | [Setup and deployment](docs/setup.md) |

@@ -1,5 +1,7 @@
 # Visual workflows
 
+![Student directory workflow from private source upload and AI drafting through consent, publishing, hybrid search and staff badge management.](student-directory-workflow.png)
+
 ## Student to public directory
 
 ```mermaid

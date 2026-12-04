@@ -1,0 +1,71 @@
+{
+  "signedInAndPrivate": true,
+  "upload": {
+    "status": 202,
+    "milliseconds": 1335
+  },
+  "generation": {
+    "state": "ready",
+    "ms": 43471,
+    "result": {
+      "majors": [],
+      "skills": [
+        "Python",
+        "spreadsheet cleaning",
+        "data visualisation",
+        "field sampling"
+      ],
+      "headline": "Student researcher investigating street shade and midday temperature",
+      "projects": [
+        {
+          "kind": "research",
+          "links": [
+            {
+              "url": "https://example.org/nila-street-shade-poster",
+              "kind": "poster",
+              "label": "Internal draft poster",
+              "isPublic": false
+            },
+            {
+              "url": "https://example.org/city-temperature-reference",
+              "kind": "reference",
+              "label": "City temperature guide (reference)",
+              "isPublic": false
+            }
+          ],
+          "title": "Shade and Street Temperature",
+          "topics": [
+            "street shade",
+            "surface temperature",
+            "data visualisation"
+          ],
+          "isPublic": false,
+          "completedOn": "",
+          "description": "The team logged midday surface temperatures on 24 street segments: 12 shaded and 12 exposed, with three visits to each area.",
+          "contribution": "I cleaned the 24 paired readings and wrote the Python chart.",
+          "isCardFeatured": false,
+          "researchQuestion": "Are streets with more tree cover cooler at midday?",
+          "resultOrDeliverable": "In our sample, shaded segments averaged 2.4 C cooler than exposed segments."
+        }
+      ],
+      "subjects": [
+        "Geography",
+        "data analysis"
+      ],
+      "degreeName": "",
+      "gradeLevel": 11,
+      "displayName": "Nila Sen",
+      "achievements": [],
+      "profileLinks": [],
+      "showGradeLevel": false,
+      "careerInterests": [],
+      "institutionName": "Lakeview Learning School",
+      "showInstitution": false
+    },
+    "omittedClaims": 0
+  },
+  "path": "/students/nila-sen-synthetic-demo-4ab018a0b9",
+  "signedOutProfileVisible": true,
+  "copyLink": true,
+  "withdrawn": true
+}

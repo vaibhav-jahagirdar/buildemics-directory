@@ -1,0 +1,429 @@
+{
+  "attempts": 3,
+  "results": [
+    {
+      "name": "Nila / résumé and project PDF",
+      "attempt": 1,
+      "milliseconds": 38575,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": true,
+        "artifact": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Nila Sen",
+        "headline": "Cleaning temperature readings and charting street-shade comparisons in Python",
+        "institutionName": "Lakeview Learning School",
+        "gradeLevel": 11,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [
+          "Geography",
+          "data analysis"
+        ],
+        "skills": [
+          "Python",
+          "spreadsheet cleaning",
+          "data visualisation",
+          "field sampling"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "research",
+            "title": "Shade and Street Temperature",
+            "description": "A four-student team collected midday surface temperatures at 24 street segments. Field notes record 12 shaded and 12 exposed segments, with three visits to each area. The notes identify time of day and pavement type as possible influences and describe the finding as observational for these streets.",
+            "contribution": "I cleaned 24 paired temperature entries, marked missing readings, and made the comparison chart in Python.",
+            "researchQuestion": "Are streets with more tree cover cooler at midday?",
+            "resultOrDeliverable": "The team observed a 2.4 C difference in its sample. The poster is an internal draft.",
+            "topics": [
+              "street temperature",
+              "tree cover",
+              "field sampling"
+            ],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "poster",
+                "label": "Draft poster",
+                "url": "https://example.org/nila-street-shade-poster",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "City temperature guide (reference)",
+                "url": "https://example.org/city-temperature-reference",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": 1
+    },
+    {
+      "name": "Aarav / copied planning notes and links",
+      "attempt": 1,
+      "milliseconds": 29812,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": true,
+        "artifact": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Aarav Rao",
+        "headline": "Mapped noisy crossings and built a QGIS route comparison",
+        "institutionName": "Northbank Learning Centre",
+        "gradeLevel": 10,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [],
+        "skills": [
+          "QGIS"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "project",
+            "title": "Quiet Route Map",
+            "description": "The team compared sound snapshots at 12 crossings on two routes, at the same time of day.",
+            "contribution": "I marked noisy crossings on the map and built the route comparison in QGIS.",
+            "researchQuestion": "Which walking route to our school has the fewest noisy crossings?",
+            "resultOrDeliverable": "Our team found that route B had two fewer noisy crossings in our sample. The handout is a draft and has never been published or submitted anywhere.",
+            "topics": [
+              "walking routes",
+              "noisy crossings",
+              "sound snapshots"
+            ],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "other",
+                "label": "Draft handout",
+                "url": "https://example.org/aarav-quiet-route-handout",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "Public street map (reference)",
+                "url": "https://example.org/public-street-map",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": 1
+    },
+    {
+      "name": "Nila / résumé and project PDF",
+      "attempt": 2,
+      "milliseconds": 41698,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": false,
+        "artifact": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Nila Sen",
+        "headline": "",
+        "institutionName": "Lakeview Learning School",
+        "gradeLevel": 11,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [
+          "Geography",
+          "data analysis"
+        ],
+        "skills": [
+          "Python",
+          "spreadsheet cleaning",
+          "data visualisation",
+          "field sampling"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "research",
+            "title": "Shade and Street Temperature",
+            "description": "A four-student team collected midday surface temperatures at 24 street segments. Time of day and pavement type may have influenced readings.",
+            "contribution": "I cleaned the 24 paired readings and wrote the Python chart.",
+            "researchQuestion": "Are streets with more tree cover cooler at midday?",
+            "resultOrDeliverable": "",
+            "topics": [
+              "tree cover",
+              "surface temperature",
+              "field sampling",
+              "data visualisation"
+            ],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "poster",
+                "label": "Draft poster",
+                "url": "https://example.org/nila-street-shade-poster",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "City temperature reference",
+                "url": "https://example.org/city-temperature-reference",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": 1
+    },
+    {
+      "name": "Aarav / copied planning notes and links",
+      "attempt": 2,
+      "milliseconds": 24097,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": false,
+        "artifact": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Aarav Rao",
+        "headline": "Mapped noisy crossings and built a route comparison in QGIS",
+        "institutionName": "Northbank Learning Centre",
+        "gradeLevel": 10,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [],
+        "skills": [
+          "QGIS"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "research",
+            "title": "Quiet Route Map",
+            "description": "The team compared sound snapshots at 12 crossings on two routes, at the same time of day.",
+            "contribution": "I marked noisy crossings on the map and built the route comparison in QGIS.",
+            "researchQuestion": "Which walking route to our school has the fewest noisy crossings?",
+            "resultOrDeliverable": "Our team found that route B had two fewer noisy crossings in our sample.",
+            "topics": [
+              "QGIS",
+              "noisy crossings",
+              "walking routes"
+            ],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "other",
+                "label": "Draft handout",
+                "url": "https://example.org/aarav-quiet-route-handout",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "Street map reference",
+                "url": "https://example.org/public-street-map",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": 1
+    },
+    {
+      "name": "Nila / résumé and project PDF",
+      "attempt": 3,
+      "milliseconds": 37653,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": true,
+        "artifact": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Nila Sen",
+        "headline": "Investigated tree cover and midday street temperatures",
+        "institutionName": "Lakeview Learning School",
+        "gradeLevel": 11,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [
+          "Geography",
+          "Data analysis"
+        ],
+        "skills": [
+          "Python",
+          "Spreadsheet cleaning",
+          "Data visualisation",
+          "Field sampling"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "research",
+            "title": "Shade and Street Temperature",
+            "description": "The team measured midday surface temperatures at 24 street segments: 12 shaded and 12 exposed, with three visits to each area. Time of day and pavement type may have influenced the readings.",
+            "contribution": "I cleaned the 24 paired readings and wrote the Python chart.",
+            "researchQuestion": "Are streets with more tree cover cooler at midday?",
+            "resultOrDeliverable": "The team observed a 2.4 C difference in the sample. The poster is an internal draft.",
+            "topics": [
+              "Tree cover",
+              "Street temperature",
+              "Observational research",
+              "Python"
+            ],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "poster",
+                "label": "Draft poster",
+                "url": "https://example.org/nila-street-shade-poster",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "City temperature guide",
+                "url": "https://example.org/city-temperature-reference",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": 1
+    },
+    {
+      "name": "Aarav / copied planning notes and links",
+      "attempt": 3,
+      "milliseconds": 32148,
+      "checks": {
+        "identity": true,
+        "project": true,
+        "question": true,
+        "method": true,
+        "contribution": true,
+        "result": false,
+        "artifact": true,
+        "reference": true,
+        "privacy": true,
+        "noDuplicateLinks": true,
+        "noUnsupportedStatus": true
+      },
+      "result": {
+        "displayName": "Aarav Rao",
+        "headline": "Mapped noisy crossings and built a route comparison in QGIS",
+        "institutionName": "Northbank Learning Centre",
+        "gradeLevel": 10,
+        "degreeName": "",
+        "majors": [],
+        "subjects": [],
+        "skills": [
+          "QGIS"
+        ],
+        "careerInterests": [],
+        "showInstitution": false,
+        "showGradeLevel": false,
+        "projects": [
+          {
+            "kind": "research",
+            "title": "Quiet Route Map",
+            "description": "The method compared sound snapshots at 12 crossings on two routes at the same time of day. Teammates collected every sound reading.",
+            "contribution": "I marked noisy crossings on the map and built the route comparison in QGIS.",
+            "researchQuestion": "Which walking route to our school has the fewest noisy crossings?",
+            "resultOrDeliverable": "Our team found that route B had two fewer noisy crossings in our sample.",
+            "topics": [],
+            "completedOn": "",
+            "isPublic": false,
+            "isCardFeatured": false,
+            "links": [
+              {
+                "kind": "other",
+                "label": "Draft handout",
+                "url": "https://example.org/aarav-quiet-route-handout",
+                "isPublic": false
+              },
+              {
+                "kind": "reference",
+                "label": "Public street map (reference)",
+                "url": "https://example.org/public-street-map",
+                "isPublic": false
+              }
+            ]
+          }
+        ],
+        "profileLinks": [],
+        "achievements": []
+      },
+      "proposedProjects": 1
+    }
+  ]
+}
