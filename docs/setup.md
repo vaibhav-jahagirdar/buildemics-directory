@@ -72,7 +72,7 @@ The [backend Dockerfile](../apps/api/Dockerfile) builds the Express API, pg-boss
 
 Keep PostgreSQL on a private subnet in the Container Apps virtual network. Allow `vector` in the server's `azure.extensions` settings, create the `buildemics` database, and run the migration job before starting the API and worker. The long-running services use `PGUSER=buildemics_app`, `PGSSLMODE=verify-full`, and `PGBOSS_CREATE_SCHEMA=false`. The migration job creates the queue schema and the worker initializes the queues on startup.
 
-Vercel uses `apps/web` as the root directory and includes the shared workspace files outside that directory. Its install command is `cd ../.. && npm ci --include=dev --workspace @buildemics/web --include-workspace-root`. The Azure API's `APP_ORIGIN` matches the frontend origin. Supabase needs that origin as its Site URL and the `/api/auth/callback` and `/api/auth/platform/callback` URLs on its allowlist.
+Vercel uses `apps/web` as the root directory and includes the shared workspace files outside that directory. The [Vercel build configuration](../apps/web/vercel.json) installs dependencies from the root lockfile. The Azure API's `APP_ORIGIN` matches the frontend origin. Supabase uses the same Site URL and allows `/api/auth/callback` and `/api/auth/platform/callback` on that origin.
 
 ```dotenv
 API_ORIGIN=https://buildemics-api.livelyisland-6aeaf656.centralus.azurecontainerapps.io
@@ -81,7 +81,7 @@ PUBLIC_SITE_URL=https://buildemics-directory-neon.vercel.app
 
 GitHub's [backend workflow](../.github/workflows/backend.yml) runs PostgreSQL integration tests on pull requests and matching pushes to `main`. A passing run on `main` uses a federated Azure identity to publish an image, run the migration job, then deploy the same image digest to the worker and API. It waits for both revisions and checks API readiness.
 
-The [frontend workflow](../.github/workflows/frontend.yml) checks the Next.js production build. A passing run on `main` deploys to Vercel and checks the server-rendered directory and same-origin API proxy. Configure `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository variables and store the project-scoped `VERCEL_TOKEN` as a GitHub Actions secret.
+The [frontend workflow](../.github/workflows/frontend.yml) checks the Next.js production build. Vercel's GitHub integration builds and deploys production changes from `main` and builds previews for other branches.
 
 ### Other hosting
 
