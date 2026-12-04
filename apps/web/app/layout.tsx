@@ -14,16 +14,17 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en">
       <body>
+        <a className="skip-link" href="#page-content">Skip to content</a>
         <header className="site-header">
           <nav className="site-nav" aria-label="Main navigation">
-            <Link className="site-brand" href="/">Buildemics<span aria-hidden="true">.</span></Link>
+            <Link className="site-brand" href="/"><i className="brand-mark" aria-hidden="true" />Buildemics<span aria-hidden="true">.</span></Link>
             <div className="site-nav-actions">
-              <Link href="/students">Browse students</Link>
+              <Link href="/students">Directory</Link>
               <Link className="auth-button" href="/sign-in">Student sign-in</Link>
             </div>
           </nav>
         </header>
-        <Providers>{children}</Providers>
+        <div id="page-content" tabIndex={-1}><Providers>{children}</Providers></div>
       </body>
     </html>
   );

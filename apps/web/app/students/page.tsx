@@ -31,7 +31,7 @@ export default async function Students({ searchParams }: Props) {
       <div className={styles.hero}>
         <header>
           <h1>Student directory</h1>
-          <p>Explore what students investigated and built. See what they personally did and the work they chose to share.</p>
+          <p>Explore student research by question, skill, or subject. Open a profile to see the work behind it.</p>
         </header>
         <form action="/students" method="get" role="search" className={styles.search}>
           <div className={styles.searchRow}>
@@ -41,24 +41,27 @@ export default async function Students({ searchParams }: Props) {
             </label>
             <button type="submit" className="auth-button">Search</button>
           </div>
-          <div className={styles.filters}>
-            <label className="profile-field">Skill
-              <input name="skill" defaultValue={filters.get('skill') ?? ''} maxLength={100} placeholder="e.g. Python" />
-            </label>
-            <label className="profile-field">Subject
-              <input name="subject" defaultValue={filters.get('subject') ?? ''} maxLength={100} placeholder="e.g. Biology" />
-            </label>
-            <label className="profile-field">Grade
-              <select name="grade" defaultValue={filters.get('grade') ?? ''}>
-                <option value="">Any grade</option>
-                {Array.from({ length: 12 }, (_, index) => index + 1).map((grade) =>
-                  <option key={grade} value={grade}>Grade {grade}</option>)}
-              </select>
-            </label>
-            <label className="profile-field">Project title
-              <input name="project" defaultValue={filters.get('project') ?? ''} maxLength={160} placeholder="e.g. Urban heat" />
-            </label>
-          </div>
+          <details className={styles.filterPanel} open={directoryFields.some(({ name }) => name !== 'q' && filters.has(name))}>
+            <summary>Filter by skill, subject, grade or project</summary>
+            <div className={styles.filters}>
+              <label className="profile-field">Skill
+                <input name="skill" defaultValue={filters.get('skill') ?? ''} maxLength={100} placeholder="e.g. Python" />
+              </label>
+              <label className="profile-field">Subject
+                <input name="subject" defaultValue={filters.get('subject') ?? ''} maxLength={100} placeholder="e.g. Biology" />
+              </label>
+              <label className="profile-field">Grade
+                <select name="grade" defaultValue={filters.get('grade') ?? ''}>
+                  <option value="">Any grade</option>
+                  {Array.from({ length: 12 }, (_, index) => index + 1).map((grade) =>
+                    <option key={grade} value={grade}>Grade {grade}</option>)}
+                </select>
+              </label>
+              <label className="profile-field">Project title
+                <input name="project" defaultValue={filters.get('project') ?? ''} maxLength={160} placeholder="e.g. Urban heat" />
+              </label>
+            </div>
+          </details>
         </form>
       </div>
 

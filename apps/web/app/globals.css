@@ -225,3 +225,41 @@ a:hover { color: var(--deep); }
 .student-card-project-title { overflow-wrap: anywhere; }
 .student-card-artifacts { color: var(--deep); font-size: 0.8rem; font-weight: 600; }
 .profile-programme-badge { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.65rem; }
+
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: .65rem 1rem; border-radius: .5rem; background: white; }
+.skip-link:focus { top: .5rem; }
+.site-brand { display: inline-flex; align-items: center; }
+.brand-mark { position: relative; width: 1.7rem; height: 1.7rem; margin-right: .5rem; border-radius: .48rem; background: var(--spark); }
+.brand-mark::before, .brand-mark::after { content: ''; position: absolute; left: 25%; width: 50%; height: 20%; border-radius: 1px; transform: skewY(-16deg); }
+.brand-mark::before { top: 28%; background: white; }
+.brand-mark::after { top: 53%; background: var(--lilac); }
+.site-nav-actions > a:first-child { color: var(--muted); text-decoration: none; }
+.site-nav-actions > a:first-child:hover { color: var(--spark); text-decoration: underline; }
+.page-heading { padding-bottom: 1.35rem; border-bottom: 1px solid var(--line); }
+.page-heading h1, .public-profile h1 { font-weight: 650; letter-spacing: -.055em; }
+.auth-button { box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), 0 2px 4px rgb(47 26 163 / 12%); }
+.profile-field :is(input, select, textarea):focus, .form-control:focus { outline: 2px solid var(--spark); outline-offset: 2px; }
+.student-monogram { width: 2.65rem; height: 2.65rem; flex: none; display: inline-grid; place-items: center; background: var(--lavender); color: var(--deep); border: 1px solid color-mix(in srgb, var(--lilac) 40%, white); border-radius: .85rem; font-size: .9rem; font-weight: 700; letter-spacing: -.04em; }
+.student-card-header { display: flex; gap: .75rem; align-items: center; }
+.student-card-header > div { min-width: 0; }
+.student-card-header .profile-badge { margin-top: .3rem; }
+.student-card .student-card-work { margin-block: .45rem; padding: .8rem 1rem; border-inline-start: 2px solid var(--lilac); border-radius: 0 .55rem .55rem 0; background: var(--lavender); }
+.student-card-work strong { font-size: 1.02rem; }
+.public-profile-page .public-profile > header { border-top: 0; background: linear-gradient(115deg, white 48%, var(--lavender)); }
+.public-profile > header > .student-monogram { margin-bottom: .9rem; width: 3.4rem; height: 3.4rem; font-size: 1.15rem; }
+.public-profile > header > p { max-width: 65ch; }
+.featured-work-label { color: var(--deep); font-size: .82rem; letter-spacing: .065em; text-transform: uppercase; }
+.featured-work-title { margin: .5rem 0 1rem; font-size: clamp(1.3rem, 3vw, 2rem); }
+.work-details { margin: .9rem 0; }
+.work-details > div + div { margin-top: .9rem; }
+.work-details dt { font-size: .875rem; font-weight: 650; }
+.work-details dd { margin: .2rem 0 0; max-width: 72ch; color: var(--muted); }
+.work-links a { display: inline-flex; align-items: baseline; gap: .4rem; padding: .43rem .7rem; border: 1px solid var(--line); border-radius: .5rem; font-size: .9rem; }
+.work-link-type { color: var(--muted); font-size: .8rem; }
+@media (max-width: 34rem) {
+  .site-nav { gap: .5rem; flex-wrap: wrap; padding-block: .65rem; }
+  .site-brand { font-size: 1.16rem; }
+  .site-nav-actions { gap: .65rem; }
+  .site-nav-actions > a:first-child, .site-nav-actions .auth-button { font-size: .8rem; }
+  .site-nav-actions .auth-button { padding-inline: .65rem; }
+}

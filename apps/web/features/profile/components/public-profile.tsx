@@ -2,6 +2,13 @@ import type { ReactNode } from 'react';
 import type { DirectoryCard } from '@buildemics/contracts/directory';
 import type { PublicProfile } from '@buildemics/contracts/profile';
 
+function Monogram({ name }: { name: string }) {
+  const words = name.trim().split(/\s+/u);
+  const initials = [words[0], ...(words.length > 1 ? [words[words.length - 1]] : [])]
+    .map((word) => Array.from(word ?? '')[0]).join('').toUpperCase();
+  return <span className="student-monogram" aria-hidden="true">{initials || 'B'}</span>;
+}
+
 function Tags({ tags }: { tags: string[] }) {
   return <ul className="profile-tags">{tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>;
 }
@@ -56,8 +63,9 @@ export function PublicProfileCard({ profile }: { profile: Omit<DirectoryCard, 's
 
   return <article className="student-card">
     <header className="student-card-header">
-      <h3>{profile.displayName || 'Your public name'}</h3>
-      {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}>Buildemics Researcher</span>}
+      <Monogram name={profile.displayName} />
+      <div><h3>{profile.displayName || 'Your public name'}</h3>
+      {profile.isBuildemicsResearcher && <span className="profile-badge" title={badgeMeaning}>Buildemics Researcher</span>}</div>
     </header>
     {project && <div className="student-card-work">
       <span>{project.kind === 'research' ? 'Research' : 'Project'}</span>
@@ -85,6 +93,7 @@ export function PublicProfileContent({ profile, preview = false, afterHeader }: 
   const featuredId = preview ? 'featured-work-preview' : 'featured-work';
   return <article className="public-profile">
     <header>
+      <Monogram name={profile.displayName} />
       {profile.isBuildemicsResearcher && <div className="profile-programme-badge">
         <span className="profile-badge" title={badgeMeaning}>Buildemics Researcher</span>
         <span className="profile-note">{badgeMeaning}</span>

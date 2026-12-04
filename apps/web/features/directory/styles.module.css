@@ -3,22 +3,21 @@
 .hero {
   display: grid;
   gap: 1.5rem;
-  padding: clamp(1rem, 4vw, 2.5rem);
-  border: 1px solid var(--line);
-  border-radius: 1.3rem;
-  background: linear-gradient(135deg, var(--lavender), var(--surface) 78%);
+
 }
 
 .hero h1 {
   font-size: clamp(2.25rem, 6vw, 4rem);
   letter-spacing: -0.065em;
+  font-weight: 650;
 }
 
-.hero p { margin: 0.6rem 0 0; color: var(--muted); }
+.hero p { max-width: 62ch; margin: 0.6rem 0 0; color: var(--muted); }
 
 .search {
   display: grid;
-  gap: 0.9rem;
+  box-shadow: var(--shadow);
+  gap: 1rem;
   padding: clamp(0.85rem, 2.5vw, 1.25rem);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -130,3 +129,7 @@
 @media (max-width: 390px) {
   .searchRow { grid-template-columns: minmax(0, 1fr); }
 }
+
+.filterPanel { padding-top: .85rem; border-top: 1px solid var(--line); }
+.filterPanel summary { width: fit-content; color: var(--deep); font-size: .9rem; font-weight: 600; cursor: pointer; }
+.filterPanel[open] .filters { margin-top: 1rem; }

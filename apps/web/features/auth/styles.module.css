@@ -1,5 +1,5 @@
 .shell {
-  width: min(100%, 38rem);
+  width: min(100%, 58rem);
   margin-inline: auto;
   padding: clamp(2.35rem, 9vw, 6.25rem) var(--gutter) 2.5rem;
 }
@@ -47,4 +47,14 @@
   gap: 0.6rem 1rem;
   margin: 1.05rem 0.2rem 0;
   font-size: 0.84rem;
+}
+
+@media (min-width: 46rem) {
+  .panel { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+  .intro { position: relative; isolation: isolate; overflow: hidden; border: 0; background: var(--ink); color: white; }
+  .intro::after { content: ''; position: absolute; z-index: -1; inset: 66% -28% -75% 12%; border: 1.5rem solid var(--deep); border-radius: 50%; box-shadow: 0 0 0 1.5rem var(--spark), 0 0 0 1.6rem var(--lilac); transform: rotate(-28deg); }
+  .intro h1 { font-size: clamp(2rem, 3.3vw, 2.5rem); text-wrap: balance; }
+  .intro .label { color: var(--lilac); }
+  .intro p:last-child { color: var(--chalk); }
+  .controls { align-self: center; }
 }

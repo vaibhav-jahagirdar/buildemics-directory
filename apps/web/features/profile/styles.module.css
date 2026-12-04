@@ -51,7 +51,7 @@
   padding: 0.85rem;
   border: 1px dashed var(--input-line);
   border-radius: 0.75rem;
-  background: var(--lavender);
+  background: var(--chalk);
 }
 
 .uploadSlot input::file-selector-button {
@@ -83,3 +83,9 @@
 .cardSettings h2 { margin-bottom: 0.85rem; }
 .cardSettings select { text-overflow: ellipsis; }
 .cardSettings p { margin: 0; }
+
+.visibilityPanel { border-inline-start: 3px solid var(--spark); }
+.materialsHeader { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 62rem) {
+  .editorLayout > :global(.profile-preview):not(:has(details[open])) { position: sticky; top: 1.25rem; }
+}
