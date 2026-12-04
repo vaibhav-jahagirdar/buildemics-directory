@@ -15,6 +15,13 @@ import { CardSettings, LiveCard } from './card-settings';
 import { ProfileMaterials } from './materials';
 import { profileGenerationKey } from '../../../lib/query-keys';
 
+const sections = [
+  { id: 'source-materials', label: 'Materials', Icon: FileInput },
+  { id: 'manual-profile', label: 'Profile details', Icon: NotebookPen },
+  { id: 'card-settings', label: 'Card settings', Icon: PanelsTopLeft },
+  { id: 'publish-panel', label: 'Preview & publish', Icon: Eye },
+] as const;
+
 export function ProfileEditor() {
   const profile = useProfileEditor();
 
@@ -35,6 +42,7 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
   const [revision, setRevision] = useState(editor.draft?.revision ?? 0);
   const [notice, setNotice] = useState('');
   const [failure, setFailure] = useState('');
+  const [activeSection, setActiveSection] = useState<string>(sections[0].id);
   const [runId, setRunId] = useState<string | null>(null);
   const editorSection = useRef<HTMLDivElement>(null);
   const usedRun = useRef<string | null>(null);
@@ -46,6 +54,20 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
   });
 
   const { saveDraft, updateConsent, publish } = useProfileMutations();
+
+  useEffect(() => {
+    function syncSection() {
+      const section = sections.find(({ id }) => window.location.hash === `#${id}`);
+      setActiveSection(section?.id ?? sections[0].id);
+      return section;
+    }
+
+    // The editor mounts after its data loads, so a direct fragment may need a second scroll.
+    const initial = syncSection();
+    if (initial) document.getElementById(initial.id)?.scrollIntoView({ behavior: 'instant' });
+    window.addEventListener('hashchange', syncSection);
+    return () => window.removeEventListener('hashchange', syncSection);
+  }, []);
 
   useEffect(() => {
     const run = generation.data;
@@ -74,7 +96,8 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
     });
     form.reset(next, { keepDefaultValues: true });
     setNotice('Suggestion loaded into the editor. Review it before saving.');
-    editorSection.current?.focus();
+    window.location.hash = 'manual-profile';
+    editorSection.current?.focus({ preventScroll: true });
   }
 
   function clearFeedback() {
@@ -120,10 +143,11 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
 
   return <>
     <nav className={styles.workspaceNav} aria-label="Profile workspace">
-      <a href="#source-materials"><FileInput />Materials</a>
-      <a href="#manual-profile"><NotebookPen />Profile details</a>
-      <a href="#card-settings"><PanelsTopLeft />Card settings</a>
-      <a href="#publish-panel"><Eye />Preview &amp; publish</a>
+      {sections.map(({ id, label, Icon }) => (
+        <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined}>
+          <Icon aria-hidden="true" />{label}
+        </a>
+      ))}
     </nav>
     <FormProvider {...form}>
       <div className={styles.editorLayout}>
@@ -167,9 +191,10 @@ function Editor({ editor }: { editor: ProfileEditorState }) {
               </p>
             </div>
             <label className={`profile-toggle ${styles.consentToggle}`}>
-              <input type="checkbox" disabled={busy} checked={publication.consent}
+              <input type="checkbox" role="switch" disabled={busy} checked={publication.consent}
                 onChange={(event) => changeConsent(event.target.checked)} />
-              Show my profile in the Buildemics public directory
+              <span className={styles.switchTrack} aria-hidden="true" />
+              <span>Show my profile in the Buildemics public directory</span>
             </label>
 
             <button type="button" className="auth-button" disabled={busy || !readyToPublish} onClick={publishDraft}>

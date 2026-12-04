@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import styles from '../styles.module.css';
 import { useSession, useSignOut } from '../hooks';
 
 export function AccountNavLink() {
@@ -10,7 +11,8 @@ export function AccountNavLink() {
   const pathname = usePathname();
   if (!session.data) return <Link className="auth-button" href="/sign-in">Student sign-in</Link>;
   return pathname === '/profile'
-    ? <div>
+    ? <div className={styles.profileNav}>
+        <Link href="/profile" aria-current="page">My profile</Link>
         <button className="platform-secondary" disabled={logout.isPending} onClick={() => logout.mutate()}>
           {logout.isPending ? 'Signing out…' : 'Sign out'}
         </button>

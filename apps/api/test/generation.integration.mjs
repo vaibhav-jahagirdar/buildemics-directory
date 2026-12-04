@@ -687,7 +687,14 @@ try {
       await studentPage.getByRole('button', { name: 'Generate draft', exact: true }).click();
       await studentPage.getByText('AI draft ready', { exact: true }).waitFor({ timeout: 30000 });
       const editor = studentPage.locator('#manual-profile');
-      await editor.getByLabel('Public display name').fill('Leena Pollen');
+      const displayName = editor.getByLabel('Public display name');
+      await displayName.fill('Leena Pollen');
+      const workspaceNav = studentPage.getByRole('navigation', { name: 'Profile workspace' });
+      await workspaceNav.getByRole('link', { name: 'Card settings' }).click();
+      await workspaceNav.locator('[aria-current="location"][href="#card-settings"]').waitFor();
+      await workspaceNav.getByRole('link', { name: 'Profile details' }).click();
+      await workspaceNav.locator('[aria-current="location"][href="#manual-profile"]').waitFor();
+      assert.equal(await displayName.inputValue(), 'Leena Pollen');
       await editor.getByLabel('Skills', { exact: true }).fill('Statistics, Botany');
       await editor.getByLabel('Skills to display').selectOption('custom');
       await editor.getByLabel('Card skill 1').selectOption('Botany');
@@ -708,7 +715,11 @@ try {
 
       await directoryPage.goto(origin + '/students?q=Leena+Pollen');
       await directoryPage.getByRole('heading', { name: 'No matching students' }).waitFor();
-      await studentPage.getByLabel('Show my profile in the Buildemics public directory').click();
+      await workspaceNav.getByRole('link', { name: 'Preview & publish' }).click();
+      await workspaceNav.locator('[aria-current="location"][href="#publish-panel"]').waitFor();
+      const visibility = studentPage.getByRole('switch', { name: 'Show my profile in the Buildemics public directory' });
+      assert.equal(await visibility.isChecked(), false);
+      await visibility.click();
       await studentPage.getByText('Consent saved. Publish when your draft is ready.', { exact: true }).waitFor();
       await studentPage.getByRole('button', { name: 'Publish profile', exact: true }).click();
       await studentPage.getByRole('link', { name: 'Open public profile' }).waitFor();

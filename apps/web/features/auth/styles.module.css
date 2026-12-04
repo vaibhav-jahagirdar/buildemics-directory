@@ -58,3 +58,9 @@
   .intro p:last-child { color: var(--chalk); }
   .controls { align-self: center; }
 }
+
+.profileNav { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.profileNav > a { padding: .5rem .65rem; border-radius: .55rem; background: var(--lavender); color: var(--deep); font-size: .875rem; font-weight: 650; text-decoration: none; }
+@media (max-width: 32rem) {
+  .profileNav > :is(a, button) { padding-inline: .5rem; font-size: .78rem; }
+}
